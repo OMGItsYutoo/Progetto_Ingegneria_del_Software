@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 <head>
     <meta charset="UTF-8">
-    <title>Risultati Ricerca Scooter</title>
+    <title th:text="#{search.title}">Risultati Ricerca Scooter</title>
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" th:href="@{/risultati-ricerca.css}">
+    <script th:src="@{/js/lang.js}" defer></script>
 </head>
 <body>
 <!-- Barra superiore con bottoni Login e Register -->
 <div class="top-bar">
     <div class="auth-buttons">
-        <a href="/register" class="btn btn-register">Register</a>
+        <select id="language-selector" class="lang-select" th:aria-label="#{common.lang.label}">
+            <option value="it" th:selected="${#locale.language == 'it'}">ITA</option>
+            <option value="en" th:selected="${#locale.language == 'en'}">ENG</option>
+            <option value="es" th:selected="${#locale.language == 'es'}">SPA</option>
+        </select>
+        <a href="/register" class="btn btn-register" th:text="#{common.register}">Register</a>
     </div>
 </div>
 
@@ -23,11 +29,11 @@
 
         <!-- Informazioni sulla ricerca -->
         <div class="search-info">
-            <h2>Risultati Ricerca Scooter</h2>
+            <h2 th:text="#{search.heading}">Risultati Ricerca Scooter</h2>
             <div class="search-params">
-                <span th:if="${localita}">Località: <strong th:text="${localita}"></strong></span>
-                <span th:if="${dataRitiro}" style="margin-left: 20px;">Data Ritiro: <strong th:text="${dataRitiro}"></strong></span>
-                <span th:if="${dataConsegna}" style="margin-left: 20px;">Data Consegna: <strong th:text="${dataConsegna}"></strong></span>
+                <span th:if="${localita}"><span th:text="#{search.location}">Località:</span> <strong th:text="${localita}"></strong></span>
+                <span th:if="${dataRitiro}" style="margin-left: 20px;"><span th:text="#{search.pickup.date}">Data Ritiro:</span> <strong th:text="${dataRitiro}"></strong></span>
+                <span th:if="${dataConsegna}" style="margin-left: 20px;"><span th:text="#{search.return.date}">Data Consegna:</span> <strong th:text="${dataConsegna}"></strong></span>
             </div>
         </div>
 
@@ -38,22 +44,22 @@
                     <!-- Header della card con targa e stato -->
                     <div class="scooter-header">
                         <div class="scooter-targa" th:text="${scooter.targa}">AB123CD</div>
-                        <div class="scooter-status status-disponibile">
+                        <div class="scooter-status status-disponibile" th:text="#{search.status.in_service}">
                             In servizio
                         </div>
                     </div>
                     <!-- Dettagli dello scooter -->
                     <div class="scooter-details">
                         <div class="detail-row" th:if="${scooter.cilindrata}">
-                            <span class="detail-label">Cilindrata:</span>
+                            <span class="detail-label" th:text="#{search.displacement}">Cilindrata:</span>
                             <span class="detail-value" th:text="${scooter.cilindrata + ' cc'}">125 cc</span>
                         </div>
                         <div class="detail-row" th:if="${scooter.tipologia}">
-                            <span class="detail-label">Tipologia:</span>
+                            <span class="detail-label" th:text="#{search.type}">Tipologia:</span>
                             <span class="detail-value" th:text="${scooter.tipologia}">tradizionale</span>
                         </div>
                         <div class="detail-row" th:if="${scooter.prezzoPerGiornoNoleggioBassaStagione}">
-                            <span class="detail-label">A partire da:</span>
+                            <span class="detail-label" th:text="#{search.starting.from}">A partire da:</span>
                             <span class="detail-value" th:text="${'€ ' + scooter.prezzoPerGiornoNoleggioBassaStagione}">€ 25.00</span>
                         </div>
                     </div>
@@ -62,7 +68,8 @@
                         <button
                                 class="btn-seleziona"
                                 type="button"
-                                th:attr="data-targa=${scooter.targa},data-ritiro=${dataRitiro},data-consegna=${dataConsegna}">
+                                th:attr="data-targa=${scooter.targa},data-ritiro=${dataRitiro},data-consegna=${dataConsegna}"
+                                th:text="#{search.show.options}">
                             Mostra Opzioni Prenotazione
                         </button>
                     </div>
@@ -72,14 +79,14 @@
 
         <!-- Messaggio quando non ci sono risultati -->
         <div class="no-results" th:if="${scooters == null or scooters.isEmpty()}">
-            <h3>Nessuno scooter trovato</h3>
-            <p>Non sono stati trovati scooter disponibili per i criteri di ricerca selezionati.</p>
-            <p>Prova a modificare la località o le date di ricerca.</p>
+            <h3 th:text="#{search.no_results.title}">Nessuno scooter trovato</h3>
+            <p th:text="#{search.no_results.desc1}">Non sono stati trovati scooter disponibili per i criteri di ricerca selezionati.</p>
+            <p th:text="#{search.no_results.desc2}">Prova a modificare la località o le date di ricerca.</p>
         </div>
 
         <!-- Pulsante per tornare alla ricerca -->
         <div class="back-to-search">
-            <a href="/" class="btn-back">← Nuova Ricerca</a>
+            <a href="/" class="btn-back" th:text="#{search.new_search}">← Nuova Ricerca</a>
         </div>
 
     </div>
@@ -89,14 +96,14 @@
         <div style="background:white; border-radius:18px; max-width:520px; margin:60px auto; padding:35px; position:relative;" id="opzioniPrenotazioneContent">
             <!-- Il contenuto sarà caricato via AJAX -->
             <button style="position:absolute; top:15px; right:15px; background:none; border:none; font-size:22px; cursor:pointer;" class="close-btn">&times;</button>
-            <div class="loading-message" id="opzioniPrenotazioneLoading">Caricamento opzioni...</div>
+            <div class="loading-message" id="opzioniPrenotazioneLoading" th:text="#{search.loading_options}">Caricamento opzioni...</div>
             <div id="opzioniPrenotazioneInner"></div>
         </div>
     </div>
 
     <!-- Footer con "powered by" -->
     <div class="powered-by">
-        <p class="credits">Provided by CiùIsMeglCheUan</p>
+        <p class="credits" th:text="#{common.credits}">Provided by CiùIsMeglCheUan</p>
     </div>
 </div>
 

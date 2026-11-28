@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" class="no-scroll">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" class="no-scroll">
 <head>
     <meta charset="UTF-8">
-    <title>Errore Applicazione - CiùIsMeglCheUan</title>
+    <title th:text="#{error.title}">Errore Applicazione - CiùIsMeglCheUan</title>
     <link rel="stylesheet" href="/home.css">
     <link rel="stylesheet" th:href="@{/error.css}">
-
+    <script th:src="@{/js/lang.js}" defer></script>
 </head>
 <body>
 <div class="top-bar">
     <div class="auth-buttons">
-        <a href="/register" class="btn btn-register">Register</a>
+        <select id="language-selector" class="lang-select" th:aria-label="#{common.lang.label}">
+            <option value="it" th:selected="${#locale.language == 'it'}">ITA</option>
+            <option value="en" th:selected="${#locale.language == 'en'}">ENG</option>
+            <option value="es" th:selected="${#locale.language == 'es'}">SPA</option>
+        </select>
+        <a href="/register" class="btn btn-register" th:text="#{common.register}">Register</a>
     </div>
 </div>
 <div class="container">
@@ -19,18 +24,18 @@
     </div>
     <div class="error-container">
         <div class="error-icon">⚠️</div>
-        <div class="error-title">Oops! Qualcosa è andato storto</div>
-        <div class="error-message" th:text="${error} ?: 'Errore generico dell\'applicazione.'">
+        <div class="error-title" th:text="#{error.heading}">Oops! Qualcosa è andato storto</div>
+        <div class="error-message" th:text="${error} ?: #{error.generic}">
             Errore generico dell'applicazione.
         </div>
         <div class="error-details">
-            <span th:if="${status}" th:text="'Codice errore: ' + ${status}">Codice errore: 500</span>
+            <span th:if="${status}"><span th:text="#{error.code}">Codice errore:</span> <span th:text="${status}">500</span></span>
             <span th:unless="${status}">&nbsp;</span>
         </div>
-        <a href="/" class="btn-back-home">🏠 Torna alla Home</a>
+        <a href="/" class="btn-back-home">🏠 <span th:text="#{common.back.home}">Torna alla Home</span></a>
     </div>
     <div class="powered-by">
-        <p class="credits">Provided by CiùIsMeglCheUan</p>
+        <p class="credits" th:text="#{common.credits}">Provided by CiùIsMeglCheUan</p>
     </div>
 </div>
 </body>

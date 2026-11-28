@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 <head>
     <meta charset="UTF-8">
-    <title>Registrazione - TouristScooters</title>
+    <title th:text="#{register.title}">Registrazione - TouristScooters</title>
     <link rel="stylesheet" th:href="@{/home.css}">
     <link rel="stylesheet" th:href="@{/registrazione.css}">
+    <script th:src="@{/js/lang.js}" defer></script>
 </head>
 <body>
 <div class="top-bar">
     <div class="auth-buttons">
-        <a th:href="@{/}" class="btn btn-register">Home</a>
+        <select id="language-selector" class="lang-select" th:aria-label="#{common.lang.label}">
+            <option value="it" th:selected="${#locale.language == 'it'}">ITA</option>
+            <option value="en" th:selected="${#locale.language == 'en'}">ENG</option>
+            <option value="es" th:selected="${#locale.language == 'es'}">SPA</option>
+        </select>
+        <a th:href="@{/}" class="btn btn-register" th:text="#{common.home}">Home</a>
     </div>
 </div>
 
@@ -19,7 +25,7 @@
     </div>
 
     <div class="register-card">
-        <h2 class="register-title">Registrazione Cliente</h2>
+        <h2 class="register-title" th:text="#{register.heading}">Registrazione Cliente</h2>
 
         <div th:if="${error}" class="alert-error">
             <span th:text="${error}"></span>
@@ -31,39 +37,39 @@
 
         <form id="registration-form" method="POST" th:action="@{/registrazione}" class="register-form">
             <div class="form-group">
-                <label for="nome">Nome</label>
+                <label for="nome" th:text="#{register.first_name}">Nome</label>
                 <input type="text" id="nome" name="nome" th:value="${nome}" placeholder="Mario" required>
             </div>
 
             <div class="form-group">
-                <label for="cognome">Cognome</label>
+                <label for="cognome" th:text="#{register.last_name}">Cognome</label>
                 <input type="text" id="cognome" name="cognome" th:value="${cognome}" placeholder="Rossi" required>
             </div>
 
             <div class="form-group">
-                <label for="dataDiNascita">Data di Nascita</label>
+                <label for="dataDiNascita" th:text="#{register.birth_date}">Data di Nascita</label>
                 <input type="date" id="dataDiNascita" name="dataDiNascita" th:value="${dataDiNascita}" required>
             </div>
 
             <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email" th:text="#{register.email}">Email</label>
                 <input type="email" id="email" name="email" th:value="${email}" placeholder="mario.rossi@email.it" required>
             </div>
 
             <div class="form-group">
-                <label for="password">Password</label>
+                <label for="password" th:text="#{register.password}">Password</label>
                 <input type="password" id="password" name="password" minlength="8" placeholder="••••••••" required>
-                <small class="password-hint">Minimo 8 caratteri, 1 maiuscola, 1 minuscola, 1 numero e 1 carattere speciale.</small>
+                <small class="password-hint" th:text="#{register.password.hint}">Minimo 8 caratteri, 1 maiuscola, 1 minuscola, 1 numero e 1 carattere speciale.</small>
             </div>
 
             <div id="client-error" class="alert-error"></div>
 
-            <button type="submit" class="btn-submit-register">Registrati</button>
+            <button type="submit" class="btn-submit-register" th:text="#{register.submit}">Registrati</button>
         </form>
     </div>
 
     <div class="powered-by">
-        <p class="credits">Provided by CiùIsMeglCheUan</p>
+        <p class="credits" th:text="#{common.credits}">Provided by CiùIsMeglCheUan</p>
     </div>
 </div>
 

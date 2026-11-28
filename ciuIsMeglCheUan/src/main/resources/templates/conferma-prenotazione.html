@@ -1,49 +1,59 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 <head>
     <meta charset="UTF-8">
-    <title>Conferma Prenotazione</title>
+    <title th:text="#{confirm.title}">Conferma Prenotazione</title>
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" th:href="@{/conferma-prenotazione.css}">
+    <script th:src="@{/js/lang.js}" defer></script>
 </head>
 <body>
+<div class="top-bar">
+    <div class="auth-buttons">
+        <select id="language-selector" class="lang-select" th:aria-label="#{common.lang.label}">
+            <option value="it" th:selected="${#locale.language == 'it'}">ITA</option>
+            <option value="en" th:selected="${#locale.language == 'en'}">ENG</option>
+            <option value="es" th:selected="${#locale.language == 'es'}">SPA</option>
+        </select>
+    </div>
+</div>
 <div class="container">
     <div class="confirmation-container">
-        <div class="confirmation-header">
+        <div class="confirmation-header" th:text="#{confirm.heading}">
             Prenotazione - Riepilogo
         </div>
 
         <div class="confirmation-details">
             <div class="detail-row">
-                <span class="detail-label">Cliente:</span>
+                <span class="detail-label" th:text="#{confirm.customer}">Cliente:</span>
                 <span class="detail-value"
                       th:text="${prenotazione.clienteRegistrato != null ? prenotazione.clienteRegistrato.nome + ' ' + prenotazione.clienteRegistrato.cognome : ''}">
                     Mario Rossi
                 </span>
             </div>
             <div class="detail-row">
-                <span class="detail-label">Email:</span>
+                <span class="detail-label" th:text="#{confirm.email}">Email:</span>
                 <span class="detail-value"
                       th:text="${prenotazione.clienteRegistrato != null ? prenotazione.clienteRegistrato.email : ''}">
                     mario.rossi@email.com
                 </span>
             </div>
             <div class="detail-row">
-                <span class="detail-label">Scooter:</span>
+                <span class="detail-label" th:text="#{confirm.scooter}">Scooter:</span>
                 <span class="detail-value"
                       th:text="${prenotazione.scooter != null ? prenotazione.scooter.targa :''}">
                     AB123CD - Piaggio Liberty
                 </span>
             </div>
             <div class="detail-row">
-                <span class="detail-label">Periodo:</span>
+                <span class="detail-label" th:text="#{confirm.period}">Periodo:</span>
                 <span class="detail-value"
                       th:text="${prenotazione.dataRitiro + ' → ' + prenotazione.dataConsegna}">
                     2025-07-01 → 2025-07-06
                 </span>
             </div>
             <div class="detail-row" th:if="${prenotazione.accessori != null && !prenotazione.accessori.isEmpty()}">
-                <span class="detail-label">Accessori:</span>
+                <span class="detail-label" th:text="#{confirm.accessories}">Accessori:</span>
                 <span class="detail-value">
                     <ul class="accessori-list">
                         <li th:each="acc : ${prenotazione.accessori}"
@@ -56,12 +66,12 @@
         </div>
 
         <div class="total-cost">
-            Totale: <span th:text="${#numbers.formatDecimal(prenotazione.costoTotale, 1, 'COMMA', 2, 'POINT')}">85.00</span> €
+            <span th:text="#{confirm.total}">Totale:</span> <span th:text="${#numbers.formatDecimal(prenotazione.costoTotale, 1, 'COMMA', 2, 'POINT')}">85.00</span> €
         </div>
 
         <div class="btns-row">
-            <a class="btn-action" th:href="@{/confermaPrenotazione}">Conferma</a>
-            <a class="btn-action btn-cancel" th:href="@{/annullaPrenotazione}">Annulla</a>
+            <a class="btn-action" th:href="@{/confermaPrenotazione}" th:text="#{confirm.submit}">Conferma</a>
+            <a class="btn-action btn-cancel" th:href="@{/annullaPrenotazione}" th:text="#{confirm.cancel}">Annulla</a>
         </div>
     </div>
 </div>

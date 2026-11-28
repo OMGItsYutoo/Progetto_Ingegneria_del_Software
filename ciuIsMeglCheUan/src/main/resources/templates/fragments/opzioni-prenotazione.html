@@ -9,16 +9,16 @@
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     ">
         <h3 style="color:#0099d5; font-weight:700; margin-bottom:18px; letter-spacing:0.5px; font-size: 22px;">
-            Opzioni Prenotazione per <span th:text="${scooter.targa}">TARGA</span>
+            <span th:text="#{options.heading}">Opzioni Prenotazione per</span> <span th:text="${scooter.targa}">TARGA</span>
         </h3>
         <div style="margin-bottom:14px;">
-            <span class="detail-label" style="color: #666; font-weight:600;">Prezzo base bassa stagione:</span>
+            <span class="detail-label" style="color: #666; font-weight:600;" th:text="#{options.low_season_price}">Prezzo base bassa stagione:</span>
             <span class="detail-value" style="color:#0099d5; font-weight:700; font-size:18px; margin-left: 6px;"
-                  th:text="|${#numbers.formatDecimal(prezzoBassaStagione, 1, 2)} € / giorno|">25.00 € / giorno</span>
+                  th:text="|${#numbers.formatDecimal(prezzoBassaStagione, 1, 2)} #{options.per_day}|">25.00 € / giorno</span>
         </div>
         <form th:action="@{/prenotazione}" method="post" style="margin-bottom:0;">
             <div style="margin-top:24px;">
-                <span style="font-weight:600; color:#007ab8;">Accessori disponibili:</span>
+                <span style="font-weight:600; color:#007ab8;" th:text="#{options.accessories}">Accessori disponibili:</span>
                 <ul style="list-style:none; padding:0; margin:10px 0 0 0;">
                     <li th:each="acc : ${accessori}" style="margin-bottom:12px; display: flex; align-items: center;">
                         <label style="display:flex; align-items:center; cursor:pointer; width:100%;">
@@ -38,18 +38,18 @@
                 </ul>
             </div>
             <div style="margin-top:24px;">
-                <label for="emailUtente" style="font-weight:600; color:#666; margin-bottom: 6px; display:block;">
+                <label for="emailUtente" style="font-weight:600; color:#666; margin-bottom: 6px; display:block;" th:text="#{options.email}">
                     Email:
                 </label>
-                <input id="emailUtente" name="email" type="email" required placeholder="Inserisci la tua email"
+                <input id="emailUtente" name="email" type="email" required th:placeholder="#{options.email.placeholder}" placeholder="Inserisci la tua email"
                        style="width:100%; padding: 12px 18px; border-radius: 20px; border: 1px solid #0099d5;
                               background: rgba(255,255,255,0.95); font-size:15px; margin-bottom: 8px; box-sizing: border-box;" />
             </div>
             <div style="margin-top:12px;">
-                <label for="passwordUtente" style="font-weight:600; color:#666; margin-bottom: 6px; display:block;">
+                <label for="passwordUtente" style="font-weight:600; color:#666; margin-bottom: 6px; display:block;" th:text="#{options.password}">
                     Password:
                 </label>
-                <input id="passwordUtente" name="password" type="password" required placeholder="Inserisci la tua password"
+                <input id="passwordUtente" name="password" type="password" required th:placeholder="#{options.password.placeholder}" placeholder="Inserisci la tua password"
                        style="width:100%; padding: 12px 18px; border-radius: 20px; border: 1px solid #0099d5;
                               background: rgba(255,255,255,0.95); font-size:15px; margin-bottom: 8px; box-sizing: border-box;" />
             </div>
@@ -64,7 +64,8 @@
                           color: white; border: none; padding: 13px 33px;
                           border-radius: 25px; font-size: 15px; font-weight: 600;
                           letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,153,213,0.15);
-                          transition: all 0.3s cubic-bezier(0.4,0,0.2,1);">
+                          transition: all 0.3s cubic-bezier(0.4,0,0.2,1);"
+                        th:text="#{options.book}">
                     Prenota
                 </button>
                 <button type="button"
@@ -74,7 +75,8 @@
                           border-radius: 25px; font-size: 15px; font-weight: 600;
                           letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.08);
                           transition: all 0.3s cubic-bezier(0.4,0,0.2,1);"
-                        class="close-btn">
+                        class="close-btn"
+                        th:text="#{common.close}">
                     Chiudi
                 </button>
             </div>

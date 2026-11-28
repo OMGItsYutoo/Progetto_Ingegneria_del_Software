@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" class="no-scroll">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" class="no-scroll">
 <head>
   <meta charset="UTF-8">
-  <title>Homepage</title>
+  <title th:text="#{home.title}">Homepage</title>
   <link rel="stylesheet" href="home.css">
+  <script th:src="@{/js/lang.js}" defer></script>
 </head>
 <body>
 <!-- Barra superiore con bottoni Login e Register -->
 <div class="top-bar">
   <div class="auth-buttons">
-    <a href="/registrazione" class="btn btn-register">Register</a>
+    <select id="language-selector" class="lang-select" th:aria-label="#{common.lang.label}">
+      <option value="it" th:selected="${#locale.language == 'it'}">ITA</option>
+      <option value="en" th:selected="${#locale.language == 'en'}">ENG</option>
+      <option value="es" th:selected="${#locale.language == 'es'}">SPA</option>
+    </select>
+    <a href="/registrazione" class="btn btn-register" th:text="#{common.register}">Register</a>
   </div>
 </div>
 
@@ -24,18 +30,18 @@
 
     <!-- Barra di ricerca sotto il logo -->
     <div class="search-box">
-      <input type="text" name="localita" placeholder="Inserisci il nome di una città..." required>
+      <input type="text" name="localita" th:placeholder="#{home.search.placeholder}" placeholder="Inserisci il nome di una città..." required>
     </div>
 
     <!-- Filtri Date sotto la barra di ricerca -->
     <div class="filters-container">
       <div class="filter-group">
-        <label for="data-ritiro">Data Ritiro</label>
+        <label for="data-ritiro" th:text="#{home.pickup.date}">Data Ritiro</label>
         <input type="date" id="data-ritiro" name="dataRitiro" class="filter-dropdown" required>
       </div>
 
       <div class="filter-group">
-        <label for="data-consegna">Data Consegna</label>
+        <label for="data-consegna" th:text="#{home.return.date}">Data Consegna</label>
         <input type="date" id="data-consegna" name="dataConsegna" class="filter-dropdown" required>
       </div>
     </div>
@@ -43,7 +49,7 @@
     <!-- Bottone di ricerca -->
     <div class="search-button-container" style="text-align: center; margin-top: 20px;">
       <button type="submit" class="btn-search">
-        🔍 Cerca Scooter
+        🔍 <span th:text="#{home.search.button}">Cerca Scooter</span>
       </button>
     </div>
 
@@ -51,7 +57,7 @@
 
   <!-- Footer con "powered by" -->
   <div class="powered-by">
-    <p class="credits">Provided by CiùIsMeglCheUan</p>
+    <p class="credits" th:text="#{common.credits}">Provided by CiùIsMeglCheUan</p>
   </div>
 </div>
 

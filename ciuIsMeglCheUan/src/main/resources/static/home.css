@@ -363,3 +363,27 @@ input[type="date"]:focus {
     transform: translateY(-2px);
     box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
 }
+
+.lang-select {
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lang-select:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.lang-select option {
+    background: #007ab8;
+    color: white;
+}

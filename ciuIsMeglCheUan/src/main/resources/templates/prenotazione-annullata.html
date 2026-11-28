@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html lang="it" class="no-scroll">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" class="no-scroll">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prenotazione Annullata - CiuIsMeglCheUan</title>
+  <title th:text="#{cancel.title}">Prenotazione Annullata - CiuIsMeglCheUan</title>
+  <link rel="stylesheet" th:href="@{/home.css}">
   <link rel="stylesheet" th:href="@{/prenotazione-annullata.css}">
+  <script th:src="@{/js/lang.js}" defer></script>
 </head>
 <body>
 <!-- Navbar trasparente -->
 <div class="top-bar">
   <div class="auth-buttons">
-    <a href="/home" class="btn btn-register">Home</a>
+    <select id="language-selector" class="lang-select" th:aria-label="#{common.lang.label}">
+      <option value="it" th:selected="${#locale.language == 'it'}">ITA</option>
+      <option value="en" th:selected="${#locale.language == 'en'}">ENG</option>
+      <option value="es" th:selected="${#locale.language == 'es'}">SPA</option>
+    </select>
+    <a href="/home" class="btn btn-register" th:text="#{common.home}">Home</a>
   </div>
 </div>
 <div class="container">
@@ -26,16 +33,16 @@
     </div>
 
     <!-- Messaggio principale -->
-    <h1 class="cancellation-title">Prenotazione Annullata</h1>
+    <h1 class="cancellation-title" th:text="#{cancel.heading}">Prenotazione Annullata</h1>
 
     <!-- Messaggio aggiuntivo -->
-    <p class="cancellation-message" th:text="${message}">
+    <p class="cancellation-message" th:text="${message} ?: #{cancel.message}">
       La tua prenotazione è stata annullata.
     </p>
 
     <!-- Pulsanti di azione -->
     <div class="btns-row">
-      <a href="/" class="btn-action">🏠 Torna alla Home</a>
+      <a href="/" class="btn-action">🏠 <span th:text="#{common.back.home}">Torna alla Home</span></a>
     </div>
   </div>
 </div>
