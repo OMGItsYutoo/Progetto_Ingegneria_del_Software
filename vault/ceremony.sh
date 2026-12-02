@@ -31,17 +31,8 @@ vault kv put secret/ciuismeglchuan/db \
   db_password="$DB_PASS" \
   db_root_password="$DB_ROOT_PASS"
 
-echo "=== 3. CONFIGURAZIONE PKI (ROOT 4096 -> INTERMEDIATE 4096 -> LEAF 3072) ==="
-vault secrets enable pki
-vault secrets tune -max-lease-ttl=87600h pki
-vault write -field=certificate pki/root/generate/internal \
-  common_name="Ciuismeglchuan Root CA" \
-  organization="CiuismeglchuanProject" \
-  country="IT" \
-  key_type="rsa" \
-  key_bits=4096 \
-  ttl=87600h > /vault/file/rootCA.crt
-
+echo "=== 3. CONFIGURAZIONE PKI (SOLO INTERMEDIATE CA 4096 -> LEAF 3072) ==="
+echo "Nota: la Root CA è esterna/offline e NON viene generata né salvata in Vault."
 vault secrets enable -path=pki_int pki
 vault secrets tune -max-lease-ttl=26280h pki_int
 vault write -field=csr pki_int/intermediate/generate/internal \
@@ -49,15 +40,23 @@ vault write -field=csr pki_int/intermediate/generate/internal \
   organization="CiuismeglchuanProject" \
   country="IT" \
   key_type="rsa" \
-  key_bits=4096 > /tmp/pki_int.csr
+  key_bits=4096 > /vault/file/pki_int.csr
 
-vault write -field=certificate pki/root/sign-intermediate \
-  csr=@/tmp/pki_int.csr \
-  format=pem_bundle \
-  ttl=26280h > /tmp/intermediate.cert.pem
+if [ ! -f /vault/file/intermediate.cert.pem ]; then
+  echo ""
+  echo ">>> AZIONE RICHIESTA (OFFLINE ROOT CA) <<<"
+  echo "1. Copia /vault/file/pki_int.csr sulla macchina offline della Root CA."
+  echo "2. Firma il CSR con la Root CA esterna, ad esempio:"
+  echo "   openssl x509 -req -in pki_int.csr -CA rootCA.crt -CAkey rootCA.key -CAcreateserial -out intermediate.cert.pem -days 1095 -sha256 -extfile <(printf 'basicConstraints=critical,CA:TRUE,pathlen:0\nkeyUsage=critical,keyCertSign,cRLSign')"
+  echo "3. Concatena la catena (cat intermediate.cert.pem rootCA.crt > intermediate-bundle.pem) e copiala in /vault/file/intermediate.cert.pem."
+  echo ""
+  while [ ! -f /vault/file/intermediate.cert.pem ]; do
+    sleep 3
+  done
+fi
 
-vault write pki_int/intermediate/set-signed certificate=@/tmp/intermediate.cert.pem
-rm -f /tmp/pki_int.csr /tmp/intermediate.cert.pem
+vault write pki_int/intermediate/set-signed certificate=@/vault/file/intermediate.cert.pem
+rm -f /vault/file/pki_int.csr
 
 vault write pki_int/roles/ciuismeglchuan-server \
   allowed_domains="${DOMAIN_NAME}" \

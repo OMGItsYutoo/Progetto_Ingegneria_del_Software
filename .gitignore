@@ -1,3 +1,4 @@
 .env
 *.crt
 helper.txt
+rootCA
