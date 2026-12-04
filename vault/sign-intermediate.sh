@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-WORKDIR="${1:-rootCA}"
+WORKDIR="${1:-../rootCA}"
 CONTAINER="${VAULT_CONTAINER:-ciuismeglchuan-vault}"
 
 if [ ! -f "$WORKDIR/rootCA.crt" ] || [ ! -f "$WORKDIR/rootCA.key" ]; then

@@ -60,6 +60,8 @@ rm -f /vault/file/pki_int.csr
 
 vault write pki_int/roles/ciuismeglchuan-server \
   allowed_domains="${DOMAIN_NAME}" \
+  allow_bare_domains=true \
+  allow_subdomains=true \
   allow_localhost=true \
   allow_ip_sans=true \
   key_type="rsa" \

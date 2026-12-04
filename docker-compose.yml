@@ -3,6 +3,8 @@ services:
     image: hashicorp/vault
     container_name: ciuismeglchuan-vault
     restart: unless-stopped
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
     ports:
       - "127.0.0.1:8200:8200"
     volumes:
@@ -87,6 +89,8 @@ services:
     build: ./apache
     container_name: ciuismeglchuan-apache
     restart: unless-stopped
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME}
     depends_on:
       app:
         condition: service_started
