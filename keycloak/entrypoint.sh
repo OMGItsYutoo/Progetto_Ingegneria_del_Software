@@ -2,10 +2,10 @@
 set -e
 
 [ -f /run/secrets/kc_db_password ] && export KC_DB_PASSWORD="$(tr -d '\r' < /run/secrets/kc_db_password)"
-if [ -f /run/secrets/kc_admin_password ]; then
-  export KC_BOOTSTRAP_ADMIN_PASSWORD="$(tr -d '\r' < /run/secrets/kc_admin_password)"
-elif [ -n "${KEYCLOAK_PASSWORD:-}" ]; then
+if [ -n "${KEYCLOAK_PASSWORD:-}" ]; then
   export KC_BOOTSTRAP_ADMIN_PASSWORD="${KEYCLOAK_PASSWORD}"
+elif [ -f /run/secrets/kc_admin_password ]; then
+  export KC_BOOTSTRAP_ADMIN_PASSWORD="$(tr -d '\r' < /run/secrets/kc_admin_password)"
 fi
 
 if [ ! -f /opt/keycloak/realm-template.json ]; then

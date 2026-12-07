@@ -170,6 +170,7 @@ services:
       KC_HTTP_RELATIVE_PATH: /auth
       KC_PROXY_HEADERS: xforwarded
       KC_HEALTH_ENABLED: "true"
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
     read_only: true
     tmpfs:
       - /tmp:uid=1000,gid=0,mode=0700
