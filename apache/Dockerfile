@@ -73,7 +73,7 @@ RUN rm -rf /usr/local/apache2/htdocs/* /usr/local/apache2/cgi-bin/*
 # CIS Sezione 5.15: Ascolto solo su interfaccia di rete selezionata 
 RUN sed -i \
         -e 's/^Listen 80$/Listen 172.20.0.6:8080/' \
-        -e 's/^#ServerName www.example.com:80/ServerName localhost/' \
+        -e 's/^#ServerName www.example.com:80/ServerName ${DOMAIN_NAME}/' \
         /usr/local/apache2/conf/httpd.conf && \
     rm -rf /usr/local/apache2/conf/original \
            /usr/local/apache2/conf/extra/httpd-*.conf 
