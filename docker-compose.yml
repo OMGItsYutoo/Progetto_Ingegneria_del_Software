@@ -163,6 +163,8 @@ services:
       KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
       KC_DB_USERNAME: keycloak
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KEYCLOAK_PASSWORD: ${KEYCLOAK_PASSWORD}
+      APP_PASS: ${APP_PASS}
       KC_HOSTNAME: https://${DOMAIN_NAME:-localhost}/auth
       KC_HTTP_ENABLED: "true"
       KC_HTTP_RELATIVE_PATH: /auth

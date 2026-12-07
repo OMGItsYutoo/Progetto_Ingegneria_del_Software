@@ -2,7 +2,11 @@
 set -e
 
 [ -f /run/secrets/kc_db_password ] && export KC_DB_PASSWORD="$(tr -d '\r' < /run/secrets/kc_db_password)"
-[ -f /run/secrets/kc_admin_password ] && export KC_BOOTSTRAP_ADMIN_PASSWORD="$(tr -d '\r' < /run/secrets/kc_admin_password)"
+if [ -f /run/secrets/kc_admin_password ]; then
+  export KC_BOOTSTRAP_ADMIN_PASSWORD="$(tr -d '\r' < /run/secrets/kc_admin_password)"
+elif [ -n "${KEYCLOAK_PASSWORD:-}" ]; then
+  export KC_BOOTSTRAP_ADMIN_PASSWORD="${KEYCLOAK_PASSWORD}"
+fi
 
 if [ ! -f /opt/keycloak/realm-template.json ]; then
   echo "WARN: /opt/keycloak/realm-template.json non trovato, salto import realm" >&2
@@ -10,7 +14,11 @@ elif [ ! -f /run/secrets/oidc_client_secret ]; then
   echo "WARN: /run/secrets/oidc_client_secret non trovato, salto import realm" >&2
 else
   OIDC_SECRET="$(tr -d '\r' < /run/secrets/oidc_client_secret)"
-  APP_PASS="$(tr -d '\r\n' < /run/secrets/app_test_password)"
+  if [ -f /run/secrets/app_test_password ]; then
+    APP_PASS="$(tr -d '\r\n' < /run/secrets/app_test_password)"
+  else
+    APP_PASS="${APP_PASS:-}"
+  fi
   DOMAIN="${DOMAIN_NAME:-localhost}"
 
   while IFS= read -r line || [ -n "$line" ]; do
