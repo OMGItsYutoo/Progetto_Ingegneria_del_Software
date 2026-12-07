@@ -2,6 +2,8 @@ package boundary;
 
 import entity.Prenotazione;
 import exception.OperationException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -77,13 +79,19 @@ public class BClienteRegistrato {
             @RequestParam(required = false, name = "accessori") List<Integer> accessoriId,
             @RequestParam String dataRitiro,
             @RequestParam String dataConsegna,
-            @RequestParam String email,
-            @RequestParam String password,
             @RequestParam String targa,
+            @AuthenticationPrincipal OidcUser oidcUser,
             Model model) {
         try {
-            Prenotazione prenotazione = gestioneSistema.prenotazioneScooter(
-                    accessoriId, dataRitiro, dataConsegna, email, password, targa
+            if (oidcUser == null) {
+                model.addAttribute("error", "Utente non autenticato");
+                return "error";
+            }
+            String email = oidcUser.getEmail();
+            String nome = oidcUser.getGivenName() != null ? oidcUser.getGivenName() : oidcUser.getPreferredUsername();
+            String cognome = oidcUser.getFamilyName() != null ? oidcUser.getFamilyName() : "";
+            Prenotazione prenotazione = gestioneSistema.prenotazioneScooterOidc(
+                    accessoriId, dataRitiro, dataConsegna, email, nome, cognome, targa
             );
 
             model.addAttribute("prenotazione", prenotazione);

@@ -15,7 +15,11 @@
             <option value="en" th:selected="${#locale.language == 'en'}">ENG</option>
             <option value="es" th:selected="${#locale.language == 'es'}">SPA</option>
         </select>
-        <a href="/register" class="btn btn-register" th:text="#{common.register}">Register</a>
+        <a th:if="${#httpServletRequest.remoteUser == null}" th:href="@{/oauth2/authorization/keycloak}" class="btn btn-login" th:text="#{common.login}">Accedi</a>
+        <a th:if="${#httpServletRequest.remoteUser == null}" th:href="@{/oauth2/authorization/keycloak(action='register')}" class="btn btn-register" th:text="#{common.register}">Register</a>
+        <form th:if="${#httpServletRequest.remoteUser != null}" th:action="@{/logout}" method="post" style="display:inline; margin:0;">
+            <button type="submit" class="btn btn-login" th:text="#{common.logout}">Esci</button>
+        </form>
     </div>
 </div>
 <div class="container">

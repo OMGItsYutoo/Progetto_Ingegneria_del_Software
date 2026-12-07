@@ -176,6 +176,46 @@ public class GestioneSistemaPrenotazione {
      * @see #autenticazioneUtente(String, String)
      * @see #calcoloCostoPrenotazione(Prenotazione)
      */
+    public Prenotazione prenotazioneScooterOidc(List<Integer> accId, String dataRitiro, String dataConsegna, String email, String nome, String cognome, String targa) throws OperationException {
+        isTargaValida(targa);
+        validaIntervalloDate(dataRitiro, dataConsegna);
+        try {
+            Scooter s = ScooterDAO.readScooter(targa);
+            if (s == null) {
+                throw new OperationException("Scooter non trovato");
+            }
+
+            ClienteRegistrato cr = ClienteRegistratoDAO.readClienteRegistrato(email);
+            if (cr == null) {
+                cr = new ClienteRegistrato(nome, cognome, email);
+                ClienteRegistratoDAO.createClienteRegistrato(cr);
+            }
+
+            this.prenotazioneControl.creaPrenotazione(dataRitiro, dataConsegna, cr, s);
+            Prenotazione eP = this.prenotazioneControl.getPrenotazioneInCorso();
+
+            List<Accessorio> acc = new ArrayList<>();
+            if (accId != null) {
+                for (int id : accId) {
+                    Accessorio a = AccessorioDAO.readAccessorio(id);
+                    if (a != null) {
+                        acc.add(a);
+                    } else {
+                        throw new OperationException("Accessorio non trovato");
+                    }
+                }
+            }
+
+            eP.setAccessori(acc);
+            float costo = calcoloCostoPrenotazione(eP);
+            eP.setCostoTotale(costo);
+            
+            return eP;
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+
     public Prenotazione prenotazioneScooter(List<Integer> accId, String dataRitiro, String dataConsegna, String email, String password, String targa) throws OperationException {
         isTargaValida(targa);
         validaIntervalloDate(dataRitiro, dataConsegna);

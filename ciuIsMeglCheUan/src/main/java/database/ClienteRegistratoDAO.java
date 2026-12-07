@@ -17,9 +17,9 @@ public class ClienteRegistratoDAO {
             try (PreparedStatement ps = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, cliente.getNome());
                 ps.setString(2, cliente.getCognome());
-                ps.setString(3, cliente.getDataDiNascita());
+                ps.setString(3, "NULL");
                 ps.setString(4, cliente.getEmail());
-                ps.setString(5, cliente.getPassword());
+                ps.setString(5, "NULL");
 
                 int affectedRows = ps.executeUpdate();
                 if (affectedRows == 0) {

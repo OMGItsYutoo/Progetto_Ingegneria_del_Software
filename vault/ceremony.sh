@@ -31,6 +31,15 @@ vault kv put secret/ciuismeglchuan/db \
   db_password="$DB_PASS" \
   db_root_password="$DB_ROOT_PASS"
 
+KC_DB_PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24)
+KC_ADMIN_PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24)
+OIDC_SECRET=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)
+
+vault kv put secret/ciuismeglchuan/keycloak \
+  kc_db_password="$KC_DB_PASS" \
+  kc_admin_password="$KC_ADMIN_PASS" \
+  oidc_client_secret="$OIDC_SECRET"
+
 echo "=== 3. CONFIGURAZIONE PKI (SOLO INTERMEDIATE CA 4096 -> LEAF 3072) ==="
 echo "Nota: la Root CA è esterna/offline e NON viene generata né salvata in Vault."
 vault secrets enable -path=pki_int pki
@@ -77,6 +86,9 @@ path "secret/data/ciuismeglchuan/db" {
 }
 path "pki_int/issue/ciuismeglchuan-server" {
   capabilities = ["create", "update"]
+}
+path "secret/data/ciuismeglchuan/keycloak" {
+  capabilities = ["read"]
 }
 POLICY
 

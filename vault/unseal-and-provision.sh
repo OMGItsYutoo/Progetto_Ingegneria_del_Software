@@ -27,6 +27,12 @@ vault kv get -field=db_password secret/ciuismeglchuan/db > /run/secrets/spring.d
 vault kv get -field=db_root_password secret/ciuismeglchuan/db > /run/secrets/db_root_password
 chmod 644 /run/secrets/db_password /run/secrets/spring.datasource.password /run/secrets/db_root_password
 
+# Iniezione password Keycloak in RAM (/run/secrets)
+vault kv get -field=kc_db_password secret/ciuismeglchuan/keycloak > /run/secrets/kc_db_password
+vault kv get -field=kc_admin_password secret/ciuismeglchuan/keycloak > /run/secrets/kc_admin_password
+vault kv get -field=oidc_client_secret secret/ciuismeglchuan/keycloak > /run/secrets/oidc_client_secret
+chmod 444 /run/secrets/kc_db_password /run/secrets/kc_admin_password /run/secrets/oidc_client_secret
+
 # Emissione certificato server (RSA 3072, 180gg) -> solo fullchain.crt + server.key in /certs
 CERT_JSON=$(vault write -format=json pki_int/issue/ciuismeglchuan-server \
   common_name="${DOMAIN_NAME}" \

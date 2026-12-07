@@ -73,12 +73,15 @@ services:
     depends_on:
       mysql-db:
         condition: service_healthy
+      vault-init:
+        condition: service_healthy
     expose:
       - "8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/${MYSQL_DATABASE}?allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
       SERVER_FORWARD_HEADERS_STRATEGY: native
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
     volumes:
       - runtime_secrets:/run/secrets:ro
     networks:
@@ -90,7 +93,7 @@ services:
     container_name: ciuismeglchuan-apache
     restart: unless-stopped
     environment:
-      - DOMAIN_NAME=${DOMAIN_NAME}
+      - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
     depends_on:
       app:
         condition: service_started
@@ -116,10 +119,84 @@ services:
     networks:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.6
+  
+  keycloak-db:
+    image: postgres:16-alpine
+    container_name: ciuismeglchuan-keycloak-db
+    restart: unless-stopped
+    depends_on:
+      vault-init:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD_FILE: /run/secrets/kc_db_password
+    volumes:
+      - keycloak_pgdata:/var/lib/postgresql/data
+      - runtime_secrets:/run/secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      auth_net:
+        ipv4_address: 172.22.0.2
+  
+  keycloak:
+    build: ./keycloak
+    container_name: ciuismeglchuan-keycloak
+    restart: unless-stopped
+    depends_on:
+      vault-init:
+        condition: service_healthy
+      keycloak-db:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_HOSTNAME: https://${DOMAIN_NAME:-localhost}/auth
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+    read_only: true
+    tmpfs:
+      - /tmp:uid=1000,gid=0,mode=0700
+      - /opt/keycloak/data/tmp:uid=1000,gid=0,mode=0700
+      - /opt/keycloak/data/import:uid=1000,gid=0,mode=0700
+      - /opt/keycloak/data/transaction-logs:uid=1000,gid=0,mode=0700
+    volumes:
+      - ./keycloak/entrypoint.sh:/opt/keycloak/bin/vault-entrypoint.sh:ro
+      - ./keycloak/realm-template.json:/opt/keycloak/realm-template.json:ro
+      - runtime_secrets:/run/secrets:ro
+    entrypoint: ["/opt/keycloak/bin/vault-entrypoint.sh"]
+    command: ["start", "--optimized","--import-realm"]
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && echo -e 'GET /auth/health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      ciuismeglchuan_net:
+        ipv4_address: 172.20.0.7
+      auth_net:
+        ipv4_address: 172.22.0.3
 
 volumes:
   vault_data:
   mysql_data:
+  keycloak_pgdata:
   apache_certs:
     driver_opts:
       type: tmpfs
@@ -137,3 +214,9 @@ networks:
     ipam:
       config:
         - subnet: 172.20.0.0/24
+  auth_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.22.0.0/24

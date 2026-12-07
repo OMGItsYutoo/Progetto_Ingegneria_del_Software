@@ -1,0 +1,98 @@
+{
+  "realm": "ciuismeglchuan",
+  "enabled": true,
+  "loginTheme": "ciuismeglchuan",
+  "registrationAllowed": true,
+  "sslRequired": "external",
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 5,
+  "eventsEnabled": true,
+  "eventsExpiration": 604800,
+  "eventsListeners": [
+    "jboss-logging"
+  ],
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "USER",
+        "description": "Utente applicativo standard"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Amministratore applicativo"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "springboot-app",
+      "name": "Ciuismeglchuan Spring Boot",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "__OIDC_CLIENT_SECRET__",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "https://__DOMAIN_NAME__/login/oauth2/code/keycloak"
+      ],
+      "webOrigins": [
+        "https://__DOMAIN_NAME__"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://__DOMAIN_NAME__/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "utente",
+      "email": "utente@ciuismeglchuan.local",
+      "firstName": "Mario",
+      "lastName": "Rossi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "USER"
+      ]
+    },
+    {
+      "username": "admin-app",
+      "email": "admin@ciuismeglchuan.local",
+      "firstName": "Admin",
+      "lastName": "Ciuismeglchuan",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "USER",
+        "ADMIN"
+      ]
+    }
+  ]
+}
