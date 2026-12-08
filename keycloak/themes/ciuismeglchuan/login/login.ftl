@@ -48,10 +48,17 @@
                     <input tabindex="2" id="password" name="password" type="password" autocomplete="current-password" required />
                 </div>
 
+                <#if realm.resetPasswordAllowed>
+                    <div class="form-group forgot-password-wrapper">
+                        <a tabindex="3" href="${url.loginResetCredentialsUrl}" class="forgot-password-link">${msg("doForgotPassword")}</a>
+                    </div>
+                </#if>
+
                 <input type="hidden" id="id-hidden-input" name="credentialId" <#if auth.selectedCredential?has_content>value="${auth.selectedCredential}"</#if>/>
                 <button tabindex="4" class="btn-submit-register" name="login" id="kc-login" type="submit">${msg("doLogIn")}</button>
             </form>
-            <#if realm.password && social.providers??>
+
+            <#if social.providers??>
                 <div id="kc-social-providers" style="margin-top: 20px;">
                     <div style="display: flex; align-items: center; text-align: center; color: #6b7280; font-size: 13px; margin-bottom: 14px;">
                         <span style="flex: 1; border-bottom: 1px solid #d1d5db;"></span>
