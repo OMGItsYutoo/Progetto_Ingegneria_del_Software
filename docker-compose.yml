@@ -35,7 +35,7 @@ services:
       - apache_certs:/certs
     entrypoint: ["/bin/sh", "/unseal-and-provision.sh"]
     healthcheck:
-      test: ["CMD-SHELL", "test -f /run/secrets/db_password && test -f /certs/server.key"]
+      test: ["CMD-SHELL", "test -s /run/secrets/db_password && test -s /certs/server.key && test -s /certs/fullchain.crt"]
       interval: 2s
       timeout: 2s
       retries: 15

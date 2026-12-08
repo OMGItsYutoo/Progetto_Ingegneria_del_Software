@@ -48,7 +48,7 @@ printf '%b\n%b\n' "$CERT_PEM" "$CA_PEM" | sed '/^$/d' > /certs/fullchain.crt
 printf '%b\n' "$KEY_PEM" | sed '/^$/d' > /certs/server.key
 
 chown 0:33 /certs /certs/server.key
-chown 0:0 /certs/fullchain.crt
+chown 0:33 /certs/fullchain.crt
 chmod 750 /certs
 chmod 644 /certs/fullchain.crt
 chmod 440 /certs/server.key
