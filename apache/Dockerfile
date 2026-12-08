@@ -12,6 +12,10 @@ RUN apt-get update && \
     echo "LoadModule security2_module modules/mod_security2.so" >> /usr/local/apache2/conf/httpd.conf && \
     rm -rf /var/lib/apt/lists/*
 
+# Threaded MPM (Multi-Processing Module) is not compatible with ModSecurity, so we need to disable it and enable the prefork MPM instead.
+RUN sed -i 's|^LoadModule mpm_event_module|#LoadModule mpm_event_module|' /usr/local/apache2/conf/httpd.conf && \
+    sed -i 's|^#LoadModule mpm_prefork_module|LoadModule mpm_prefork_module|' /usr/local/apache2/conf/httpd.conf
+
 RUN cp /etc/modsecurity/modsecurity.conf-recommended /usr/local/apache2/conf/extra/modsecurity.conf && \
     cp /etc/modsecurity/unicode.mapping /usr/local/apache2/conf/extra/unicode.mapping && \
     cp -r /usr/share/modsecurity-crs /usr/local/apache2/conf/extra/modsecurity-crs && \
