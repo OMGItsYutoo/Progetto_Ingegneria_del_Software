@@ -2,3 +2,4 @@
 *.crt
 helper.txt
 rootCA
+oidc*

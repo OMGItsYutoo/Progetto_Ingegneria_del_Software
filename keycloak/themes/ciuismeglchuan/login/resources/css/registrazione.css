@@ -108,3 +108,34 @@
     transform: translateY(-2px);
     box-shadow: 0 12px 25px rgba(0, 122, 184, 0.4);
 }
+
+.kc-social-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Stile standard Keycloak / Google (rettangolare squadrato, sfondo bianco) */
+.kc-social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #ffffff;
+    color: #3c4043;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.kc-social-btn:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}

@@ -18,6 +18,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestResolver;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestCustomizers;
 import org.springframework.security.oauth2.core.oidc.user.OidcUserAuthority;
@@ -86,7 +87,17 @@ public class SecurityConfig {
                 )
                 .userInfoEndpoint(userInfo -> userInfo
                     .userAuthoritiesMapper(userAuthoritiesMapper())
-                )
+                ).failureHandler((request, response, exception) -> {
+                    if (exception instanceof OAuth2AuthenticationException) {
+                        OAuth2AuthenticationException oauthEx = (OAuth2AuthenticationException) exception;
+                        if ("authorization_request_not_found".equals(oauthEx.getError().getErrorCode())) {
+                            // La nuova scheda ha già completato il login: reindirizza la vecchia alla home
+                            response.sendRedirect("/");
+                            return;
+                        }
+                    }
+                    response.sendRedirect("/login?error");
+                })
             )
             .logout(logout -> logout
                 .logoutSuccessHandler((request, response, authentication) -> {

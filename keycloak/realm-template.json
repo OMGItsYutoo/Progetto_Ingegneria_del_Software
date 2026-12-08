@@ -3,6 +3,12 @@
   "enabled": true,
   "loginTheme": "ciuismeglchuan",
   "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "verifyEmail": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
   "sslRequired": "external",
   "bruteForceProtected": true,
   "permanentLockout": false,
@@ -19,6 +25,20 @@
   ],
   "adminEventsEnabled": true,
   "adminEventsDetailsEnabled": true,
+  "smtpServer": {
+    "password": "__SMTP_PASSWORD__",
+    "replyToDisplayName": "",
+    "starttls": "false",
+    "auth": "true",
+    "port": "465",
+    "host": "authsmtp.securemail.pro",
+    "replyTo": "",
+    "from": "accountverification@ciuismeglchuan.it",
+    "fromDisplayName": "CiuIsMeglCheUan",
+    "envelopeFrom": "",
+    "ssl": "true",
+    "user": "accountverification@ciuismeglchuan.it"
+  },
   "roles": {
     "realm": [
       {
@@ -93,6 +113,43 @@
         "USER",
         "ADMIN"
       ]
+    }
+  ],
+  "identityProviders": [
+    {
+      "alias": "google",
+      "displayName": "Google",
+      "providerId": "google",
+      "enabled": true,
+      "updateProfileFirstLoginMode": "on",
+      "trustEmail": true,
+      "storeToken": false,
+      "addReadTokenRoleOnCreate": false,
+      "authenticateByDefault": false,
+      "linkOnly": false,
+      "hideOnLogin": false,
+      "config": {
+        "acceptsPromptNoneForwardFromClient": "false",
+        "clientId": "__GOOGLE_CLIENT_ID__",
+        "disableUserInfo": "false",
+        "filteredByClaim": "false",
+        "syncMode": "LEGACY",
+        "clientSecret": "__GOOGLE_CLIENT_SECRET__",
+        "caseSensitiveOriginalUsername": "false",
+        "prompt": "select_account",
+        "guiOrder": "1"
+      }
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "name": "assign-default-user-role",
+      "identityProviderAlias": "google",
+      "identityProviderMapper": "oidc-hardcoded-role-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "role": "USER"
+      }
     }
   ]
 }

@@ -20,6 +20,9 @@ else
     APP_PASS="${APP_PASS:-}"
   fi
   DOMAIN="${DOMAIN_NAME:-localhost}"
+  GOOGLE_CID="${GOOGLE_CLIENT_ID:-}"
+  GOOGLE_CSEC="${GOOGLE_CLIENT_SECRET:-}"
+  SMTP_PASS="${SMTP_PASSWORD:-}"
 
   while IFS= read -r line || [ -n "$line" ]; do
     line="$(printf '%s' "$line" | tr -d '\r')"
@@ -32,6 +35,15 @@ else
         ;;
       *__DOMAIN_NAME__*)
         line="${line%%__DOMAIN_NAME__*}${DOMAIN}${line#*__DOMAIN_NAME__}"
+        ;;
+      *__GOOGLE_CLIENT_ID__*)
+        line="${line%%__GOOGLE_CLIENT_ID__*}${GOOGLE_CID}${line#*__GOOGLE_CLIENT_ID__}"
+        ;;
+      *__GOOGLE_CLIENT_SECRET__*)
+        line="${line%%__GOOGLE_CLIENT_SECRET__*}${GOOGLE_CSEC}${line#*__GOOGLE_CLIENT_SECRET__}"
+        ;;
+      *__SMTP_PASSWORD__*)
+        line="${line%%__SMTP_PASSWORD__*}${SMTP_PASS}${line#*__SMTP_PASSWORD__}"
         ;;
     esac
     printf '%s\n' "$line"

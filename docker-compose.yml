@@ -171,6 +171,9 @@ services:
       KC_PROXY_HEADERS: xforwarded
       KC_HEALTH_ENABLED: "true"
       DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
     read_only: true
     tmpfs:
       - /tmp:uid=1000,gid=0,mode=0700
