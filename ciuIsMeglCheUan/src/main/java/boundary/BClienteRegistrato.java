@@ -163,17 +163,23 @@ public class BClienteRegistrato {
         }
     }
 
-    /**
+    
+
+    /* 
+    
      * Mostra il form di registrazione per un nuovo cliente.
      *
      * @return Nome del template di registrazione
-     */
+
     @GetMapping({"/registrazione", "/register"})
     public String mostraFormRegistrazione() {
         return "registrazione";
     }
+    */
 
-    /**
+
+
+    /*
      * Gestisce la registrazione di un nuovo cliente.
      *
      * @param nome Nome del cliente
@@ -183,7 +189,7 @@ public class BClienteRegistrato {
      * @param password Password in chiaro del cliente
      * @param model Oggetto Model di Spring per passare dati alla vista
      * @return Redirect alla home in caso di successo, altrimenti il form con errore
-     */
+     
     @PostMapping("/registrazione")
     public String registraCliente(
             @RequestParam String nome,
@@ -204,5 +210,6 @@ public class BClienteRegistrato {
             return "registrazione";
         }
     }
+        */
 }
 

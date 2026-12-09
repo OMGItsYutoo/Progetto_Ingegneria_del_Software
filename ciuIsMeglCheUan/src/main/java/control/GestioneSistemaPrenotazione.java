@@ -6,6 +6,7 @@ import exception.DAOException;
 import exception.DBConnectionException;
 import exception.OperationException;
 import util.OpzioniPrenotazioneResult;
+import util.PrenotazioneDettaglio;
 
 import java.time.LocalDate;
 import java.time.MonthDay;
@@ -603,4 +604,39 @@ public class GestioneSistemaPrenotazione {
             throw new OperationException("La località può contenere solo lettere, spazi e apostrofi.");
         }
     }
+
+    public List<PrenotazioneDettaglio> visualizzaTuttePrenotazioni(String localita) throws OperationException {
+    String filtro = (localita != null && !localita.trim().isEmpty()) ? localita.trim() : null;
+    if (filtro != null) {
+        isValidaLocalita(filtro);
+    }
+    try {
+        return PrenotazioneDAO.readAllPrenotazioniDettaglio(filtro);
+    } catch (DAOException | DBConnectionException e) {
+        throw new OperationException(e.getMessage());
+    }
+}
+
+public List<String> visualizzaLocalitaAgenzie() throws OperationException {
+    try {
+        return PrenotazioneDAO.readLocalitaAgenzie();
+    } catch (DAOException | DBConnectionException e) {
+        throw new OperationException(e.getMessage());
+    }
+}
+
+public void eliminaPrenotazione(int id) throws OperationException {
+    if (id <= 0) {
+        throw new OperationException("ID prenotazione non valido.");
+    }
+    try {
+        int deleted = PrenotazioneDAO.deletePrenotazioneById(id);
+        if (deleted == 0) {
+            throw new OperationException("Prenotazione non trovata.");
+        }
+    } catch (DAOException | DBConnectionException e) {
+        throw new OperationException(e.getMessage());
+    }
+}
+
 }

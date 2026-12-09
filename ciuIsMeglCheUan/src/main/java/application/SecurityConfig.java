@@ -75,7 +75,7 @@ public class SecurityConfig {
                     "/scooters", "/opzioniPrenotazione",
                     "/registrazione", "/registrazione/**",
                     "/error", "/favicon.ico",
-                    "/*.css", "/js/**", "/logo.png"
+                    "/*.css", "/js/**", "/logo.png", "/dashboard/**"
                 ).permitAll()
                 .antMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Prenotazioni</title>
+    <link rel="stylesheet" th:href="@{/home.css}">
+    <link rel="stylesheet" th:href="@{/dashboard.css}">
+    <script th:src="@{/js/dashboard.js}" defer ></script>
+</head>
+<body class="dashboard-body">
+<div class="top-bar">
+    <div class="auth-buttons">
+        <a th:href="@{/}" class="btn btn-register" th:text="#{common.home}">Home</a>
+        <span th:if="${loggedUserName != null}" class="user-pill" th:text="${loggedUserName}">Utente</span>
+        <form th:action="@{/logout}" method="post" style="display:inline; margin:0;">
+            <button type="submit" class="btn btn-login" th:text="#{common.logout}">Esci</button>
+        </form>
+    </div>
+</div>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div>
+            <h1>Dashboard Prenotazioni</h1>
+            <p class="dashboard-subtitle">Monitoraggio globale di tutte le prenotazioni, ricavi e noleggi per agenzia</p>
+        </div>
+        <a th:href="@{/}" class="btn btn-login">← Torna alla Ricerca</a>
+    </div>
+
+    <!-- Banner verde di conferma dopo eliminazione (?deleted=true) -->
+    <div th:if="${deleted}" class="alert-banner">
+        Prenotazione eliminata correttamente dal sistema.
+    </div>
+
+    <!-- 3 KPI Cards -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Prenotazioni Totali</div>
+            <div class="kpi-value" th:text="${totalePrenotazioni}">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Attive o Future</div>
+            <div class="kpi-value" th:text="${prenotazioniAttive}">0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Ricavo Complessivo</div>
+            <div class="kpi-value" th:text="|${#numbers.formatDecimal(ricavoTotale, 1, 2)} €|">0.00 €</div>
+        </div>
+    </div>
+
+    <!-- Pannello filtro + tabella -->
+    <div class="dashboard-panel">
+        <div class="filter-bar">
+            <form method="get" th:action="@{/dashboard/prenotazioni}" class="filter-form">
+                <label for="localita" style="font-weight:600; color:#374151;">Filtra per sede:</label>
+                <select id="localita" name="localita" class="filter-select">
+                    <option value="" th:selected="${localitaSelezionata == ''}">Tutte le località</option>
+                    <option th:each="loc : ${localitaDisponibili}"
+                            th:value="${loc}"
+                            th:text="${loc}"
+                            th:selected="${loc == localitaSelezionata}">Roma</option>
+                </select>
+                <button type="submit" class="btn-primary-action">Applica Filtro</button>
+                <a th:if="${localitaSelezionata != ''}" th:href="@{/dashboard/prenotazioni}" class="btn-secondary-action">Reset</a>
+            </form>
+        </div>
+
+        <div th:if="${#lists.isEmpty(prenotazioni)}" class="empty-state">
+            Nessuna prenotazione trovata per i filtri selezionati.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(prenotazioni)}" class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Sede / Agenzia</th>
+                    <th>Scooter</th>
+                    <th>Periodo</th>
+                    <th>Accessori</th>
+                    <th>Totale</th>
+                    <th>Azioni</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${prenotazioni}">
+                    <td><strong th:text="|#${p.id}|">#1</strong></td>
+                    <td>
+                        <strong th:text="|${p.clienteNome} ${p.clienteCognome}|">Mario Rossi</strong>
+                        <span class="sub-text" th:text="${p.clienteEmail}">mario@email.it</span>
+                    </td>
+                    <td>
+                        <strong th:text="${p.agenziaLocalita}">Roma</strong>
+                        <span class="sub-text" th:text="${p.agenziaIndirizzo}">Via del Corso 45</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-targa" th:text="${p.scooterTarga}">AB123CD</span>
+                        <span class="sub-text" th:text="|${p.scooterCilindrata} cc · ${p.scooterTipologia}|">125 cc · elettrico</span>
+                    </td>
+                    <td>
+                        <span th:text="${p.dataRitiro}">2026-11-17</span> →
+                        <span th:text="${p.dataConsegna}">2026-11-19</span>
+                    </td>
+                    <td th:text="${p.accessoriDescrizione}">Casco integrale</td>
+                    <td><strong th:text="|${#numbers.formatDecimal(p.costoTotale, 1, 2)} €|">57.00 €</strong></td>
+                    <td>
+                        <form th:action="@{/dashboard/prenotazioni/elimina}"
+                                method="post"
+                                class="js-confirm-delete"
+                                th:attr="data-confirm=|Sei sicuro di voler eliminare la prenotazione #${p.id} (${p.scooterTarga})?|"
+                                style="margin:0;">
+                                <input type="hidden" name="id" th:value="${p.id}" />
+                                <input type="hidden" name="localita" th:value="${localitaSelezionata}" />
+                                <button type="submit" class="btn-danger-sm">Elimina</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="powered-by">
+        <p class="credits" th:text="#{common.credits}">Provided by CiùIsMeglCheUan</p>
+    </div>
+</div>
+</body>
+</html>

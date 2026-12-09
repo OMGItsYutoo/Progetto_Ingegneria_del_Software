@@ -93,6 +93,12 @@
             <version>4.5.1</version>
             <scope>test</scope>
         </dependency>
+        
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-policy-enforcer</artifactId>
+            <version>21.1.2</version>
+        </dependency>
     </dependencies>
 
     <build>
