@@ -50,10 +50,42 @@
         "description": "Utente applicativo standard"
       },
       {
+        "name": "DIRETTORE",
+        "description": "Utente amministrativo"
+      },
+      {
+        "name": "MANUTENTORE",
+        "description": "Personale addetto alla sicurezza e alla verifica dei log"
+      },
+      {
         "name": "ADMIN",
         "description": "Amministratore applicativo"
+      },
+      {
+        "name": "default-roles-ciuismeglchuan",
+        "description": "${role_default-roles}",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "offline_access",
+            "uma_authorization",
+            "USER"
+          ],
+          "client": {
+            "account": [
+              "view-profile",
+              "manage-account"
+            ]
+          }
+        }
       }
     ]
+  },
+  "defaultRole": {
+    "name": "default-roles-ciuismeglchuan",
+    "description": "${role_default-roles}",
+    "composite": true,
+    "clientRole": false
   },
   "clients": [
     {
@@ -67,7 +99,9 @@
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
-      "serviceAccountsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": true,
+      "fullScopeAllowed": true,
       "redirectUris": [
         "https://__DOMAIN_NAME__/login/oauth2/code/keycloak"
       ],
@@ -76,11 +110,182 @@
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "https://__DOMAIN_NAME__/*"
+        "post.logout.redirect.uris": "https://__DOMAIN_NAME__/*",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "authorizationSettings": {
+        "allowRemoteResourceManagement": true,
+        "policyEnforcementMode": "ENFORCING",
+        "decisionStrategy": "UNANIMOUS",
+        "scopes": [
+          {
+            "name": "GET",
+            "iconUri": ""
+          },
+          {
+            "name": "POST",
+            "iconUri": ""
+          }
+        ],
+        "resources": [
+          {
+            "name": "Default Resource",
+            "type": "urn:springboot-app:resources:default",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "uris": [
+              "/*"
+            ]
+          },
+          {
+            "name": "prenotazione-creazione",
+            "displayName": "Creazione e Conferma Prenotazione",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "uris": [
+              "/annullaPrenotazione",
+              "/confermaPrenotazione",
+              "/prenotazione"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ]
+          },
+          {
+            "name": "dashboard-prenotazioni",
+            "displayName": "Dashboard Prenotazioni",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "uris": [
+              "/dashboard/prenotazioni/*",
+              "/dashboard/prenotazioni"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "name": "Default Policy",
+            "description": "A policy that grants access only for users within this realm",
+            "type": "js",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "code": "// by default, grants any permission associated with this policy\n$evaluation.grant();\n"
+            }
+          },
+          {
+            "name": "policy-ruolo-user",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"USER\",\"required\":true}]"
+            }
+          },
+          {
+            "name": "policy-ruolo-direttore",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"DIRETTORE\",\"required\":true}]"
+            }
+          },
+          {
+            "name": "policy-ruolo-manutentore",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"MANUTENTORE\",\"required\":true}]"
+            }
+          },
+          {
+            "name": "Default Permission",
+            "description": "A permission that applies to the default resource type",
+            "type": "resource",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "defaultResourceType": "urn:springboot-app:resources:default",
+              "applyPolicies": "[\"Default Policy\"]"
+            }
+          },
+          {
+            "name": "perm-dashboard-prenotazioni-read",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"dashboard-prenotazioni\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"policy-ruolo-direttore\"]"
+            }
+          },
+          {
+            "name": "perm-dashboard-prenotazioni-write",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"dashboard-prenotazioni\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"policy-ruolo-direttore\"]"
+            }
+          },
+          {
+            "name": "perm-prenotazione-creazione",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"prenotazione-creazione\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"policy-ruolo-user\"]"
+            }
+          }
+        ]
       }
     }
   ],
   "users": [
+    {
+      "username": "service-account-springboot-app",
+      "enabled": true,
+      "emailVerified": false,
+      "serviceAccountClientId": "springboot-app",
+      "realmRoles": [
+        "default-roles-ciuismeglchuan"
+      ],
+      "clientRoles": {
+        "springboot-app": [
+          "uma_protection"
+        ]
+      }
+    },
     {
       "username": "utente",
       "email": "utente@ciuismeglchuan.local",
@@ -97,6 +302,42 @@
       ],
       "realmRoles": [
         "USER"
+      ]
+    },
+    {
+      "username": "direttore",
+      "email": "direttore@ciuismeglchuan.local",
+      "firstName": "Laura",
+      "lastName": "Bianchi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DIRETTORE"
+      ]
+    },
+    {
+      "username": "manutentore",
+      "email": "manutentore@ciuismeglchuan.local",
+      "firstName": "Luca",
+      "lastName": "Verdi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MANUTENTORE"
       ]
     },
     {

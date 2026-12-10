@@ -13,11 +13,11 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/dashboard/prenotazioni")
-public class BTitolare {
+public class BDirettore {
 
     private final GestioneSistemaPrenotazione gestioneSistema;
 
-    public BTitolare() {
+    public BDirettore() {
         this.gestioneSistema = GestioneSistemaPrenotazione.getInstance();
     }
 
@@ -49,7 +49,7 @@ public class BTitolare {
             model.addAttribute("ricavoTotale", ricavoTotale);
             model.addAttribute("prenotazioniAttive", attiveOFuture);
             model.addAttribute("deleted", Boolean.TRUE.equals(deleted));
-            return "titolare-prenotazioni";
+            return "direttore-prenotazioni";
         } catch (OperationException e) {
             model.addAttribute("error", e.getMessage());
             return "error";

@@ -1,58 +1,78 @@
 package application;
-
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
+ 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.authority.mapping.GrantedAuthoritiesMapper;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.oauth2.core.oidc.user.OidcUser;
-import org.springframework.web.util.UriComponentsBuilder;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientProvider;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientProviderBuilder;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
-import javax.servlet.http.HttpServletRequest;
+import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
+import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizedClientManager;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestCustomizers;
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestResolver;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizedClientRepository;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
-import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestCustomizers;
-import org.springframework.security.oauth2.core.oidc.user.OidcUserAuthority;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.web.SecurityFilterChain;
-
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import org.springframework.web.util.UriComponentsBuilder;
+ 
+import javax.servlet.http.HttpServletRequest;
+ 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
+ 
     @Value("${spring.security.oauth2.client.provider.keycloak.end-session-uri}")
     private String endSessionUri;
-
+ 
+    @Bean
+    public OAuth2AuthorizedClientManager authorizedClientManager(
+            ClientRegistrationRepository clientRegistrationRepository,
+            OAuth2AuthorizedClientRepository authorizedClientRepository) {
+ 
+        OAuth2AuthorizedClientProvider provider = OAuth2AuthorizedClientProviderBuilder.builder()
+                .authorizationCode()
+                .refreshToken()
+                .build();
+ 
+        DefaultOAuth2AuthorizedClientManager manager = new DefaultOAuth2AuthorizedClientManager(
+                clientRegistrationRepository, authorizedClientRepository);
+        manager.setAuthorizedClientProvider(provider);
+        return manager;
+    }
+ 
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            ClientRegistrationRepository clientRegistrationRepository) throws Exception {
-
-        org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver defaultResolver =
-                new org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver(
+            ClientRegistrationRepository clientRegistrationRepository,
+            OAuth2AuthorizedClientManager authorizedClientManager,
+            KeycloakPepService keycloakPepService) throws Exception {
+ 
+        KeycloakPepFilter keycloakPepFilter =
+                new KeycloakPepFilter(keycloakPepService, authorizedClientManager);
+ 
+        DefaultOAuth2AuthorizationRequestResolver defaultResolver =
+                new DefaultOAuth2AuthorizationRequestResolver(
                         clientRegistrationRepository, "/oauth2/authorization");
         defaultResolver.setAuthorizationRequestCustomizer(
                 OAuth2AuthorizationRequestCustomizers.withPkce());
-
+ 
         OAuth2AuthorizationRequestResolver pkceResolver = new OAuth2AuthorizationRequestResolver() {
             @Override
             public OAuth2AuthorizationRequest resolve(HttpServletRequest request) {
                 return customize(defaultResolver.resolve(request), request);
             }
-
+ 
             @Override
             public OAuth2AuthorizationRequest resolve(HttpServletRequest request, String clientRegistrationId) {
                 return customize(defaultResolver.resolve(request, clientRegistrationId), request);
             }
-
+ 
             private OAuth2AuthorizationRequest customize(OAuth2AuthorizationRequest req, HttpServletRequest request) {
                 if (req == null || !"register".equals(request.getParameter("action"))) {
                     return req;
@@ -67,36 +87,32 @@ public class SecurityConfig {
                         .build();
             }
         };
-
+ 
         http
             .authorizeHttpRequests(auth -> auth
                 .antMatchers(
                     "/", "/home",
                     "/scooters", "/opzioniPrenotazione",
-                    "/registrazione", "/registrazione/**",
+                    "/registrazione", "/register",
                     "/error", "/favicon.ico",
-                    "/*.css", "/js/**", "/logo.png", "/dashboard/**"
+                    "/*.css", "/js/**", "/logo.png"
                 ).permitAll()
-                .antMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
+            .addFilterAfter(keycloakPepFilter, AuthorizationFilter.class)
             .oauth2Login(oauth2 -> oauth2
-                .failureUrl("/error")
                 .authorizationEndpoint(authorization -> authorization
                     .authorizationRequestResolver(pkceResolver)
                 )
-                .userInfoEndpoint(userInfo -> userInfo
-                    .userAuthoritiesMapper(userAuthoritiesMapper())
-                ).failureHandler((request, response, exception) -> {
+                .failureHandler((request, response, exception) -> {
                     if (exception instanceof OAuth2AuthenticationException) {
                         OAuth2AuthenticationException oauthEx = (OAuth2AuthenticationException) exception;
                         if ("authorization_request_not_found".equals(oauthEx.getError().getErrorCode())) {
-                            // La nuova scheda ha già completato il login: reindirizza la vecchia alla home
                             response.sendRedirect("/");
                             return;
                         }
                     }
-                    response.sendRedirect("/login?error");
+                    response.sendRedirect("/error");
                 })
             )
             .logout(logout -> logout
@@ -116,26 +132,7 @@ public class SecurityConfig {
                 .clearAuthentication(true)
                 .deleteCookies("JSESSIONID")
             );
-
+ 
         return http.build();
-    }
-
-    @Bean
-    public GrantedAuthoritiesMapper userAuthoritiesMapper() {
-        return authorities -> {
-            Set<GrantedAuthority> mapped = new HashSet<>(authorities);
-            for (GrantedAuthority authority : authorities) {
-                if (authority instanceof OidcUserAuthority) {
-                    OidcUserAuthority oidcAuth = (OidcUserAuthority) authority;
-                    Map<String, Object> realmAccess = oidcAuth.getIdToken().getClaimAsMap("realm_access");
-                    if (realmAccess != null && realmAccess.get("roles") instanceof Collection) {
-                        for (Object role : (Collection<?>) realmAccess.get("roles")) {
-                            mapped.add(new SimpleGrantedAuthority("ROLE_" + role.toString().toUpperCase()));
-                        }
-                    }
-                }
-            }
-            return mapped;
-        };
     }
 }
