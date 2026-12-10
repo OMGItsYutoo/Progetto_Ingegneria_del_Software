@@ -1,0 +1,13 @@
+config/wazuh_indexer_ssl_certs/
+*.pem
+*.key
+*.crt
+*.p12
+
+.env
+
+*.log
+*.json
+!config/**/*.json
+
+*internal_users.yml

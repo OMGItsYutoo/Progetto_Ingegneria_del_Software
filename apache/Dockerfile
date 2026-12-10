@@ -82,14 +82,17 @@ RUN sed -i \
     rm -rf /usr/local/apache2/conf/original \
            /usr/local/apache2/conf/extra/httpd-*.conf 
 
-# CIS Sezione 6.2: Log di errore su syslog
-RUN sed -i 's|^ErrorLog .*|ErrorLog "syslog:local1"|' /usr/local/apache2/conf/httpd.conf
+# # CIS Sezione 6.2: Log di errore su syslog
+# RUN sed -i 's|^ErrorLog .*|ErrorLog "syslog:local1"|' /usr/local/apache2/conf/httpd.conf
 
-# CIS Sezione 6.3: Server Access Log configuration
-RUN sed -i 's|CustomLog /proc/self/fd/1 common|CustomLog /proc/self/fd/1 combined|' /usr/local/apache2/conf/httpd.conf
+# # CIS Sezione 6.3: Server Access Log configuration
+# RUN sed -i 's|CustomLog /proc/self/fd/1 common|CustomLog /proc/self/fd/1 combined|' /usr/local/apache2/conf/httpd.conf
 
-# CIS Sezione 6.4: Log rotation (rotatelogs)
-RUN sed -i 's#CustomLog /proc/self/fd/1 .*#CustomLog "|/usr/local/apache2/bin/rotatelogs -l -n 90 /var/run/apache2/logs/access.%Y.%m.%d.log 86400" combined#' /usr/local/apache2/conf/httpd.conf
+# # CIS Sezione 6.4: Log rotation (rotatelogs)
+# RUN sed -i 's#CustomLog /proc/self/fd/1 .*#CustomLog "|/usr/local/apache2/bin/rotatelogs -l -n 90 /var/run/apache2/logs/access.%Y.%m.%d.log 86400" combined#' /usr/local/apache2/conf/httpd.conf
+
+RUN sed -i 's|^ErrorLog .*|ErrorLog /proc/self/fd/2|' /usr/local/apache2/conf/httpd.conf
+RUN sed -i 's|^CustomLog .*|CustomLog /proc/self/fd/1 combined|' /usr/local/apache2/conf/httpd.conf
 
 # CIS Sezione 8.3: Rimozione contenuti di default (icons, htdocs, cgi-bin) per ridurre la superficie di attacco
 RUN rm -rf /usr/local/apache2/icons \

@@ -44,7 +44,7 @@ services:
     image: mysql:8.0
     container_name: ciuismeglchuan-mysql
     restart: unless-stopped
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --log-error-verbosity=3
     depends_on:
       vault-init:
         condition: service_healthy
@@ -122,6 +122,14 @@ services:
   
   keycloak-db:
     image: postgres:16-alpine
+    command:
+    - "postgres"
+    - "-c"
+    - "log_connections=on"
+    - "-c"
+    - "log_disconnections=on"
+    - "-c"
+    - "log_statement=ddl"
     container_name: ciuismeglchuan-keycloak-db
     restart: unless-stopped
     depends_on:
@@ -182,7 +190,7 @@ services:
       - /opt/keycloak/data/transaction-logs:uid=1000,gid=0,mode=0700
     volumes:
       - ./keycloak/entrypoint.sh:/opt/keycloak/bin/vault-entrypoint.sh:ro
-      - ./keycloak/realm-template.json:/opt/keycloak/realm-template.json:ro
+      - ./keycloak/conf/realm-template.json:/opt/keycloak/realm-template.json:ro
       - runtime_secrets:/run/secrets:ro
     entrypoint: ["/opt/keycloak/bin/vault-entrypoint.sh"]
     command: ["start", "--optimized","--import-realm"]

@@ -1,0 +1,149 @@
+<group name="ciuismeglchuan,web,authentication,vault,">
+
+  <!-- ==================== INFRASTRUTTURA (WAF, IDP, VAULT, DB) ==================== -->
+
+  <!-- Alert 100101: Richiesta bloccata dal WAF ModSecurity su Apache -->
+  <rule id="100101" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="log">ModSecurity: Access denied with code 403</field>
+    <description>WAF ModSecurity: attacco web bloccato (403 Forbidden) su Apache.</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100102: Account bloccato dalla Brute Force Detection di Keycloak -->
+  <rule id="100102" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="log">user_temporarily_disabled</field>
+    <description>Keycloak Brute Force Detection: account temporaneamente bloccato per login ravvicinati.</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100103: Login fallito su Keycloak -->
+  <rule id="100103" level="6">
+    <decoded_as>json</decoded_as>
+    <field name="log">LOGIN_ERROR</field>
+    <description>Keycloak: autenticazione fallita (LOGIN_ERROR).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100104: Operazione registrata nell'Audit Log di HashiCorp Vault -->
+  <rule id="100104" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="log">"type":"response"</field>
+    <field name="log">"auth":</field>
+    <field name="log">"operation":</field>
+    <description>HashiCorp Vault: operazione registrata nell'Audit Log.</description>
+  </rule>
+
+  <!-- Alert 100105: Errore o permesso negato su HashiCorp Vault (regola figlia di 100104) -->
+  <rule id="100105" level="12">
+    <if_sid>100104</if_sid>
+    <field name="log" type="pcre2">permission denied|"errors":\["</field>
+    <description>HashiCorp Vault: accesso negato o errore critico nell'Audit Log.</description>
+    <mitre>
+      <id>T1552</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100106: Autenticazione fallita sul Database -->
+  <rule id="100106" level="9">
+    <decoded_as>json</decoded_as>
+    <field name="log">authentication failed|Access denied for user</field>
+    <description>Database: tentativo di autenticazione fallito sul DBMS interno.</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <!-- ==================== SPRING BOOT PEP (KeycloakPepFilter / Service) ==================== -->
+
+  <!-- Alert 100107: Accesso negato da KeycloakPepFilter (policy UMA non soddisfatta) -->
+  <rule id="100107" level="9">
+    <decoded_as>json</decoded_as>
+    <field name="log">PEP_ACCESS_DENIED</field>
+    <description>Spring Boot PEP: accesso negato (403 Forbidden) dalle policy UMA di Keycloak.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100108: Default-Deny di KeycloakPepService (URI senza risorsa in Keycloak) -->
+  <rule id="100108" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="log" type="pcre2">PEP DENYapp/login?nextUrl=%2F \(Default-Deny\)</field>
+    <description>Spring Boot PEP (Default-Deny): richiesta bloccata per URI privo di risorsa associata in Keycloak.</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100109: Fail-Closed di KeycloakPepService (errore comunicazione/valutazione UMA) -->
+  <rule id="100109" level="11">
+    <decoded_as>json</decoded_as>
+    <field name="log" type="pcre2">PEP DENY \(fail-closed\)</field>
+    <description>Spring Boot PEP (Fail-Closed): errore nella valutazione UMA verso Keycloak, accesso bloccato.</description>
+    <mitre>
+      <id>T1499</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100110: Sessione OIDC scaduta o revocata in KeycloakPepFilter -->
+  <rule id="100110" level="5">
+    <decoded_as>json</decoded_as>
+    <field name="log">Sessione OIDC scaduta/revocata</field>
+    <description>Spring Boot OIDC: sessione utente scaduta o revocata lato Keycloak, forzato re-login.</description>
+    <mitre>
+      <id>T1550.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100111: Errore interrogazione permessi UMA per la navbar in KeycloakPepService -->
+  <rule id="100111" level="6">
+    <decoded_as>json</decoded_as>
+    <field name="log">Errore lettura permessi UMA per navigazione</field>
+    <description>Spring Boot PEP: errore nel recupero dei permessi GET UMA per la navigazione.</description>
+  </rule>
+
+  <!-- Alert 100112: Scansione WAF automatizzata (5 blocchi ModSecurity in 30 secondi) -->
+  <rule id="100112" level="12" frequency="5" timeframe="30">
+    <if_matched_sid>100101</if_matched_sid>
+    <description>WAF ModSecurity: rilevata scansione web automatizzata / attacco multiplo.</description>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100113: Probing autorizzativo ripetuto sul PEP Spring Boot (4 rifiuti UMA in 60 secondi) -->
+  <rule id="100113" level="12" frequency="4" timeframe="60">
+    <if_matched_sid>100107</if_matched_sid>
+    <description>Spring Boot PEP: tentativi ripetuti di accesso non autorizzato (Privilege Escalation probing).</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100114: Password Spraying su Keycloak (6 login falliti in 60 secondi) -->
+  <rule id="100114" level="10" frequency="6" timeframe="60">
+    <if_matched_sid>100103</if_matched_sid>
+    <description>Keycloak: raffica di autenticazioni fallite (possibile Password Spraying).</description>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100115: Enumerazione endpoint/Forced Browsing (5 Default-Deny in 30 secondi) -->
+  <rule id="100115" level="11" frequency="5" timeframe="30">
+    <if_matched_sid>100108</if_matched_sid>
+    <description>Spring Boot PEP: enumerazione ripetuta di URI non censiti (Forced Browsing).</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+  </rule>
+
+</group>

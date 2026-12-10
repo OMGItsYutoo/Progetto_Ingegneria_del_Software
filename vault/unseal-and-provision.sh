@@ -59,3 +59,5 @@ echo "Segreti DB in RAM e certificati TLS pronti per ciuismeglchuan."
 
 # Mantiene montato il volume tmpfs in RAM
 exec tail -f /dev/null
+
+vault audit enable file file_path=stdout || true
