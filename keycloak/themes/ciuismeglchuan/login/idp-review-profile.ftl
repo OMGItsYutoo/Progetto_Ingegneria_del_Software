@@ -31,14 +31,7 @@
             </div>
         </#if>
 
-        <form id="kc-update-profile-form" action="${url.loginAction}" method="post" class="register-form">
-            <#if user.editUsernameAllowed>
-                <div class="form-group">
-                    <label for="username">${msg("username")}</label>
-                    <input type="text" id="username" name="username" value="${(user.username!'')}" autocomplete="username" required />
-                </div>
-            </#if>
-
+        <form id="kc-idp-review-profile-form" action="${url.loginAction}" method="post" class="register-form">
             <div class="form-group">
                 <label for="email">${msg("email")}</label>
                 <input type="email" id="email" name="email" value="${(user.email!'')}" autocomplete="email" <#if !user.editEmailAllowed!true>readonly</#if> required />
