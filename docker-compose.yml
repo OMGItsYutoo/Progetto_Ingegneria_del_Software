@@ -147,25 +147,42 @@ services:
   
   keycloak-db:
     image: postgres:16-alpine
-    command:
-    - "postgres"
-    - "-c"
-    - "log_connections=on"
-    - "-c"
-    - "log_disconnections=on"
-    - "-c"
-    - "log_statement=ddl"
     container_name: ciuismeglchuan-keycloak-db
     restart: unless-stopped
+    command: >
+      postgres
+      -c listen_addresses='172.22.0.2,127.0.0.1'
+      -c log_destination='stderr'
+      -c log_connections=on
+      -c log_disconnections=on
+      -c log_error_verbosity=verbose
+      -c log_hostname=off
+      -c log_line_prefix='%m [%p]: [%l-1] db=%d,user=%u,app=%a,client=%h '
+      -c log_statement=ddl
+      -c log_timezone=UTC
+      -c log_rotation_size=100MB
+      -c max_connections=100
+      -c temp_file_limit=1048576
+      -c shared_preload_libraries='passwordcheck'
+      -c password_encryption='scram-sha-256'
     depends_on:
       vault-init:
         condition: service_healthy
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
     security_opt:
       - no-new-privileges:true
     environment:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD_FILE: /run/secrets/kc_db_password
+      PSQL_HISTORY: /dev/null
     volumes:
       - keycloak_pgdata:/var/lib/postgresql/data
       - runtime_secrets:/run/secrets:ro
