@@ -1,7 +1,5 @@
 <group name="ciuismeglchuan,web,authentication,vault,">
 
-  <!-- ==================== INFRASTRUTTURA (WAF, IDP, VAULT, DB) ==================== -->
-
   <!-- Alert 100101: Richiesta bloccata dal WAF ModSecurity su Apache -->
   <rule id="100101" level="10">
     <decoded_as>json</decoded_as>
@@ -51,10 +49,10 @@
     </mitre>
   </rule>
 
-  <!-- Alert 100106: Autenticazione fallita sul Database -->
+  <!-- FIX Alert 100106: aggiunto type="pcre2" per far funzionare l'OR "|" -->
   <rule id="100106" level="9">
     <decoded_as>json</decoded_as>
-    <field name="log">authentication failed|Access denied for user</field>
+    <field name="log" type="pcre2">authentication failed|Access denied for user</field>
     <description>Database: tentativo di autenticazione fallito sul DBMS interno.</description>
     <mitre>
       <id>T1110</id>
@@ -73,10 +71,10 @@
     </mitre>
   </rule>
 
-  <!-- Alert 100108: Default-Deny di KeycloakPepService (URI senza risorsa in Keycloak) -->
+  <!-- FIX Alert 100108: generalizzato su qualsiasi URI e escapato "?" -->
   <rule id="100108" level="8">
     <decoded_as>json</decoded_as>
-    <field name="log" type="pcre2">PEP DENYapp/login?nextUrl=%2F \(Default-Deny\)</field>
+    <field name="log" type="pcre2">PEP DENY .+ \(Default-Deny\)</field>
     <description>Spring Boot PEP (Default-Deny): richiesta bloccata per URI privo di risorsa associata in Keycloak.</description>
     <mitre>
       <id>T1190</id>
@@ -113,7 +111,7 @@
   <!-- Alert 100112: Scansione WAF automatizzata (5 blocchi ModSecurity in 30 secondi) -->
   <rule id="100112" level="12" frequency="5" timeframe="30">
     <if_matched_sid>100101</if_matched_sid>
-    <description>WAF ModSecurity: rilevata scansione web automatizzata / attacco multiplo.</description>
+    <description>WAF ModSecurity: rilevata scansione web automatizzata/attacco multiplo.</description>
     <mitre>
       <id>T1595.002</id>
     </mitre>
@@ -141,6 +139,39 @@
   <rule id="100115" level="11" frequency="5" timeframe="30">
     <if_matched_sid>100108</if_matched_sid>
     <description>Spring Boot PEP: enumerazione ripetuta di URI non censiti (Forced Browsing).</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100116: Blocco CIS Hardening / Accesso negato nativo Apache (403 o AH01630) -->
+  <rule id="100116" level="6">
+    <decoded_as>json</decoded_as>
+    <field name="log" type="pcre2">AH01630: client denied by server configuration|" (?:GET|POST|PUT|DELETE|HEAD|OPTIONS|TRACE) [^"]+" 403 </field>
+    <description>Apache Hardening (CIS): richiesta bloccata (403 Forbidden/client denied).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <!-- Alert 100117: Errore interno applicativo o gateway (HTTP 500/502/503/504) su Apache -->
+  <rule id="100117" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="log" type="pcre2">" (?:GET|POST|PUT|DELETE|HEAD) [^"]+" 50[0234] </field>
+    <description>Apache Reverse Proxy: errore server/upstream (HTTP 5xx).</description>
+  </rule>
+
+  <!-- Alert 100118: Enumerazione risorse inesistenti (HTTP 404) -->
+  <rule id="100118" level="4">
+    <decoded_as>json</decoded_as>
+    <field name="log" type="pcre2">" (?:GET|POST|HEAD) [^"]+" 404 </field>
+    <description>Apache Access Log: risorsa non trovata (404 Not Found).</description>
+  </rule>
+
+  <!-- Alert 100119: Directory/File Busting su Apache (8 risposte 404 in 20 secondi) -->
+  <rule id="100119" level="10" frequency="8" timeframe="20">
+    <if_matched_sid>100118</if_matched_sid>
+    <description>Apache: rilevata enumerazione di file o directory (Directory Busting).</description>
     <mitre>
       <id>T1595.003</id>
     </mitre>
