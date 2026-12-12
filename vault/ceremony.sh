@@ -53,16 +53,9 @@ vault write -field=csr pki_int/intermediate/generate/internal \
 
 if [ ! -f /tmp/intermediate.cert.pem ]; then
   echo ""
-  echo ">>> AZIONE RICHIESTA (OFFLINE ROOT CA) <<<"
-  echo "1. Copia il CSR dal container sulla macchina offline della Root CA:"
-  echo "   docker cp ciuismeglchuan-vault:/tmp/pki_int.csr ./pki_int.csr"
-  echo "2. Firma il CSR con la Root CA esterna:"
-  echo "   openssl x509 -req -in pki_int.csr -CA rootCA.crt -CAkey rootCA.key -CAcreateserial -out intermediate.cert.pem -days 1095 -sha256 -extfile <(printf 'basicConstraints=critical,CA:TRUE,pathlen:0\nkeyUsage=critical,keyCertSign,cRLSign')"
-  echo "3. Concatena la catena (cat intermediate.cert.pem rootCA.crt > intermediate-bundle.pem) e copiala nel container:"
-  echo "   docker cp ./intermediate-bundle.pem ciuismeglchuan-vault:/tmp/intermediate.cert.pem"
-  echo ""
+  echo ">>> IN ATTESA FIRMA OFFLINE ROOT CA (lancia 'sh vault/sign-intermediate.sh') <<<"
   while [ ! -f /tmp/intermediate.cert.pem ]; do
-    sleep 3
+    sleep 2
   done
 fi
 
@@ -103,7 +96,6 @@ vault write auth/approle/role/provisioner \
 ROLE_ID=$(vault read -field=role_id auth/approle/role/provisioner/role-id)
 SECRET_ID=$(vault write -f -field=secret_id auth/approle/role/provisioner/secret-id)
 
-mkdir -p /vault/approle
 printf '%s' "$ROLE_ID" > /vault/approle/approle_role_id
 printf '%s' "$SECRET_ID" > /vault/approle/approle_secret_id
 chmod 600 /vault/approle/approle_role_id /vault/approle/approle_secret_id

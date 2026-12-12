@@ -3,21 +3,24 @@ set -e
 
 export VAULT_ADDR="http://vault:8200"
 
+# Prepara automaticamente il volume condiviso AppRole per l'utente non-root 'vault' (UID 100)
+mkdir -p /vault/approle
+chown vault:vault /vault/approle
+chmod 700 /vault/approle
+
 until vault status >/dev/null 2>&1 || [ $? -eq 2 ]; do
   sleep 1
 done
 
-# Attende che 2 membri del team sblocchino Vault (quorum 2-su-3)
-while vault status 2>&1 | grep -q "Sealed.*true"; do
-  echo "Vault è SEALED: in attesa del quorum 2-su-3 (esegui 'docker exec -it ciuismeglchuan-vault vault operator unseal' 2 volte)..."
-  sleep 3
+# Attende che ceremony.sh abbia scritto le credenziali AppRole nel volume dedicato
+while [ ! -s /vault/approle/approle_role_id ] || [ ! -s /vault/approle/approle_secret_id ]; do
+  echo "In attesa delle credenziali AppRole in /vault/approle..."
+  sleep 2
 done
 
-echo "Vault UNSEALED! Avvio provisioning con AppRole..."
-
 # Autenticazione AppRole (privilegi minimi, nessun Root Token)
-ROLE_ID=$(cat /vault/file/approle_role_id)
-SECRET_ID=$(cat /vault/file/approle_secret_id)
+ROLE_ID=$(cat /vault/approle/approle_role_id)
+SECRET_ID=$(cat /vault/approle/approle_secret_id)
 CLIENT_TOKEN=$(vault write -field=token auth/approle/login role_id="$ROLE_ID" secret_id="$SECRET_ID")
 export VAULT_TOKEN="$CLIENT_TOKEN"
 

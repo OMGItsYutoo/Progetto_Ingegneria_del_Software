@@ -37,7 +37,7 @@ services:
       - ./vault/config/vault.hcl:/vault/config/vault.hcl:ro
       - ./vault/ceremony.sh:/ceremony.sh:ro
     mem_swappiness: 0
-    command: server -config=/vault/config/vault.hcl
+    command: server
     networks:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.2
@@ -65,7 +65,7 @@ services:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.3
     volumes:
-      - vault_approle:/vault/approle:ro
+      - vault_approle:/vault/approle
       - ./vault/unseal-and-provision.sh:/unseal-and-provision.sh:ro
       - runtime_secrets:/run/secrets
       - apache_certs:/certs
@@ -252,7 +252,7 @@ services:
       KEYCLOAK_PASSWORD: ${KEYCLOAK_PASSWORD}
       APP_PASS: ${APP_PASS}
       KC_HOSTNAME: https://${DOMAIN_NAME:-localhost}/auth
-      KC_HOSTNAME_ADMIN: https://localhost:8443/auth
+      KC_HOSTNAME_ADMIN: https://localhost/auth
       KC_HTTP_ENABLED: "true"
       KC_HTTP_RELATIVE_PATH: /auth
       KC_PROXY_HEADERS: xforwarded
