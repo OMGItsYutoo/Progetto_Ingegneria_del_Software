@@ -147,7 +147,7 @@
   <!-- Alert 100116: Blocco CIS Hardening / Accesso negato nativo Apache (403 o AH01630) -->
   <rule id="100116" level="6">
     <decoded_as>json</decoded_as>
-    <field name="log" type="pcre2">AH01630: client denied by server configuration|" (?:GET|POST|PUT|DELETE|HEAD|OPTIONS|TRACE) [^"]+" 403 </field>
+    <field name="log" type="pcre2">AH01630: client denied by server configuration|"(?:GET|POST|PUT|DELETE|HEAD|OPTIONS|TRACE) [^"]+" 403 </field>
     <description>Apache Hardening (CIS): richiesta bloccata (403 Forbidden/client denied).</description>
     <mitre>
       <id>T1190</id>
@@ -157,14 +157,14 @@
   <!-- Alert 100117: Errore interno applicativo o gateway (HTTP 500/502/503/504) su Apache -->
   <rule id="100117" level="7">
     <decoded_as>json</decoded_as>
-    <field name="log" type="pcre2">" (?:GET|POST|PUT|DELETE|HEAD) [^"]+" 50[0234] </field>
+    <field name="log" type="pcre2">"(?:GET|POST|PUT|DELETE|HEAD) [^"]+" 50[0234] </field>
     <description>Apache Reverse Proxy: errore server/upstream (HTTP 5xx).</description>
   </rule>
 
   <!-- Alert 100118: Enumerazione risorse inesistenti (HTTP 404) -->
   <rule id="100118" level="4">
     <decoded_as>json</decoded_as>
-    <field name="log" type="pcre2">" (?:GET|POST|HEAD) [^"]+" 404 </field>
+    <field name="log" type="pcre2">"(?:GET|POST|HEAD) [^"]+" 404 </field>
     <description>Apache Access Log: risorsa non trovata (404 Not Found).</description>
   </rule>
 
