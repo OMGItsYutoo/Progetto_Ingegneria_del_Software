@@ -4,7 +4,10 @@
   "loginTheme": "ciuismeglchuan",
   "emailTheme": "ciuismeglchuan",
   "internationalizationEnabled": true,
-  "supportedLocales": ["it", "en", "es"],
+  "supportedLocales": [
+    "it",
+    "en"
+  ],
   "defaultLocale": "it",
   "registrationAllowed": true,
   "registrationEmailAsUsername": true,
@@ -357,13 +360,14 @@
       "displayName": "Google",
       "providerId": "google",
       "enabled": true,
-      "updateProfileFirstLoginMode": "on",
+      "updateProfileFirstLoginMode": "off",
       "trustEmail": true,
       "storeToken": false,
       "addReadTokenRoleOnCreate": false,
       "authenticateByDefault": false,
       "linkOnly": false,
       "hideOnLogin": false,
+      "firstBrokerLoginFlowAlias": "auto-link-broker",
       "config": {
         "acceptsPromptNoneForwardFromClient": "false",
         "clientId": "__GOOGLE_CLIENT_ID__",
@@ -386,6 +390,43 @@
         "syncMode": "INHERIT",
         "role": "USER"
       }
+    },
+    {
+      "name": "email-verified",
+      "identityProviderAlias": "google",
+      "identityProviderMapper": "hardcoded-attribute-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "attribute": "emailVerified",
+        "attribute.value": "true"
+      }
+    }
+  ],
+  "authenticationFlows": [
+    {
+      "alias": "auto-link-broker",
+      "description": "Collega automaticamente account esistente con stessa email verificata",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "idp-create-user-if-unique",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false
+        },
+        {
+          "authenticator": "idp-auto-link",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false
+        }
+      ]
     }
   ]
 }
