@@ -11,6 +11,7 @@ services:
       - vault_data:/vault/file
       - ./vault/config/vault.hcl:/vault/config/vault.hcl:ro
       - ./vault/ceremony.sh:/ceremony.sh:ro
+    mem_swappiness: 0
     command: server 
     networks:
       ciuismeglchuan_net:
@@ -44,21 +45,45 @@ services:
     image: mysql:8.0
     container_name: ciuismeglchuan-mysql
     restart: unless-stopped
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --log-error-verbosity=3
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --log-error-verbosity=3
+      --bind-address=172.20.0.4,127.0.0.1
+      --local-infile=0
+      --default-password-lifetime=365
+      --password-history=5
+      --password-reuse-interval=365
+      --password-require-current=ON
+      --block-encryption-mode=aes-256-cbc
+      --max-connections=150
+      --max-user-connections=50
+      --sql-mode=STRICT_ALL_TABLES,ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
     depends_on:
       vault-init:
         condition: service_healthy
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD_FILE: /run/secrets/db_password
       MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      MYSQL_HISTFILE: /dev/null
     volumes:
       - mysql_data:/var/lib/mysql
       - ./sql:/docker-entrypoint-initdb.d:ro
       - runtime_secrets:/run/secrets:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$$MYSQL_USER -p$$(cat /run/secrets/db_password)"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 172.20.0.4 -u$$MYSQL_USER -p$$(cat /run/secrets/db_password)"]
       interval: 5s
       timeout: 5s
       retries: 10

@@ -113,7 +113,7 @@
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": true,
       "authorizationServicesEnabled": true,
-      "fullScopeAllowed": true,
+      "fullScopeAllowed": false,
       "redirectUris": [
         "https://__DOMAIN_NAME__/login/oauth2/code/keycloak"
       ],

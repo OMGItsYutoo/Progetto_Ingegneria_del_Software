@@ -13,7 +13,6 @@
 <div class="top-bar">
     <div class="auth-buttons">
         <a th:href="@{/}" class="btn btn-register" th:text="#{common.home}">Home</a>
-        <span th:if="${loggedUserName != null}" class="user-pill" th:text="${loggedUserName}">Utente</span>
         <form th:action="@{/logout}" method="post" style="display:inline; margin:0;">
             <button type="submit" class="btn btn-login" th:text="#{common.logout}">Esci</button>
         </form>
