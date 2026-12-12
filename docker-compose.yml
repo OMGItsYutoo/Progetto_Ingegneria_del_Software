@@ -3,16 +3,41 @@ services:
     image: hashicorp/vault
     container_name: ciuismeglchuan-vault
     restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - IPC_LOCK
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+      - SETFCAP
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      core: 0
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
     environment:
       - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
+      - HISTFILE=/dev/null
     ports:
       - "127.0.0.1:8200:8200"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
     volumes:
       - vault_data:/vault/file
+      - vault_approle:/vault/approle
       - ./vault/config/vault.hcl:/vault/config/vault.hcl:ro
       - ./vault/ceremony.sh:/ceremony.sh:ro
     mem_swappiness: 0
-    command: server 
+    command: server -config=/vault/config/vault.hcl
     networks:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.2
@@ -22,15 +47,25 @@ services:
     container_name: ciuismeglchuan-vault-init
     user: "0:0"
     restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
     environment:
       - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
+      - VAULT_ADDR=http://172.20.0.2:8200
+      - HISTFILE=/dev/null
     depends_on:
       - vault
     networks:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.3
     volumes:
-      - vault_data:/vault/file
+      - vault_approle:/vault/approle:ro
       - ./vault/unseal-and-provision.sh:/unseal-and-provision.sh:ro
       - runtime_secrets:/run/secrets
       - apache_certs:/certs
@@ -253,6 +288,7 @@ services:
 
 volumes:
   vault_data:
+  vault_approle:
   mysql_data:
   keycloak_pgdata:
   apache_certs:

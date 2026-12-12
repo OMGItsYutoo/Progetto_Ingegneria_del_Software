@@ -18,12 +18,12 @@ echo "  Membro 2 -> $KEY2"
 echo "  Membro 3 -> $KEY3"
 echo ""
 
-# Unseal temporaneo per configurare PKI, KV e AppRole
+# Unseal temporaneo e autenticazione in RAM (senza scrivere ~/.vault-token su disco)
 vault operator unseal "$KEY1" >/dev/null
 vault operator unseal "$KEY2" >/dev/null
-vault login "$ROOT_TOKEN" >/dev/null
+export VAULT_TOKEN="$ROOT_TOKEN"
 
-echo "=== 2. CONFIGURAZIONE KV v2 (CREDENZIALI DB CIUISMEGLCHUAN) ==="
+echo "=== 2. CONFIGURAZIONE KV v2 (CREDENZIALI DB E KEYCLOAK) ==="
 vault secrets enable -path=secret kv-v2
 DB_PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24)
 DB_ROOT_PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24)
@@ -49,23 +49,25 @@ vault write -field=csr pki_int/intermediate/generate/internal \
   organization="CiuismeglchuanProject" \
   country="IT" \
   key_type="rsa" \
-  key_bits=4096 > /vault/file/pki_int.csr
+  key_bits=4096 > /tmp/pki_int.csr
 
-if [ ! -f /vault/file/intermediate.cert.pem ]; then
+if [ ! -f /tmp/intermediate.cert.pem ]; then
   echo ""
   echo ">>> AZIONE RICHIESTA (OFFLINE ROOT CA) <<<"
-  echo "1. Copia /vault/file/pki_int.csr sulla macchina offline della Root CA."
-  echo "2. Firma il CSR con la Root CA esterna, ad esempio:"
+  echo "1. Copia il CSR dal container sulla macchina offline della Root CA:"
+  echo "   docker cp ciuismeglchuan-vault:/tmp/pki_int.csr ./pki_int.csr"
+  echo "2. Firma il CSR con la Root CA esterna:"
   echo "   openssl x509 -req -in pki_int.csr -CA rootCA.crt -CAkey rootCA.key -CAcreateserial -out intermediate.cert.pem -days 1095 -sha256 -extfile <(printf 'basicConstraints=critical,CA:TRUE,pathlen:0\nkeyUsage=critical,keyCertSign,cRLSign')"
-  echo "3. Concatena la catena (cat intermediate.cert.pem rootCA.crt > intermediate-bundle.pem) e copiala in /vault/file/intermediate.cert.pem."
+  echo "3. Concatena la catena (cat intermediate.cert.pem rootCA.crt > intermediate-bundle.pem) e copiala nel container:"
+  echo "   docker cp ./intermediate-bundle.pem ciuismeglchuan-vault:/tmp/intermediate.cert.pem"
   echo ""
-  while [ ! -f /vault/file/intermediate.cert.pem ]; do
+  while [ ! -f /tmp/intermediate.cert.pem ]; do
     sleep 3
   done
 fi
 
-vault write pki_int/intermediate/set-signed certificate=@/vault/file/intermediate.cert.pem
-rm -f /vault/file/pki_int.csr
+vault write pki_int/intermediate/set-signed certificate=@/tmp/intermediate.cert.pem
+rm -f /tmp/pki_int.csr /tmp/intermediate.cert.pem
 
 vault write pki_int/roles/ciuismeglchuan-server \
   allowed_domains="${DOMAIN_NAME}" \
@@ -101,10 +103,15 @@ vault write auth/approle/role/provisioner \
 ROLE_ID=$(vault read -field=role_id auth/approle/role/provisioner/role-id)
 SECRET_ID=$(vault write -f -field=secret_id auth/approle/role/provisioner/secret-id)
 
-printf '%s' "$ROLE_ID" > /vault/file/approle_role_id
-printf '%s' "$SECRET_ID" > /vault/file/approle_secret_id
-chmod 600 /vault/file/approle_role_id /vault/file/approle_secret_id
+mkdir -p /vault/approle
+printf '%s' "$ROLE_ID" > /vault/approle/approle_role_id
+printf '%s' "$SECRET_ID" > /vault/approle/approle_secret_id
+chmod 600 /vault/approle/approle_role_id /vault/approle/approle_secret_id
+
+# Controllo #10: Abilita audit log su stdout (inoltrato a Wazuh SIEM)
+vault audit enable file file_path=stdout || true
 
 echo "=== 5. REVOCA DEL ROOT TOKEN ==="
 vault token revoke -self
+unset INIT_OUT KEY1 KEY2 KEY3 ROOT_TOKEN VAULT_TOKEN DB_PASS DB_ROOT_PASS KC_DB_PASS KC_ADMIN_PASS OIDC_SECRET ROLE_ID SECRET_ID
 echo "Cerimonia completata. Root Token revocato."

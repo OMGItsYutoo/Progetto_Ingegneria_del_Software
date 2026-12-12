@@ -25,7 +25,7 @@ export VAULT_TOKEN="$CLIENT_TOKEN"
 vault kv get -field=db_password secret/ciuismeglchuan/db > /run/secrets/db_password
 vault kv get -field=db_password secret/ciuismeglchuan/db > /run/secrets/spring.datasource.password
 vault kv get -field=db_root_password secret/ciuismeglchuan/db > /run/secrets/db_root_password
-chmod 644 /run/secrets/db_password /run/secrets/spring.datasource.password /run/secrets/db_root_password
+chmod 444 /run/secrets/db_password /run/secrets/spring.datasource.password /run/secrets/db_root_password
 
 # Iniezione password Keycloak in RAM (/run/secrets)
 vault kv get -field=kc_db_password secret/ciuismeglchuan/keycloak > /run/secrets/kc_db_password
@@ -59,5 +59,3 @@ echo "Segreti DB in RAM e certificati TLS pronti per ciuismeglchuan."
 
 # Mantiene montato il volume tmpfs in RAM
 exec tail -f /dev/null
-
-vault audit enable file file_path=stdout || true
