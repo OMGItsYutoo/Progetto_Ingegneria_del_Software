@@ -87,18 +87,6 @@
         "clientRole": false
       },
       {
-        "name": "MANUTENTORE",
-        "description": "Personale addetto alla sicurezza e alla verifica dei log",
-        "composite": false,
-        "clientRole": false
-      },
-      {
-        "name": "ADMIN",
-        "description": "Amministratore applicativo",
-        "composite": false,
-        "clientRole": false
-      },
-      {
         "name": "default-roles-ciuismeglchuan",
         "description": "${role_default-roles}",
         "composite": true,
@@ -130,9 +118,7 @@
       "roles": [
         "TITOLARE",
         "USER",
-        "DIRETTORE",
-        "MANUTENTORE",
-        "ADMIN"
+        "DIRETTORE"
       ]
     },
     {
@@ -340,17 +326,6 @@
             }
           },
           {
-            "name": "policy-ruolo-manutentore",
-            "description": "",
-            "type": "role",
-            "logic": "POSITIVE",
-            "decisionStrategy": "UNANIMOUS",
-            "config": {
-              "fetchRoles": "false",
-              "roles": "[{\"id\":\"MANUTENTORE\",\"required\":true}]"
-            }
-          },
-          {
             "name": "perm-dashboard-prenotazioni-read",
             "description": "",
             "type": "scope",
@@ -467,43 +442,6 @@
       ],
       "realmRoles": [
         "TITOLARE"
-      ]
-    },
-    {
-      "username": "manutentore",
-      "email": "manutentore@ciuismeglchuan.local",
-      "firstName": "Luca",
-      "lastName": "Verdi",
-      "enabled": true,
-      "emailVerified": true,
-      "credentials": [
-        {
-          "type": "password",
-          "value": "__APP_TEST_PASSWORD__",
-          "temporary": false
-        }
-      ],
-      "realmRoles": [
-        "MANUTENTORE"
-      ]
-    },
-    {
-      "username": "admin-app",
-      "email": "admin@ciuismeglchuan.local",
-      "firstName": "Admin",
-      "lastName": "Ciuismeglchuan",
-      "enabled": true,
-      "emailVerified": true,
-      "credentials": [
-        {
-          "type": "password",
-          "value": "__APP_TEST_PASSWORD__",
-          "temporary": false
-        }
-      ],
-      "realmRoles": [
-        "USER",
-        "ADMIN"
       ]
     }
   ],
