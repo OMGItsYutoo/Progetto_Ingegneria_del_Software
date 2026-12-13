@@ -174,6 +174,7 @@ services:
     ports:
       - "${HOST_BIND_IP:-127.0.0.1}:80:8080"
       - "${HOST_BIND_IP:-127.0.0.1}:443:8443"
+      - "127.0.0.1:9443:9443"
     volumes:
       - apache_certs:/etc/ssl/apache:ro
     networks:
@@ -253,7 +254,7 @@ services:
       APP_PASS: ${APP_PASS}
       KC_HOSTNAME: https://${DOMAIN_NAME:-localhost}/auth
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
-      KC_HOSTNAME_ADMIN: https://localhost/auth
+      KC_HOSTNAME_ADMIN: https://localhost:9443/auth
       KC_HTTP_ENABLED: "true"
       KC_HTTP_RELATIVE_PATH: /auth
       KC_PROXY_HEADERS: xforwarded
