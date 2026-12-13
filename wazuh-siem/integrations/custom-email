@@ -1,0 +1,100 @@
+#!/var/ossec/framework/python/bin/python3
+from datetime import datetime
+import json
+import os
+import smtplib
+import ssl
+import sys
+from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
+
+LOG_FILE = "/var/ossec/logs/integrations.log"
+
+
+def log_err(msg: str) -> None:
+    ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(f"[{ts}] [custom-email] {msg}\n")
+
+
+def build_ssl_context() -> ssl.SSLContext:
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ctx.verify_mode = ssl.CERT_REQUIRED
+    ctx.check_hostname = True
+
+    ca_candidates = [
+        os.environ.get("SSL_CERT_FILE", ""),
+        "/etc/ssl/certs/ca-certificates.crt",
+        "/etc/pki/tls/certs/ca-bundle.crt",
+    ]
+    try:
+        import certifi
+        ca_candidates.append(certifi.where())
+    except ImportError:
+        pass
+
+    loaded = 0
+    for ca_path in dict.fromkeys(ca_candidates):
+        if ca_path and os.path.isfile(ca_path):
+            ctx.load_verify_locations(cafile=ca_path)
+            loaded += 1
+    if loaded == 0:
+        ctx.load_default_certs()
+    return ctx
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        sys.exit(1)
+
+    try:
+        with open(sys.argv[1], "r", encoding="utf-8") as f:
+            alert = json.load(f)
+
+        host = os.environ["SMTP_HOST"]
+        port = int(os.environ.get("SMTP_PORT", "465"))
+        user = os.environ["SMTP_USER"]
+        password = os.environ["SMTP_PASS"]
+        recipient = os.environ.get("ALERT_TO") or user
+
+        rule = alert.get("rule", {})
+        level = rule.get("level", "N/A")
+        rule_id = rule.get("id", "N/A")
+        desc = rule.get("description", "Security Alert")
+        mitre = ", ".join(rule.get("mitre", {}).get("id", [])) or "N/A"
+        agent = alert.get("agent", {}).get("name", "manager")
+        timestamp = alert.get("timestamp", "N/A")
+        data = alert.get("data", {})
+        srcip = data.get("srcip", "N/A")
+        dstip = data.get("dstip", "N/A")
+        dstport = data.get("dstport", "N/A")
+        full_log = alert.get("full_log", "N/A")
+
+        msg = EmailMessage()
+        msg["Subject"] = f"[WAZUH Lvl {level}] Rule {rule_id}: {desc}"
+        msg["From"] = user
+        msg["To"] = recipient
+        msg["Date"] = formatdate(localtime=True)
+        msg["Message-ID"] = make_msgid(domain=user.split("@")[-1])
+        msg.set_content(
+            f"Timestamp : {timestamp}\n"
+            f"Agent     : {agent}\n"
+            f"Rule      : {rule_id} (Level {level})\n"
+            f"MITRE     : {mitre}\n"
+            f"Source IP : {srcip}\n"
+            f"Dest      : {dstip}:{dstport}\n\n"
+            f"Full Log:\n{full_log}\n"
+        )
+
+        context = build_ssl_context()
+        with smtplib.SMTP_SSL(host, port, context=context, timeout=10) as server:
+            server.login(user, password)
+            server.send_message(msg)
+
+    except Exception as exc:
+        log_err(f"Errore invio alert: {exc}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

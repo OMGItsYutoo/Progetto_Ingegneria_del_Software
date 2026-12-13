@@ -1,0 +1,35 @@
+[Unit]
+Description=Declarative Docker Egress Filtering (DOCKER-USER)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+# Pulisce eventuali regole precedenti in DOCKER-USER (idempotenza)
+ExecStart=/sbin/iptables -F DOCKER-USER
+
+# 1. Consente traffico di ritorno di sessioni già autorizzate e traffico interno tra container
+ExecStart=/sbin/iptables -A DOCKER-USER -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -d 172.16.0.0/12 -j RETURN
+
+# 2. Baseline outbound autorizzata dai container verso Internet
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -p udp --dport 53 -j RETURN
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -p tcp --dport 53 -j RETURN
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -p tcp --dport 443 -j RETURN
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -p tcp --dport 465 -j RETURN
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -p udp --dport 123 -j RETURN
+
+# 3. Logging con rate-limit (anti-DoS su disco/SIEM) + DROP silenzioso per tutto il resto
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -m limit --limit 10/min --limit-burst 20 -j LOG --log-prefix "OUTBOUND_ANOMALY_BLOCKED " --log-level 4
+ExecStart=/sbin/iptables -A DOCKER-USER -s 172.16.0.0/12 -j DROP
+
+# 4. Restituisce il controllo alle catene Docker per il traffico non proveniente dai bridge
+ExecStart=/sbin/iptables -A DOCKER-USER -j RETURN
+
+ExecStop=/sbin/iptables -F DOCKER-USER
+ExecStop=/sbin/iptables -A DOCKER-USER -j RETURN
+
+[Install]
+WantedBy=multi-user.target

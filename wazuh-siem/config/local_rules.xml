@@ -176,5 +176,16 @@
       <id>T1595.003</id>
     </mitre>
   </rule>
+</group>
 
+<group name="local,firewall,egress,">
+  <rule id="100210" level="12">
+    <if_sid>4100</if_sid>
+    <action>OUTBOUND_ANOMALY_BLOCKED</action>
+    <description>Egress Firewall DROP: connessione in uscita non autorizzata ($(srcip):$(srcport) -> $(dstip):$(dstport) $(protocol))</description>
+    <mitre>
+      <id>T1041</id>
+      <id>T1071</id>
+    </mitre>
+  </rule>
 </group>
