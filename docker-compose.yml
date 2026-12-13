@@ -252,9 +252,8 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KEYCLOAK_PASSWORD: ${KEYCLOAK_PASSWORD}
       APP_PASS: ${APP_PASS}
-      KC_HOSTNAME: https://${DOMAIN_NAME:-localhost}/auth
-      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
-      KC_HOSTNAME_ADMIN: https://localhost:9443/auth
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "false"
       KC_HTTP_ENABLED: "true"
       KC_HTTP_RELATIVE_PATH: /auth
       KC_PROXY_HEADERS: xforwarded
