@@ -9,6 +9,14 @@
     "en"
   ],
   "defaultLocale": "it",
+  "localizationTexts": {
+    "it": {
+      "profile.attributes.localita": "Località agenzia"
+    },
+    "en": {
+      "profile.attributes.localita": "Agency location"
+    }
+  },
   "registrationAllowed": true,
   "registrationEmailAsUsername": true,
   "verifyEmail": true,
@@ -62,19 +70,33 @@
       },
       {
         "name": "USER",
-        "description": "Utente applicativo standard"
+        "description": "Utente applicativo standard",
+        "composite": false,
+        "clientRole": false
       },
       {
         "name": "DIRETTORE",
-        "description": "Utente amministrativo"
+        "description": "Utente amministrativo",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "TITOLARE",
+        "description": "Titolare di una o più agenzie",
+        "composite": false,
+        "clientRole": false
       },
       {
         "name": "MANUTENTORE",
-        "description": "Personale addetto alla sicurezza e alla verifica dei log"
+        "description": "Personale addetto alla sicurezza e alla verifica dei log",
+        "composite": false,
+        "clientRole": false
       },
       {
         "name": "ADMIN",
-        "description": "Amministratore applicativo"
+        "description": "Amministratore applicativo",
+        "composite": false,
+        "clientRole": false
       },
       {
         "name": "default-roles-ciuismeglchuan",
@@ -101,6 +123,37 @@
     "description": "${role_default-roles}",
     "composite": true,
     "clientRole": false
+  },
+  "scopeMappings": [
+    {
+      "client": "springboot-app",
+      "roles": [
+        "TITOLARE",
+        "USER",
+        "DIRETTORE",
+        "MANUTENTORE",
+        "ADMIN"
+      ]
+    },
+    {
+      "clientScope": "offline_access",
+      "roles": [
+        "offline_access"
+      ]
+    }
+  ],
+  "components": {
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "providerId": "declarative-user-profile",
+        "subComponents": {},
+        "config": {
+          "kc.user.profile.config": [
+            "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"localita\",\"displayName\":\"${profile.attributes.localita}\",\"validations\":{\"options\":{\"options\":[\"Roma\",\"Milano\",\"Napoli\",\"Firenze\",\"Venezia\",\"Bologna\",\"Torino\",\"ALL\"]}},\"annotations\":{\"inputType\":\"select\"},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\"]},\"multivalued\":true}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}]}"
+          ]
+        }
+      }
+    ]
   },
   "clients": [
     {
@@ -129,6 +182,67 @@
         "backchannel.logout.session.required": "true",
         "backchannel.logout.revoke.offline.tokens": "false"
       },
+      "protocolMappers": [
+        {
+          "name": "localita-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "multivalued": "true",
+            "user.attribute": "localita",
+            "id.token.claim": "true",
+            "lightweight.claim": "false",
+            "access.token.claim": "true",
+            "claim.name": "localita",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client IP Address",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientAddress",
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientAddress",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client Host",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientHost",
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientHost",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client ID",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "client_id",
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "client_id",
+            "jsonType.label": "String"
+          }
+        }
+      ],
       "authorizationSettings": {
         "allowRemoteResourceManagement": true,
         "policyEnforcementMode": "ENFORCING",
@@ -215,6 +329,17 @@
             }
           },
           {
+            "name": "policy-ruolo-titolare",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"TITOLARE\",\"required\":true}]"
+            }
+          },
+          {
             "name": "policy-ruolo-manutentore",
             "description": "",
             "type": "role",
@@ -234,7 +359,7 @@
             "config": {
               "resources": "[\"dashboard-prenotazioni\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"policy-ruolo-direttore\"]"
+              "applyPolicies": "[\"policy-ruolo-titolare\",\"policy-ruolo-direttore\"]"
             }
           },
           {
@@ -246,7 +371,7 @@
             "config": {
               "resources": "[\"dashboard-prenotazioni\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"policy-ruolo-direttore\"]"
+              "applyPolicies": "[\"policy-ruolo-titolare\",\"policy-ruolo-direttore\"]"
             }
           },
           {
@@ -305,6 +430,11 @@
       "lastName": "Bianchi",
       "enabled": true,
       "emailVerified": true,
+      "attributes": {
+        "localita": [
+          "ALL"
+        ]
+      },
       "credentials": [
         {
           "type": "password",
@@ -314,6 +444,29 @@
       ],
       "realmRoles": [
         "DIRETTORE"
+      ]
+    },
+    {
+      "username": "titolare",
+      "email": "titolare@ciuismeglchuan.local",
+      "firstName": "Giuseppe",
+      "lastName": "Neri",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "localita": [
+          "Napoli"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "TITOLARE"
       ]
     },
     {

@@ -639,4 +639,46 @@ public void eliminaPrenotazione(int id) throws OperationException {
     }
 }
 
+public String getLocalitaPrenotazione(int id) throws OperationException {
+        if (id <= 0) {
+            throw new OperationException("ID prenotazione non valido.");
+        }
+        try {
+            return PrenotazioneDAO.readLocalitaByPrenotazioneId(id);
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+
+    public void eliminaPrenotazionePerLocalita(int id, String localita) throws OperationException {
+        if (id <= 0) {
+            throw new OperationException("ID prenotazione non valido.");
+        }
+        isValidaLocalita(localita);
+        try {
+            int deleted = PrenotazioneDAO.deletePrenotazioneByIdAndLocalita(id, localita.trim());
+            if (deleted == 0) {
+                throw new OperationException("Prenotazione non trovata per la sede autorizzata.");
+            }
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+    public List<PrenotazioneDettaglio> visualizzaPrenotazioniPerLocalita(List<String> localitaList)
+            throws OperationException {
+        if (localitaList == null || localitaList.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<String> pulite = new ArrayList<>();
+        for (String loc : localitaList) {
+            isValidaLocalita(loc);
+            pulite.add(loc.trim());
+        }
+        try {
+            return PrenotazioneDAO.readPrenotazioniDettaglioByLocalitaList(pulite);
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+
 }

@@ -52,7 +52,7 @@
     <!-- Pannello filtro + tabella -->
     <div class="dashboard-panel">
         <div class="filter-bar">
-            <form method="get" th:action="@{/dashboard/prenotazioni}" class="filter-form">
+            <form th:if="${localitaVincolata == null}" method="get" th:action="@{/dashboard/prenotazioni}" class="filter-form">
                 <label for="localita" style="font-weight:600; color:#374151;">Filtra per sede:</label>
                 <select id="localita" name="localita" class="filter-select">
                     <option value="" th:selected="${localitaSelezionata == ''}">Tutte le località</option>
@@ -64,6 +64,11 @@
                 <button type="submit" class="btn-primary-action">Applica Filtro</button>
                 <a th:if="${localitaSelezionata != ''}" th:href="@{/dashboard/prenotazioni}" class="btn-secondary-action">Reset</a>
             </form>
+
+            <div th:if="${localitaVincolata != null}" class="filter-form">
+                <span style="font-weight:600; color:#374151;">Sede assegnata:</span>
+                <span class="badge badge-targa" th:text="${localitaVincolata}">Napoli</span>
+            </div>
         </div>
 
         <div th:if="${#lists.isEmpty(prenotazioni)}" class="empty-state">

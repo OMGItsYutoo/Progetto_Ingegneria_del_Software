@@ -5,7 +5,8 @@ import exception.DAOException;
 import exception.DBConnectionException;
 import exception.OperationException;
 import util.PrenotazioneDettaglio;
-
+import java.util.Collections; 
+import java.util.Locale;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -167,6 +168,105 @@ public class PrenotazioneDAO {
             throw new DBConnectionException("Errore connessione al database");
         }
     }
+
+    public static String readLocalitaByPrenotazioneId(int id) throws DAOException, DBConnectionException {
+        String query = "SELECT a.localita " +
+                       "FROM Prenotazioni p " +
+                       "JOIN Scooter s ON p.scooterTarga = s.targa " +
+                       "JOIN Agenzie a ON s.agenziaId = a.id " +
+                       "WHERE p.id = ?";
+
+        try {
+            Connection conn = DBManager.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(query)) {
+                ps.setInt(1, id);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return rs.getString("localita");
+                    }
+                    return null;
+                }
+            } catch (SQLException e) {
+                throw new DAOException("Errore lettura località della prenotazione");
+            } finally {
+                DBManager.closeConnection();
+            }
+        } catch (SQLException e) {
+            throw new DBConnectionException("Errore connessione al database");
+        }
+    }
+
+    public static int deletePrenotazioneByIdAndLocalita(int id, String localita) throws DAOException, DBConnectionException {
+        String query = "DELETE p FROM Prenotazioni p " +
+                       "JOIN Scooter s ON p.scooterTarga = s.targa " +
+                       "JOIN Agenzie a ON s.agenziaId = a.id " +
+                       "WHERE p.id = ? AND LOWER(a.localita) = LOWER(?)";
+
+        try {
+            Connection conn = DBManager.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(query)) {
+                ps.setInt(1, id);
+                ps.setString(2, localita.trim());
+                return ps.executeUpdate();
+            } catch (SQLException e) {
+                throw new DAOException("Errore eliminazione prenotazione per località");
+            } finally {
+                DBManager.closeConnection();
+            }
+        } catch (SQLException e) {
+            throw new DBConnectionException("Errore connessione al database");
+        }
+    }
+
+    public static List<PrenotazioneDettaglio> readPrenotazioniDettaglioByLocalitaList(List<String> localitaList)
+            throws DAOException, DBConnectionException {
+        List<PrenotazioneDettaglio> result = new ArrayList<>();
+        if (localitaList == null || localitaList.isEmpty()) {
+            return result;
+        }
+
+        String placeholders = String.join(", ", Collections.nCopies(localitaList.size(), "?"));
+        String query = BASE_DETTAGLIO_SELECT
+                + "WHERE LOWER(a.localita) IN (" + placeholders + ") "
+                + BASE_DETTAGLIO_GROUP_ORDER;
+
+        try {
+            Connection conn = DBManager.getConnection();
+            try (PreparedStatement ps = conn.prepareStatement(query)) {
+                for (int i = 0; i < localitaList.size(); i++) {
+                    ps.setString(i + 1, localitaList.get(i).trim().toLowerCase(Locale.ROOT));
+                }
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        result.add(new PrenotazioneDettaglio(
+                                rs.getInt("id"),
+                                rs.getString("dataRitiro"),
+                                rs.getString("dataConsegna"),
+                                rs.getFloat("costoTotale"),
+                                rs.getString("clienteNome"),
+                                rs.getString("clienteCognome"),
+                                rs.getString("clienteEmail"),
+                                rs.getString("scooterTarga"),
+                                rs.getInt("scooterCilindrata"),
+                                rs.getString("scooterTipologia"),
+                                rs.getString("scooterStato"),
+                                rs.getString("agenziaLocalita"),
+                                rs.getString("agenziaIndirizzo"),
+                                rs.getString("accessori")
+                        ));
+                    }
+                }
+            } catch (SQLException e) {
+                throw new DAOException("Errore lettura prenotazioni per elenco localitÃ");
+            } finally {
+                DBManager.closeConnection();
+            }
+        } catch (SQLException e) {
+            throw new DBConnectionException("Errore connessione al database");
+        }
+        return result;
+    }
+
 
 
 }
