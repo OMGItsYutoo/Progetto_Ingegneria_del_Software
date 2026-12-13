@@ -1,7 +1,7 @@
 {
   "realm": "ciuismeglchuan",
   "attributes": {
-    "frontendUrl": "https://ciuismeglchuan.it/auth"
+    "frontendUrl": "https://${DOMAIN_NAME}/auth"
   },
   "enabled": true,
   "loginTheme": "ciuismeglchuan",
