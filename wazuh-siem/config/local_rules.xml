@@ -178,7 +178,7 @@
   </rule>
 </group>
 
-<group name="local,firewall,egress,">
+<group name="local,firewall,egress,ciuismeglchuan,">
   <rule id="100210" level="12">
     <if_sid>4100</if_sid>
     <action>OUTBOUND_ANOMALY_BLOCKED</action>
