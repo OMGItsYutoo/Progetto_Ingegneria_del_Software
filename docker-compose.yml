@@ -45,11 +45,11 @@ services:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.2
     healthcheck:
-    test: ["CMD", "vault", "status", "-address=http://127.0.0.1:8200"]
-    interval: 30s
-    timeout: 5s
-    retries: 3
-    start_period: 15s
+      test: ["CMD", "vault", "status", "-address=http://127.0.0.1:8200"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
   vault-init:
     image: hashicorp/vault
