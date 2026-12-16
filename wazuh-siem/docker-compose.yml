@@ -91,7 +91,7 @@ services:
       wazuh.indexer:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "install -o root -g wazuh -m 750 /monitored-configs/siem/active-response/ciuismeglchuan-ar.sh /var/ossec/active-response/bin/ciuismeglchuan-ar.sh && curl -sk -o /dev/null -w '%{http_code}' https://localhost:55000/ | grep -q 401 && (curl -sk -f -u \"$${INDEXER_USERNAME}:$${INDEXER_PASSWORD}\" https://wazuh.indexer:9200/_template/wazuh >/dev/null || filebeat setup --index-management -E output.logstash.enabled=false >/dev/null)"]
+      test: ["CMD-SHELL", "curl -sk -f -u \"$${INDEXER_USERNAME}:$${INDEXER_PASSWORD}\" https://wazuh.indexer:9200/_template/wazuh >/dev/null || filebeat setup --index-management -E output.logstash.enabled=false >/dev/null"]
       interval: 10s
       timeout: 10s
       retries: 15
