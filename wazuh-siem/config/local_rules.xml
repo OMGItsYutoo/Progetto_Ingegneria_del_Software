@@ -189,3 +189,29 @@
     </mitre>
   </rule>
 </group>
+
+<group name="ciuismeglchuan,trivy,vulnerability,">
+  <rule id="100220" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="integration">^trivy-container-scan$</field>
+    <description>Trivy container vulnerability telemetry event</description>
+  </rule>
+
+  <rule id="100221" level="10">
+    <if_sid>100220</if_sid>
+    <field name="trivy.severity">^HIGH$</field>
+    <description>Container Vulnerability [HIGH]: $(trivy.vuln_id) in $(trivy.image) ($(trivy.pkg_name) $(trivy.installed_version) - fix: $(trivy.fixed_version))</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <rule id="100222" level="12">
+    <if_sid>100220</if_sid>
+    <field name="trivy.severity">^CRITICAL$</field>
+    <description>Container Vulnerability [CRITICAL]: $(trivy.vuln_id) in $(trivy.image) ($(trivy.pkg_name) $(trivy.installed_version) - fix: $(trivy.fixed_version))</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+</group>

@@ -69,6 +69,7 @@ services:
       - ./config/wazuh_manager/integrations/custom-email:/var/ossec/integrations/custom-email:ro
       - ./secrets/wazuh_smtp.env:/run/secrets/wazuh_smtp:ro
       - /var/log/outbound-anomaly.log:/var/log/outbound-anomaly.log:ro
+      - /var/log/trivy-container-vuln.log:/var/log/trivy-container-vuln.log:ro
     environment:
       - INDEXER_URL=https://wazuh.indexer:9200
       - INDEXER_USERNAME=${INDEXER_USERNAME}
