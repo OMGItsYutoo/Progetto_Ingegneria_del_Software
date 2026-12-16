@@ -16,6 +16,9 @@ services:
       - SETFCAP
     security_opt:
       - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: "1.0"
     ulimits:
       core: 0
       memlock:
@@ -41,6 +44,12 @@ services:
     networks:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.2
+    healthcheck:
+    test: ["CMD", "vault", "status", "-address=http://127.0.0.1:8200"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 15s
 
   vault-init:
     image: hashicorp/vault
@@ -55,6 +64,9 @@ services:
       - FOWNER
     security_opt:
       - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: "1.0"
     environment:
       - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
       - VAULT_ADDR=http://172.20.0.2:8200
@@ -107,6 +119,9 @@ services:
       - SETUID
     security_opt:
       - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 1g
+    cpus: "1.5"
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
@@ -130,6 +145,12 @@ services:
     build: ./ciuIsMeglCheUan
     container_name: ciuismeglchuan
     restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: "1.0"
     depends_on:
       mysql-db:
         condition: service_healthy
@@ -147,6 +168,12 @@ services:
     networks:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.5
+    healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ || exit 1"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 20s
 
   apache:
     build: ./apache
@@ -165,6 +192,9 @@ services:
     security_opt:
       - no-new-privileges:true
       - apparmor=docker-default
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: "1.0"
     tmpfs:
       - /var/run/apache2:uid=33,gid=33,mode=0750
       - /var/run/apache2/logs:uid=33,gid=33,mode=0750
@@ -180,6 +210,12 @@ services:
     networks:
       ciuismeglchuan_net:
         ipv4_address: 172.20.0.6
+    healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ || exit 1"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 20s
   
   keycloak-db:
     image: postgres:16-alpine
@@ -214,6 +250,9 @@ services:
       - SETUID
     security_opt:
       - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: "1.0"
     environment:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak
@@ -245,6 +284,9 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 1g
+    cpus: "1.5"
     environment:
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
