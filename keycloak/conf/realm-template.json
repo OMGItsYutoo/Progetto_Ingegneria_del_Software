@@ -329,6 +329,28 @@
             }
           },
           {
+            "name": "policy-attributo-localita",
+            "description": "Verifica che nel token sia presente una localita valida",
+            "type": "regex",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "pattern": "^(Roma|Milano|Napoli|Firenze|Venezia|Bologna|Torino|ALL)$",
+              "targetContextAttributes": "false",
+              "targetClaim": "localita"
+            }
+          },
+          {
+            "name": "policy-titolare-con-localita",
+            "description": "Richiede ruolo TITOLARE e attributo localita valorizzato",
+            "type": "aggregate",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "applyPolicies": "[\"policy-ruolo-titolare\",\"policy-attributo-localita\"]"
+            }
+          },
+          {
             "name": "perm-dashboard-prenotazioni-read",
             "description": "",
             "type": "scope",
@@ -337,7 +359,7 @@
             "config": {
               "resources": "[\"dashboard-prenotazioni\"]",
               "scopes": "[\"GET\"]",
-              "applyPolicies": "[\"policy-ruolo-titolare\",\"policy-ruolo-direttore\"]"
+              "applyPolicies": "[\"policy-titolare-con-localita\",\"policy-ruolo-direttore\"]"
             }
           },
           {
@@ -349,7 +371,7 @@
             "config": {
               "resources": "[\"dashboard-prenotazioni\"]",
               "scopes": "[\"POST\"]",
-              "applyPolicies": "[\"policy-ruolo-titolare\",\"policy-ruolo-direttore\"]"
+              "applyPolicies": "[\"policy-titolare-con-localita\",\"policy-ruolo-direttore\"]"
             }
           },
           {
