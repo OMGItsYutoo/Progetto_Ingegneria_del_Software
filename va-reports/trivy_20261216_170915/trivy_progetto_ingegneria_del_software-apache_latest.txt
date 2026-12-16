@@ -1,0 +1,1001 @@
+Totale HIGH/CRITICAL: 200 (CRITICAL: 15, HIGH: 185)
+
+[CRITICAL] CVE-2023-45853 | Pacchetto: zlib1g (1:1.2.13.dfsg-1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6
+  Descrizione: MiniZip in zlib through 1.3 has an integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_64 via a long filename, comment, or extra field. NOTE: MiniZip is not a supported part of the zlib product. NOTE: pyminizip through 0.2.6 is also vulnerable because it bundles an affected zlib version, and exposes the applicable MiniZip code through its compress API.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-45853
+
+[CRITICAL] CVE-2024-37371 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can cause invalid memory reads during GSS message token handling by sending message tokens with invalid length fields.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37371
+
+[CRITICAL] CVE-2024-37371 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can cause invalid memory reads during GSS message token handling by sending message tokens with invalid length fields.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37371
+
+[CRITICAL] CVE-2024-37371 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can cause invalid memory reads during GSS message token handling by sending message tokens with invalid length fields.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37371
+
+[CRITICAL] CVE-2024-37371 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can cause invalid memory reads during GSS message token handling by sending message tokens with invalid length fields.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37371
+
+[CRITICAL] CVE-2024-45491 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libexpat: Integer Overflow or Wraparound
+  Descrizione: An issue was discovered in libexpat before 2.6.3. dtdCopy in xmlparse.c can have an integer overflow for nDefaultAtts on 32-bit platforms (where UINT_MAX equals SIZE_MAX).
+  URL:         https://avd.aquasec.com/nvd/cve-2024-45491
+
+[CRITICAL] CVE-2024-45492 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libexpat: integer overflow
+  Descrizione: An issue was discovered in libexpat before 2.6.3. nextScaffoldPart in xmlparse.c can have an integer overflow for m_groupSize on 32-bit platforms (where UINT_MAX equals SIZE_MAX).
+  URL:         https://avd.aquasec.com/nvd/cve-2024-45492
+
+[CRITICAL] CVE-2024-56171 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: Use-After-Free in libxml2
+  Descrizione: libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a use-after-free in xmlSchemaIDCFillNodeTables and xmlSchemaBubbleIDCNodeTables in xmlschemas.c. To exploit this, a crafted XML document must be validated against an XML schema with certain identity constraints, or a crafted XML schema must be used.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-56171
+
+[CRITICAL] CVE-2025-7458 | Pacchetto: libsqlite3-0 (3.40.1-2+deb12u2 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      sqlite: SQLite integer overflow
+  Descrizione: An integer overflow in the sqlite3KeyInfoFromExprList function in SQLite versions 3.39.2 through 3.41.1 allows an attacker with the ability to execute arbitrary SQL statements to cause a denial of service or disclose sensitive information from process memory via a crafted SELECT statement with a large number of expressions in the ORDER BY clause.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-7458
+
+[CRITICAL] CVE-2026-111497 | Pacchetto: libbrotli1 (1.0.9-2+b6 -> 1.0.9-2+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      brotli: Out-of-Bounds Write in Google Brotli Decoder
+  Descrizione: A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-111497
+
+[CRITICAL] CVE-2026-31789 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing
+  Descrizione: Issue summary: Converting an excessively large OCTET STRING value to a hexadecimal string leads to a heap buffer overflow on 32 bit platforms. Impact summary: A heap buffer overflow may lead to a crash or possibly an attacker controlled code execution or other undefined behavior. If an attacker can supply a crafted X.509 certificate with an excessively large OCTET STRING value in extensions such as the Subject Key Identifier (SKID) or Authority Key Identifier (AKID) which are being converted to hex, the size of the buffer needed for the result is calculated as multiplication of the input length by 3. On 32 bit platforms, this multiplication may overflow resulting in the allocation of a smaller buffer and a heap buffer overflow. Applications and services that print or log contents of untrusted X.509 certificates are vulnerable to this issue. As the certificates would have to have sizes of over 1 Gigabyte, printing or logging such certificates is a fairly unlikely operation and only 32 bit platforms are affected, this issue was assigned Low severity. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-31789
+
+[CRITICAL] CVE-2026-31789 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing
+  Descrizione: Issue summary: Converting an excessively large OCTET STRING value to a hexadecimal string leads to a heap buffer overflow on 32 bit platforms. Impact summary: A heap buffer overflow may lead to a crash or possibly an attacker controlled code execution or other undefined behavior. If an attacker can supply a crafted X.509 certificate with an excessively large OCTET STRING value in extensions such as the Subject Key Identifier (SKID) or Authority Key Identifier (AKID) which are being converted to hex, the size of the buffer needed for the result is calculated as multiplication of the input length by 3. On 32 bit platforms, this multiplication may overflow resulting in the allocation of a smaller buffer and a heap buffer overflow. Applications and services that print or log contents of untrusted X.509 certificates are vulnerable to this issue. As the certificates would have to have sizes of over 1 Gigabyte, printing or logging such certificates is a fairly unlikely operation and only 32 bit platforms are affected, this issue was assigned Low severity. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-31789
+
+[CRITICAL] CVE-2026-33845 | Pacchetto: libgnutls30 (3.7.9-2+deb12u2 -> 3.7.9-2+deb12u7) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gnutls: GnuTLS: Denial of Service via DTLS zero-length fragment
+  Descrizione: A flaw in GnuTLS DTLS handshake parsing allows malformed fragments with zero length and non-zero offset, leading to an integer underflow during reassembly and resulting in an out-of-bounds read. This issue is remotely exploitable and may cause information disclosure or denial of service.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-33845
+
+[CRITICAL] CVE-2026-42010 | Pacchetto: libgnutls30 (3.7.9-2+deb12u2 -> 3.7.9-2+deb12u7) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gnutls: gnutls: Authentication Bypass via NUL Character in Username
+  Descrizione: A flaw was found in gnutls. Servers configured with RSA-PSK (Rivest–Shamir–Adleman – Pre-Shared Key) wrongfully matched usernames containing a NUL character with truncated usernames. A remote attacker could exploit this by sending a specially crafted username, leading to an authentication bypass. This vulnerability allows an attacker to gain unauthorized access by circumventing the authentication process.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-42010
+
+[CRITICAL] CVE-2026-6653 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: mingw-libxml2: libxml2: Denial of Service via crafted XML input due to use-after-free
+  Descrizione: Use After Free in libxml2's xmlParseInternalSubset from GNOME libxml2 version 2.9.11 to 2.11.0 allows a remote attacker to cause a denial-of-service via maliciously crafted XML input with improper entity resolution handling.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-6653
+
+[HIGH] CVE-2022-49043 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml: use-after-free in xmlXIncludeAddNode
+  Descrizione: xmlXIncludeAddNode in xinclude.c in libxml2 before 2.11.0 has a use-after-free.
+  URL:         https://avd.aquasec.com/nvd/cve-2022-49043
+
+[HIGH] CVE-2023-2953 | Pacchetto: libldap-2.5-0 (2.5.13+dfsg-5 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openldap: null pointer dereference in  ber_memalloc_x  function
+  Descrizione: A vulnerability was found in openldap. This security flaw causes a null pointer dereference in ber_memalloc_x() function.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-2953
+
+[HIGH] CVE-2023-2953 | Pacchetto: libldap-common (2.5.13+dfsg-5 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openldap: null pointer dereference in  ber_memalloc_x  function
+  Descrizione: A vulnerability was found in openldap. This security flaw causes a null pointer dereference in ber_memalloc_x() function.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-2953
+
+[HIGH] CVE-2023-50387 | Pacchetto: libsystemd0 (252.22-1~deb12u1 -> 252.23-1~deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      bind9: KeyTrap - Extreme CPU consumption in DNSSEC validator
+  Descrizione: Certain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote attackers to cause a denial of service (CPU consumption) via one or more DNSSEC responses, aka the "KeyTrap" issue. One of the concerns is that, when there is a zone with many DNSKEY and RRSIG records, the protocol specification implies that an algorithm must evaluate all combinations of DNSKEY and RRSIG records.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-50387
+
+[HIGH] CVE-2023-50387 | Pacchetto: libudev1 (252.22-1~deb12u1 -> 252.23-1~deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      bind9: KeyTrap - Extreme CPU consumption in DNSSEC validator
+  Descrizione: Certain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote attackers to cause a denial of service (CPU consumption) via one or more DNSSEC responses, aka the "KeyTrap" issue. One of the concerns is that, when there is a zone with many DNSKEY and RRSIG records, the protocol specification implies that an algorithm must evaluate all combinations of DNSKEY and RRSIG records.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-50387
+
+[HIGH] CVE-2023-50868 | Pacchetto: libsystemd0 (252.22-1~deb12u1 -> 252.23-1~deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      bind9: Preparing an NSEC3 closest encloser proof can exhaust CPU resources
+  Descrizione: The Closest Encloser Proof aspect of the DNS protocol (in RFC 5155 when RFC 9276 guidance is skipped) allows remote attackers to cause a denial of service (CPU consumption for SHA-1 computations) via DNSSEC responses in a random subdomain attack, aka the "NSEC3" issue. The RFC 5155 specification implies that an algorithm must perform thousands of iterations of a hash function in certain situations.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-50868
+
+[HIGH] CVE-2023-50868 | Pacchetto: libudev1 (252.22-1~deb12u1 -> 252.23-1~deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      bind9: Preparing an NSEC3 closest encloser proof can exhaust CPU resources
+  Descrizione: The Closest Encloser Proof aspect of the DNS protocol (in RFC 5155 when RFC 9276 guidance is skipped) allows remote attackers to cause a denial of service (CPU consumption for SHA-1 computations) via DNSSEC responses in a random subdomain attack, aka the "NSEC3" issue. The RFC 5155 specification implies that an algorithm must perform thousands of iterations of a hash function in certain situations.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-50868
+
+[HIGH] CVE-2023-52425 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: parsing large tokens can trigger a denial of service
+  Descrizione: libexpat through 2.5.0 allows a denial of service (resource consumption) because many full reparsings are required in the case of a large token for which multiple buffer fills are needed.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-52425
+
+[HIGH] CVE-2024-25062 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: use-after-free in XMLReader
+  Descrizione: An issue was discovered in libxml2 before 2.11.7 and 2.12.x before 2.12.5. When using the XML Reader interface with DTD validation and XInclude expansion enabled, processing crafted XML documents can lead to an xmlValidatePopElement use-after-free.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-25062
+
+[HIGH] CVE-2024-28757 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: XML Entity Expansion
+  Descrizione: libexpat through 2.6.1 allows an XML Entity Expansion attack when there is isolated use of external parsers (created via XML_ExternalEntityParserCreate).
+  URL:         https://avd.aquasec.com/nvd/cve-2024-28757
+
+[HIGH] CVE-2024-37370 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can modify the plaintext Extra Count field of a confidential GSS krb5 wrap token, causing the unwrapped token to appear truncated to the application.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37370
+
+[HIGH] CVE-2024-37370 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can modify the plaintext Extra Count field of a confidential GSS krb5 wrap token, causing the unwrapped token to appear truncated to the application.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37370
+
+[HIGH] CVE-2024-37370 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can modify the plaintext Extra Count field of a confidential GSS krb5 wrap token, causing the unwrapped token to appear truncated to the application.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37370
+
+[HIGH] CVE-2024-37370 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: GSS message token handling
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.21.3, an attacker can modify the plaintext Extra Count field of a confidential GSS krb5 wrap token, causing the unwrapped token to appear truncated to the application.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-37370
+
+[HIGH] CVE-2024-45490 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libexpat: Negative Length Parsing Vulnerability in libexpat
+  Descrizione: An issue was discovered in libexpat before 2.6.3. xmlparse.c does not reject a negative length for XML_ParseBuffer.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-45490
+
+[HIGH] CVE-2024-6119 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.14-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: Possible denial of service in X.509 name checks
+  Descrizione: Issue summary: Applications performing certificate name checks (e.g., TLS clients checking server certificates) may attempt to read an invalid memory address resulting in abnormal termination of the application process. Impact summary: Abnormal termination of an application can a cause a denial of service. Applications performing certificate name checks (e.g., TLS clients checking server certificates) may attempt to read an invalid memory address when comparing the expected name with an `otherName` subject alternative name of an X.509 certificate. This may result in an exception that terminates the application program. Note that basic certificate chain validation (signatures, dates, ...) is not affected, the denial of service can occur only when the application also specifies an expected DNS name, Email address or IP address. TLS servers rarely solicit client certificates, and even when they do, they generally don't perform a name check against a reference identifier (expected identity), but rather extract the presented identity after checking the certificate chain. So TLS servers are generally not affected and the severity of the issue is Moderate. The FIPS modules in 3.3, 3.2, 3.1 and 3.0 are not affected by this issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-6119
+
+[HIGH] CVE-2024-6119 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.14-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: Possible denial of service in X.509 name checks
+  Descrizione: Issue summary: Applications performing certificate name checks (e.g., TLS clients checking server certificates) may attempt to read an invalid memory address resulting in abnormal termination of the application process. Impact summary: Abnormal termination of an application can a cause a denial of service. Applications performing certificate name checks (e.g., TLS clients checking server certificates) may attempt to read an invalid memory address when comparing the expected name with an `otherName` subject alternative name of an X.509 certificate. This may result in an exception that terminates the application program. Note that basic certificate chain validation (signatures, dates, ...) is not affected, the denial of service can occur only when the application also specifies an expected DNS name, Email address or IP address. TLS servers rarely solicit client certificates, and even when they do, they generally don't perform a name check against a reference identifier (expected identity), but rather extract the presented identity after checking the certificate chain. So TLS servers are generally not affected and the severity of the issue is Moderate. The FIPS modules in 3.3, 3.2, 3.1 and 3.0 are not affected by this issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-6119
+
+[HIGH] CVE-2025-15467 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.18-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Remote code execution or Denial of Service via oversized Initialization Vector in CMS parsing
+  Descrizione: Issue summary: Parsing CMS AuthEnvelopedData or EnvelopedData message with maliciously crafted AEAD parameters can trigger a stack buffer overflow. Impact summary: A stack buffer overflow may lead to a crash, causing Denial of Service, or potentially remote code execution. When parsing CMS (Auth)EnvelopedData structures that use AEAD ciphers such as AES-GCM, the IV (Initialization Vector) encoded in the ASN.1 parameters is copied into a fixed-size stack buffer without verifying that its length fits the destination. An attacker can supply a crafted CMS message with an oversized IV, causing a stack-based out-of-bounds write before any authentication or tag verification occurs. Applications and services that parse untrusted CMS or PKCS#7 content using AEAD ciphers (e.g., S/MIME (Auth)EnvelopedData with AES-GCM) are vulnerable. Because the overflow occurs prior to authentication, no valid key material is required to trigger it. While exploitability to remote code execution depends on platform and toolchain mitigations, the stack-based write primitive represents a severe risk. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the CMS implementation is outside the OpenSSL FIPS module boundary. OpenSSL 3.6, 3.5, 3.4, 3.3 and 3.0 are vulnerable to this issue. OpenSSL 1.1.1 and 1.0.2 are not affected by this issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-15467
+
+[HIGH] CVE-2025-15467 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.18-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Remote code execution or Denial of Service via oversized Initialization Vector in CMS parsing
+  Descrizione: Issue summary: Parsing CMS AuthEnvelopedData or EnvelopedData message with maliciously crafted AEAD parameters can trigger a stack buffer overflow. Impact summary: A stack buffer overflow may lead to a crash, causing Denial of Service, or potentially remote code execution. When parsing CMS (Auth)EnvelopedData structures that use AEAD ciphers such as AES-GCM, the IV (Initialization Vector) encoded in the ASN.1 parameters is copied into a fixed-size stack buffer without verifying that its length fits the destination. An attacker can supply a crafted CMS message with an oversized IV, causing a stack-based out-of-bounds write before any authentication or tag verification occurs. Applications and services that parse untrusted CMS or PKCS#7 content using AEAD ciphers (e.g., S/MIME (Auth)EnvelopedData with AES-GCM) are vulnerable. Because the overflow occurs prior to authentication, no valid key material is required to trigger it. While exploitability to remote code execution depends on platform and toolchain mitigations, the stack-based write primitive represents a severe risk. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the CMS implementation is outside the OpenSSL FIPS module boundary. OpenSSL 3.6, 3.5, 3.4, 3.3 and 3.0 are vulnerable to this issue. OpenSSL 1.1.1 and 1.0.2 are not affected by this issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-15467
+
+[HIGH] CVE-2025-24928 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: Stack-based buffer overflow in xmlSnprintfElements of libxml2
+  Descrizione: libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a stack-based buffer overflow in xmlSnprintfElements in valid.c. To exploit this, DTD validation must occur for an untrusted document or untrusted DTD. NOTE: this is similar to CVE-2017-9047.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-24928
+
+[HIGH] CVE-2025-27113 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: NULL Pointer Dereference in libxml2 xmlPatMatch
+  Descrizione: libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a NULL pointer dereference in xmlPatMatch in pattern.c.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-27113
+
+[HIGH] CVE-2025-31115 | Pacchetto: liblzma5 (5.4.1-0.2 -> 5.4.1-1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      xz: XZ has a heap-use-after-free bug in threaded .xz decoder
+  Descrizione: XZ Utils provide a general-purpose data-compression library plus command-line tools. In XZ Utils 5.3.3alpha to 5.8.0, the multithreaded .xz decoder in liblzma has a bug where invalid input can at least result in a crash. The effects include heap use after free and writing to an address based on the null pointer plus an offset. Applications and libraries that use the lzma_stream_decoder_mt function are affected. The bug has been fixed in XZ Utils 5.8.1, and the fix has been committed to the v5.4, v5.6, v5.8, and master branches in the xz Git repository. No new release packages will be made from the old stable branches, but a standalone patch is available that applies to all affected releases.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-31115
+
+[HIGH] CVE-2025-32414 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: Out-of-Bounds Read in libxml2
+  Descrizione: In libxml2 before 2.13.8 and 2.14.x before 2.14.2, out-of-bounds memory access can occur in the Python API (Python bindings) because of an incorrect return value. This occurs in xmlPythonFileRead and xmlPythonFileReadRaw because of a difference between bytes and characters.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-32414
+
+[HIGH] CVE-2025-32415 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: Out-of-bounds Read in xmlSchemaIDCFillNodeTables
+  Descrizione: In libxml2 before 2.13.8 and 2.14.x before 2.14.2, xmlSchemaIDCFillNodeTables in xmlschemas.c has a heap-based buffer under-read. To exploit this, a crafted XML document must be validated against an XML schema with certain identity constraints, or a crafted XML schema must be used.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-32415
+
+[HIGH] CVE-2025-32988 | Pacchetto: libgnutls30 (3.7.9-2+deb12u2 -> 3.7.9-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gnutls: Vulnerability in GnuTLS otherName SAN export
+  Descrizione: A flaw was found in GnuTLS. A double-free vulnerability exists in GnuTLS due to incorrect ownership handling in the export logic of Subject Alternative Name (SAN) entries containing an otherName. If the type-id OID is invalid or malformed, GnuTLS will call asn1_delete_structure() on an ASN.1 node it does not own, leading to a double-free condition when the parent function or caller later attempts to free the same structure. This vulnerability can be triggered using only public GnuTLS APIs and may result in denial of service or memory corruption, depending on allocator behavior.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-32988
+
+[HIGH] CVE-2025-32990 | Pacchetto: libgnutls30 (3.7.9-2+deb12u2 -> 3.7.9-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gnutls: Vulnerability in GnuTLS certtool template parsing
+  Descrizione: A heap-buffer-overflow (off-by-one) flaw was found in the GnuTLS software in the template parsing logic within the certtool utility. When it reads certain settings from a template file, it allows an attacker to cause an out-of-bounds (OOB) NULL pointer write, resulting in memory corruption and a denial-of-service (DoS) that could potentially crash the system.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-32990
+
+[HIGH] CVE-2025-49794 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml: Heap use after free (UAF) leads to Denial of service (DoS)
+  Descrizione: A use-after-free vulnerability was found in libxml2. This issue occurs when parsing XPath elements under certain circumstances when the XML schematron has the <sch:name path="..."/> schema elements. This flaw allows a malicious actor to craft a malicious XML document used as input for libxml, resulting in the program's crash using libxml or other possible undefined behaviors.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-49794
+
+[HIGH] CVE-2025-49796 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> 2.9.14+dfsg-1.3~deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml: Type confusion leads to Denial of service (DoS)
+  Descrizione: A vulnerability was found in libxml2. Processing certain sch:name elements from the input XML file can trigger a memory corruption issue. This flaw allows an attacker to craft a malicious XML input file that can lead libxml to crash, resulting in a denial of service or other possible undefined behavior due to sensitive data being corrupted in memory.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-49796
+
+[HIGH] CVE-2025-59375 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      firefox: thunderbird: expat: libexpat in Expat allows attackers to trigger large dynamic memory allocations via a small document that is submitted for parsing
+  Descrizione: libexpat in Expat before 2.7.2 allows attackers to trigger large dynamic memory allocations via a small document that is submitted for parsing.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-59375
+
+[HIGH] CVE-2025-6020 | Pacchetto: libpam-modules (1.5.2-6+deb12u1 -> 1.5.2-6+deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      linux-pam: Linux-pam directory Traversal
+  Descrizione: A flaw was found in linux-pam. The module pam_namespace may use access user-controlled paths without proper protection, allowing local users to elevate their privileges to root via multiple symlink attacks and race conditions.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-6020
+
+[HIGH] CVE-2025-6020 | Pacchetto: libpam-modules-bin (1.5.2-6+deb12u1 -> 1.5.2-6+deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      linux-pam: Linux-pam directory Traversal
+  Descrizione: A flaw was found in linux-pam. The module pam_namespace may use access user-controlled paths without proper protection, allowing local users to elevate their privileges to root via multiple symlink attacks and race conditions.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-6020
+
+[HIGH] CVE-2025-6020 | Pacchetto: libpam-runtime (1.5.2-6+deb12u1 -> 1.5.2-6+deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      linux-pam: Linux-pam directory Traversal
+  Descrizione: A flaw was found in linux-pam. The module pam_namespace may use access user-controlled paths without proper protection, allowing local users to elevate their privileges to root via multiple symlink attacks and race conditions.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-6020
+
+[HIGH] CVE-2025-6020 | Pacchetto: libpam0g (1.5.2-6+deb12u1 -> 1.5.2-6+deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      linux-pam: Linux-pam directory Traversal
+  Descrizione: A flaw was found in linux-pam. The module pam_namespace may use access user-controlled paths without proper protection, allowing local users to elevate their privileges to root via multiple symlink attacks and race conditions.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-6020
+
+[HIGH] CVE-2025-68973 | Pacchetto: gpgv (2.2.40-1.1 -> 2.2.40-1.1+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      GnuPG: GnuPG: Information disclosure and potential arbitrary code execution via out-of-bounds write
+  Descrizione: In GnuPG before 2.4.9, armor_filter in g10/armor.c has two increments of an index variable where one is intended, leading to an out-of-bounds write for crafted input. (For ExtendedLTS, 2.2.51 and later are fixed versions.)
+  URL:         https://avd.aquasec.com/nvd/cve-2025-68973
+
+[HIGH] CVE-2025-69421 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.18-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service via malformed PKCS#12 file processing
+  Descrizione: Issue summary: Processing a malformed PKCS#12 file can trigger a NULL pointer dereference in the PKCS12_item_decrypt_d2i_ex() function. Impact summary: A NULL pointer dereference can trigger a crash which leads to Denial of Service for an application processing PKCS#12 files. The PKCS12_item_decrypt_d2i_ex() function does not check whether the oct parameter is NULL before dereferencing it. When called from PKCS12_unpack_p7encdata() with a malformed PKCS#12 file, this parameter can be NULL, causing a crash. The vulnerability is limited to Denial of Service and cannot be escalated to achieve code execution or memory disclosure. Exploiting this issue requires an attacker to provide a malformed PKCS#12 file to an application that processes it. For that reason the issue was assessed as Low severity according to our Security Policy. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the PKCS#12 implementation is outside the OpenSSL FIPS module boundary. OpenSSL 3.6, 3.5, 3.4, 3.3, 3.0, 1.1.1 and 1.0.2 are vulnerable to this issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-69421
+
+[HIGH] CVE-2025-69421 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.18-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service via malformed PKCS#12 file processing
+  Descrizione: Issue summary: Processing a malformed PKCS#12 file can trigger a NULL pointer dereference in the PKCS12_item_decrypt_d2i_ex() function. Impact summary: A NULL pointer dereference can trigger a crash which leads to Denial of Service for an application processing PKCS#12 files. The PKCS12_item_decrypt_d2i_ex() function does not check whether the oct parameter is NULL before dereferencing it. When called from PKCS12_unpack_p7encdata() with a malformed PKCS#12 file, this parameter can be NULL, causing a crash. The vulnerability is limited to Denial of Service and cannot be escalated to achieve code execution or memory disclosure. Exploiting this issue requires an attacker to provide a malformed PKCS#12 file to an application that processes it. For that reason the issue was assessed as Low severity according to our Security Policy. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the PKCS#12 implementation is outside the OpenSSL FIPS module boundary. OpenSSL 3.6, 3.5, 3.4, 3.3, 3.0, 1.1.1 and 1.0.2 are vulnerable to this issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-69421
+
+[HIGH] CVE-2025-69720 | Pacchetto: libtinfo6 (6.4-4 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.
+  Descrizione: The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-69720
+
+[HIGH] CVE-2025-69720 | Pacchetto: ncurses-base (6.4-4 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.
+  Descrizione: The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-69720
+
+[HIGH] CVE-2025-69720 | Pacchetto: ncurses-bin (6.4-4 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.
+  Descrizione: The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-69720
+
+[HIGH] CVE-2026-103111 | Pacchetto: libpcre2-8-0 (10.42-1 -> 10.42-1+deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      pcre2: pcre2: Out-of-bounds write via crafted regular expression
+  Descrizione: PCRE2 before 10.49, when there is an attacker-controlled regular expression and certain JIT API usage, allows an out-of-bounds write with arbitrary data.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-103111
+
+[HIGH] CVE-2026-104269 | Pacchetto: libapache2-mod-security2 (2.9.7-1+deb12u2 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      modsecurity: mod_security: ModSecurity: Security inspection bypass via multipart filename parameter discrepancy
+  Descrizione: ModSecurity is an open source, cross platform web application firewall (WAF) engine for Apache, IIS and Nginx. From 3.0.0 until 3.0.17, ModSecurity's multipart parser does not apply the RFC 2231 filename* parameter precedence used by common Go, Python, Node.js, and Java application parsers. A Content-Disposition header can provide a benign filename parameter for ModSecurity and a different encoded filename* value that the backend prefers, causing MULTIPART_FILENAME rules and the application to make security decisions on different names. Applications that use the backend-selected name for storage, extension checks, or content-type inference can therefore receive a filename that bypassed WAF inspection. PHP's native multipart parser is not affected by this discrepancy. This issue is fixed in version 3.0.17.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-104269
+
+[HIGH] CVE-2026-107364 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun
+  Descrizione: In MIT krb5 (aka Kerberos 5) before 1.22.3, an unauthenticated attacker can cause a KDC crash via an out-of-bounds memory read.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-107364
+
+[HIGH] CVE-2026-107364 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun
+  Descrizione: In MIT krb5 (aka Kerberos 5) before 1.22.3, an unauthenticated attacker can cause a KDC crash via an out-of-bounds memory read.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-107364
+
+[HIGH] CVE-2026-107364 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun
+  Descrizione: In MIT krb5 (aka Kerberos 5) before 1.22.3, an unauthenticated attacker can cause a KDC crash via an out-of-bounds memory read.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-107364
+
+[HIGH] CVE-2026-107364 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun
+  Descrizione: In MIT krb5 (aka Kerberos 5) before 1.22.3, an unauthenticated attacker can cause a KDC crash via an out-of-bounds memory read.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-107364
+
+[HIGH] CVE-2026-109518 | Pacchetto: apt (2.6.1 -> 2.6.2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      apt: apt: Remote code execution via hard link reuse during package download retries
+  Descrizione: On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges. The vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration
+  URL:         https://avd.aquasec.com/nvd/cve-2026-109518
+
+[HIGH] CVE-2026-109518 | Pacchetto: libapt-pkg6.0 (2.6.1 -> 2.6.2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      apt: apt: Remote code execution via hard link reuse during package download retries
+  Descrizione: On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges. The vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration
+  URL:         https://avd.aquasec.com/nvd/cve-2026-109518
+
+[HIGH] CVE-2026-112315 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure
+  Descrizione: The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112315
+
+[HIGH] CVE-2026-112315 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure
+  Descrizione: The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112315
+
+[HIGH] CVE-2026-112315 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure
+  Descrizione: The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112315
+
+[HIGH] CVE-2026-112315 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure
+  Descrizione: The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112315
+
+[HIGH] CVE-2026-112316 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure
+  Descrizione: xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112316
+
+[HIGH] CVE-2026-112316 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure
+  Descrizione: xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112316
+
+[HIGH] CVE-2026-112316 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure
+  Descrizione: xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112316
+
+[HIGH] CVE-2026-112316 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure
+  Descrizione: xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112316
+
+[HIGH] CVE-2026-112317 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path
+  Descrizione: krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112317
+
+[HIGH] CVE-2026-112317 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path
+  Descrizione: krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112317
+
+[HIGH] CVE-2026-112317 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path
+  Descrizione: krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112317
+
+[HIGH] CVE-2026-112317 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path
+  Descrizione: krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112317
+
+[HIGH] CVE-2026-112318 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers
+  Descrizione: The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112318
+
+[HIGH] CVE-2026-112318 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers
+  Descrizione: The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112318
+
+[HIGH] CVE-2026-112318 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers
+  Descrizione: The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112318
+
+[HIGH] CVE-2026-112318 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers
+  Descrizione: The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112318
+
+[HIGH] CVE-2026-112319 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation
+  Descrizione: The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112319
+
+[HIGH] CVE-2026-112319 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation
+  Descrizione: The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112319
+
+[HIGH] CVE-2026-112319 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation
+  Descrizione: The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112319
+
+[HIGH] CVE-2026-112319 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation
+  Descrizione: The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112319
+
+[HIGH] CVE-2026-112320 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching
+  Descrizione: The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112320
+
+[HIGH] CVE-2026-112320 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching
+  Descrizione: The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112320
+
+[HIGH] CVE-2026-112320 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching
+  Descrizione: The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112320
+
+[HIGH] CVE-2026-112320 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching
+  Descrizione: The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112320
+
+[HIGH] CVE-2026-112321 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112321
+
+[HIGH] CVE-2026-112321 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112321
+
+[HIGH] CVE-2026-112321 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112321
+
+[HIGH] CVE-2026-112321 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112321
+
+[HIGH] CVE-2026-112322 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup
+  Descrizione: clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112322
+
+[HIGH] CVE-2026-112322 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup
+  Descrizione: clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112322
+
+[HIGH] CVE-2026-112322 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup
+  Descrizione: clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112322
+
+[HIGH] CVE-2026-112322 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup
+  Descrizione: clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112322
+
+[HIGH] CVE-2026-112323 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112323
+
+[HIGH] CVE-2026-112323 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112323
+
+[HIGH] CVE-2026-112323 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112323
+
+[HIGH] CVE-2026-112323 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests
+  Descrizione: The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-112323
+
+[HIGH] CVE-2026-113351 | Pacchetto: libexpat1 (2.5.0-1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: expat: Denial of Service via improper memory tracking in XML_ParserReset
+  Descrizione: libexpat 2.7.2 through 2.9.0 contains a denial of service vulnerability because XML_ParserReset zeroes the direct byte count but never offsets tracked heap allocations. Attackers can submit a large XML document so later documents on the same reset parser fail with XML_ERROR_NO_MEMORY until it is recreated.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-113351
+
+[HIGH] CVE-2026-115506 | Pacchetto: libexpat1 (2.5.0-1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: expat: Denial of Service via delayed entity amplification detection
+  Descrizione: libexpat through 2.9.0 contains a denial of service vulnerability because billion laughs protection in accountingDiffTolerated() in xmlparse.c detects entity amplification too late. Attackers can supply a moderately sized XML document with a large DTD and nested entity expansions to consume tens of seconds of CPU per parse.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-115506
+
+[HIGH] CVE-2026-117610 | Pacchetto: libexpat1 (2.5.0-1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: expat: Denial of Service via NULL pointer dereference in external entity parsing
+  Descrizione: libexpat through 2.9.0 contains a NULL pointer dereference vulnerability in externalEntityInitProcessor2() in lib/xmlparse.c that mishandles the XML_TOK_NONE token from empty input. Attackers who control stream chunking can force an empty non-final first parse on an external entity subparser, causing a later parse to crash the application.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-117610
+
+[HIGH] CVE-2026-11822 | Pacchetto: libsqlite3-0 (3.40.1-2+deb12u2 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      sqlite: SQLite: Arbitrary code execution via crafted FTS5 full-text search data
+  Descrizione: SQLite before 3.53.2 contains an out-of-bounds read vulnerability in the FTS5 full-text search extension that allows attackers to crash the process by supplying a crafted database with a malformed FTS5 leaf page. Attackers can set an oversized term length in the leaf page so that fts5LeafSeek() reads past the end of the page buffer while comparing terms during an FTS5 MATCH query, in applications compiled with SQLITE_ENABLE_FTS5.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-11822
+
+[HIGH] CVE-2026-11824 | Pacchetto: libsqlite3-0 (3.40.1-2+deb12u2 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      sqlite: SQLite: Arbitrary code execution and crash via heap-based buffer overflow in FTS5
+  Descrizione: SQLite before 3.53.2 contains a heap-based buffer overflow vulnerability in the FTS5 full-text search extension that allows attackers to cause a crash or execute arbitrary code by supplying a crafted database with malicious continuation page metadata specifying a szLeaf value smaller than 4. Attackers can trigger an integer underflow in fts5ChunkIterate() causing an inflated remaining byte count during FTS5 MATCH query processing, leading to a heap buffer overflow of attacker-controlled data in applications compiled with SQLITE_ENABLE_FTS5.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-11824
+
+[HIGH] CVE-2026-118370 | Pacchetto: libexpat1 (2.5.0-1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: expat: Denial of Service via integer overflow during XML attribute parsing
+  Descrizione: libexpat through 2.9.0 contains a signed integer overflow vulnerability in storeAtts() in lib/xmlparse.c that allows attackers to trigger out-of-bounds writes via oversized attribute counts. Attackers can supply a multi-gigabyte document with a start tag carrying over 2^30 attributes to overflow attIndex and nPrefixes, crashing applications or corrupting heap memory.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-118370
+
+[HIGH] CVE-2026-118380 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: kadmind: request alteration and protected information disclosure
+  Descrizione: In MIT krb5 (aka Kerberos 5) 1.4 through 1.22.x before 1.22.3, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text. libgssrpc did not use the verified service type included in the RPC request to determine how to unwrap arguments and wrap return values, and instead used the unverified service type included during authentication.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-118380
+
+[HIGH] CVE-2026-118380 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: kadmind: request alteration and protected information disclosure
+  Descrizione: In MIT krb5 (aka Kerberos 5) 1.4 through 1.22.x before 1.22.3, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text. libgssrpc did not use the verified service type included in the RPC request to determine how to unwrap arguments and wrap return values, and instead used the unverified service type included during authentication.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-118380
+
+[HIGH] CVE-2026-118380 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: kadmind: request alteration and protected information disclosure
+  Descrizione: In MIT krb5 (aka Kerberos 5) 1.4 through 1.22.x before 1.22.3, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text. libgssrpc did not use the verified service type included in the RPC request to determine how to unwrap arguments and wrap return values, and instead used the unverified service type included during authentication.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-118380
+
+[HIGH] CVE-2026-118380 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: kadmind: request alteration and protected information disclosure
+  Descrizione: In MIT krb5 (aka Kerberos 5) 1.4 through 1.22.x before 1.22.3, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text. libgssrpc did not use the verified service type included in the RPC request to determine how to unwrap arguments and wrap return values, and instead used the unverified service type included during authentication.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-118380
+
+[HIGH] CVE-2026-119079 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding
+  Descrizione: decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-119079
+
+[HIGH] CVE-2026-119079 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding
+  Descrizione: decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-119079
+
+[HIGH] CVE-2026-119079 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding
+  Descrizione: decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-119079
+
+[HIGH] CVE-2026-119079 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding
+  Descrizione: decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-119079
+
+[HIGH] CVE-2026-119373 | Pacchetto: libsqlite3-0 (3.40.1-2+deb12u2 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5
+  Descrizione: SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-119373
+
+[HIGH] CVE-2026-119379 | Pacchetto: libsqlite3-0 (3.40.1-2+deb12u2 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      sqlite: sqlite: Arbitrary code execution via crafted session changesets
+  Descrizione: SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-119379
+
+[HIGH] CVE-2026-119586 | Pacchetto: libsqlite3-0 (3.40.1-2+deb12u2 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      sqlite: sqlite: Arbitrary command execution via .recover command
+  Descrizione: SQLite command-line shell through 3.54.1 contains a command injection vulnerability in the .recover command that emits attacker-planted dot-commands stored in sqlite_schema.sql values verbatim. Attackers can craft a database whose schema holds a valid CREATE statement followed by a .shell or .system line, executing OS commands when victims pipe .recover output into sqlite3.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-119586
+
+[HIGH] CVE-2026-12064 | Pacchetto: libcurl3-gnutls (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP
+  Descrizione: When a user invokes curl using a schemeless URL combined with `--proto-default` sftp (or scp), a disconnect occurs between the tool layer and libcurl. The tool layer incorrectly infers the URL scheme, which erroneously bypasses the initialization of critical SSH security options like CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256 and CURLOPT_SSH_KNOWNHOSTS. Conversely, the libcurl runtime successfully honors CURLOPT_DEFAULT_PROTOCOL and establishes the connection via SFTP/SCP as specified. Because the tool layer skipped the security configuration, these SSH host verification options are silently omitted, causing curl to connect to an unverified SSH remote host without throwing an error.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-12064
+
+[HIGH] CVE-2026-12064 | Pacchetto: libcurl4 (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP
+  Descrizione: When a user invokes curl using a schemeless URL combined with `--proto-default` sftp (or scp), a disconnect occurs between the tool layer and libcurl. The tool layer incorrectly infers the URL scheme, which erroneously bypasses the initialization of critical SSH security options like CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256 and CURLOPT_SSH_KNOWNHOSTS. Conversely, the libcurl runtime successfully honors CURLOPT_DEFAULT_PROTOCOL and establishes the connection via SFTP/SCP as specified. Because the tool layer skipped the security configuration, these SSH host verification options are silently omitted, causing curl to connect to an unverified SSH remote host without throwing an error.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-12064
+
+[HIGH] CVE-2026-124851 | Pacchetto: libzstd1 (1.5.4+dfsg2-5 -> 1.5.4+dfsg2-5+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      zstd: Zstandard Information Disclosure via Uninitialized Buffer
+  Descrizione: An information disclosure vulnerability in Zstandard versions 1.5.1 through 1.5.7 allows specially crafted compressed data to expose the contents of an internal buffer through decompressed output. The buffer is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context. An attacker who can submit compressed data and observe the resulting output can recover the buffer's contents.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-124851
+
+[HIGH] CVE-2026-136270 | Pacchetto: libc-bin (2.36-9+deb12u7 -> 2.36-9+deb12u15) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable
+  Descrizione: The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation. The attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-136270
+
+[HIGH] CVE-2026-136270 | Pacchetto: libc6 (2.36-9+deb12u7 -> 2.36-9+deb12u15) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable
+  Descrizione: The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation. The attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-136270
+
+[HIGH] CVE-2026-137992 | Pacchetto: libexpat1 (2.5.0-1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: expat: Denial of Service via duplicate XML attribute declarations
+  Descrizione: libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers can supply a crafted XML document with repeated ATTLIST declarations in an internal DTD subset to cause quadratic CPU consumption in storeAtts() during parsing.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-137992
+
+[HIGH] CVE-2026-150246 | Pacchetto: login (1:4.13+dfsg1-1+b1 -> 1:4.13.1+dfsg1-0+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root
+  Descrizione: A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the "--prefix" option before parsing their normal options, and confuses an attacker-controlled argument that begins with "--prefix=" as the filesystem prefix for account databases. A local attacker able to control a string that a privileged process passes as an argument to usermod, such as a user's real name stored by AccountsService, could use this flaw, along with a symbolic link race, to overwrite the system password file and gain root privileges.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-150246
+
+[HIGH] CVE-2026-150246 | Pacchetto: passwd (1:4.13+dfsg1-1+b1 -> 1:4.13.1+dfsg1-0+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root
+  Descrizione: A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the "--prefix" option before parsing their normal options, and confuses an attacker-controlled argument that begins with "--prefix=" as the filesystem prefix for account databases. A local attacker able to control a string that a privileged process passes as an argument to usermod, such as a user's real name stored by AccountsService, could use this flaw, along with a symbolic link race, to overwrite the system password file and gain root privileges.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-150246
+
+[HIGH] CVE-2026-16742 | Pacchetto: libsystemd0 (252.22-1~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      systemd: systemd-homed: Local privilege escalation via missing home-record signature verification
+  Descrizione: systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user
+  URL:         https://avd.aquasec.com/nvd/cve-2026-16742
+
+[HIGH] CVE-2026-16742 | Pacchetto: libudev1 (252.22-1~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      systemd: systemd-homed: Local privilege escalation via missing home-record signature verification
+  Descrizione: systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user
+  URL:         https://avd.aquasec.com/nvd/cve-2026-16742
+
+[HIGH] CVE-2026-25210 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libexpat: libexpat: Information disclosure and data integrity issues due to integer overflow in buffer reallocation
+  Descrizione: In libexpat before 2.7.4, the doContent function does not properly determine the buffer size bufSize because there is no integer overflow check for tag buffer reallocation.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-25210
+
+[HIGH] CVE-2026-27135 | Pacchetto: libnghttp2-14 (1.52.0-1+deb12u1 -> 1.52.0-1+deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      nghttp2: nghttp2: Denial of Service via malformed HTTP/2 frames after session termination
+  Descrizione: nghttp2 is an implementation of the Hypertext Transfer Protocol version 2 in C. Prior to version 1.68.1, the nghttp2 library stops reading the incoming data when user facing public API `nghttp2_session_terminate_session` or `nghttp2_session_terminate_session2` is called by the application. They might be called internally by the library when it detects the situation that is subject to connection error. Due to the missing internal state validation, the library keeps reading the rest of the data after one of those APIs is called. Then receiving a malformed frame that causes FRAME_SIZE_ERROR causes assertion failure. nghttp2 v1.68.1 adds missing state validation to avoid assertion failure. No known workarounds are available.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-27135
+
+[HIGH] CVE-2026-28387 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Arbitrary code execution due to use-after-free in DANE TLSA authentication
+  Descrizione: Issue summary: An uncommon configuration of clients performing DANE TLSA-based server authentication, when paired with uncommon server DANE TLSA records, may result in a use-after-free and/or double-free on the client side. Impact summary: A use after free can have a range of potential consequences such as the corruption of valid data, crashes or execution of arbitrary code. However, the issue only affects clients that make use of TLSA records with both the PKIX-TA(0/PKIX-EE(1) certificate usages and the DANE-TA(2) certificate usage. By far the most common deployment of DANE is in SMTP MTAs for which RFC7672 recommends that clients treat as 'unusable' any TLSA records that have the PKIX certificate usages. These SMTP (or other similar) clients are not vulnerable to this issue. Conversely, any clients that support only the PKIX usages, and ignore the DANE-TA(2) usage are also not vulnerable. The client would also need to be communicating with a server that publishes a TLSA RRset with both types of TLSA records. No FIPS modules are affected by this issue, the problem code is outside the FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28387
+
+[HIGH] CVE-2026-28387 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Arbitrary code execution due to use-after-free in DANE TLSA authentication
+  Descrizione: Issue summary: An uncommon configuration of clients performing DANE TLSA-based server authentication, when paired with uncommon server DANE TLSA records, may result in a use-after-free and/or double-free on the client side. Impact summary: A use after free can have a range of potential consequences such as the corruption of valid data, crashes or execution of arbitrary code. However, the issue only affects clients that make use of TLSA records with both the PKIX-TA(0/PKIX-EE(1) certificate usages and the DANE-TA(2) certificate usage. By far the most common deployment of DANE is in SMTP MTAs for which RFC7672 recommends that clients treat as 'unusable' any TLSA records that have the PKIX certificate usages. These SMTP (or other similar) clients are not vulnerable to this issue. Conversely, any clients that support only the PKIX usages, and ignore the DANE-TA(2) usage are also not vulnerable. The client would also need to be communicating with a server that publishes a TLSA RRset with both types of TLSA records. No FIPS modules are affected by this issue, the problem code is outside the FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28387
+
+[HIGH] CVE-2026-28388 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service due to NULL pointer dereference in delta CRL processing
+  Descrizione: Issue summary: When a delta CRL that contains a Delta CRL Indicator extension is processed a NULL pointer dereference might happen if the required CRL Number extension is missing. Impact summary: A NULL pointer dereference can trigger a crash which leads to a Denial of Service for an application. When CRL processing and delta CRL processing is enabled during X.509 certificate verification, the delta CRL processing does not check whether the CRL Number extension is NULL before dereferencing it. When a malformed delta CRL file is being processed, this parameter can be NULL, causing a NULL pointer dereference. Exploiting this issue requires the X509_V_FLAG_USE_DELTAS flag to be enabled in the verification context, the certificate being verified to contain a freshestCRL extension or the base CRL to have the EXFLAG_FRESHEST flag set, and an attacker to provide a malformed CRL to an application that processes it. The vulnerability is limited to Denial of Service and cannot be escalated to achieve code execution or memory disclosure. For that reason the issue was assessed as Low severity according to our Security Policy. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28388
+
+[HIGH] CVE-2026-28388 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service due to NULL pointer dereference in delta CRL processing
+  Descrizione: Issue summary: When a delta CRL that contains a Delta CRL Indicator extension is processed a NULL pointer dereference might happen if the required CRL Number extension is missing. Impact summary: A NULL pointer dereference can trigger a crash which leads to a Denial of Service for an application. When CRL processing and delta CRL processing is enabled during X.509 certificate verification, the delta CRL processing does not check whether the CRL Number extension is NULL before dereferencing it. When a malformed delta CRL file is being processed, this parameter can be NULL, causing a NULL pointer dereference. Exploiting this issue requires the X509_V_FLAG_USE_DELTAS flag to be enabled in the verification context, the certificate being verified to contain a freshestCRL extension or the base CRL to have the EXFLAG_FRESHEST flag set, and an attacker to provide a malformed CRL to an application that processes it. The vulnerability is limited to Denial of Service and cannot be escalated to achieve code execution or memory disclosure. For that reason the issue was assessed as Low severity according to our Security Policy. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28388
+
+[HIGH] CVE-2026-28389 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service vulnerability in CMS processing
+  Descrizione: Issue summary: During processing of a crafted CMS EnvelopedData message with KeyAgreeRecipientInfo a NULL pointer dereference can happen. Impact summary: Applications that process attacker-controlled CMS data may crash before authentication or cryptographic operations occur resulting in Denial of Service. When a CMS EnvelopedData message that uses KeyAgreeRecipientInfo is processed, the optional parameters field of KeyEncryptionAlgorithmIdentifier is examined without checking for its presence. This results in a NULL pointer dereference if the field is missing. Applications and services that call CMS_decrypt() on untrusted input (e.g., S/MIME processing or CMS-based protocols) are vulnerable. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28389
+
+[HIGH] CVE-2026-28389 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service vulnerability in CMS processing
+  Descrizione: Issue summary: During processing of a crafted CMS EnvelopedData message with KeyAgreeRecipientInfo a NULL pointer dereference can happen. Impact summary: Applications that process attacker-controlled CMS data may crash before authentication or cryptographic operations occur resulting in Denial of Service. When a CMS EnvelopedData message that uses KeyAgreeRecipientInfo is processed, the optional parameters field of KeyEncryptionAlgorithmIdentifier is examined without checking for its presence. This results in a NULL pointer dereference if the field is missing. Applications and services that call CMS_decrypt() on untrusted input (e.g., S/MIME processing or CMS-based protocols) are vulnerable. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28389
+
+[HIGH] CVE-2026-28390 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service due to NULL pointer dereference in CMS EnvelopedData processing
+  Descrizione: Issue summary: During processing of a crafted CMS EnvelopedData message with KeyTransportRecipientInfo a NULL pointer dereference can happen. Impact summary: Applications that process attacker-controlled CMS data may crash before authentication or cryptographic operations occur resulting in Denial of Service. When a CMS EnvelopedData message that uses KeyTransportRecipientInfo with RSA-OAEP encryption is processed, the optional parameters field of RSA-OAEP SourceFunc algorithm identifier is examined without checking for its presence. This results in a NULL pointer dereference if the field is missing. Applications and services that call CMS_decrypt() on untrusted input (e.g., S/MIME processing or CMS-based protocols) are vulnerable. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28390
+
+[HIGH] CVE-2026-28390 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.19-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: OpenSSL: Denial of Service due to NULL pointer dereference in CMS EnvelopedData processing
+  Descrizione: Issue summary: During processing of a crafted CMS EnvelopedData message with KeyTransportRecipientInfo a NULL pointer dereference can happen. Impact summary: Applications that process attacker-controlled CMS data may crash before authentication or cryptographic operations occur resulting in Denial of Service. When a CMS EnvelopedData message that uses KeyTransportRecipientInfo with RSA-OAEP encryption is processed, the optional parameters field of RSA-OAEP SourceFunc algorithm identifier is examined without checking for its presence. This results in a NULL pointer dereference if the field is missing. Applications and services that call CMS_decrypt() on untrusted input (e.g., S/MIME processing or CMS-based protocols) are vulnerable. The FIPS modules in 3.6, 3.5, 3.4, 3.3 and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-28390
+
+[HIGH] CVE-2026-33846 | Pacchetto: libgnutls30 (3.7.9-2+deb12u2 -> 3.7.9-2+deb12u7) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gnutls: GnuTLS: Denial of Service via heap buffer overflow in DTLS handshake fragment reassembly
+  Descrizione: A heap buffer overflow vulnerability exists in the DTLS handshake fragment reassembly logic of GnuTLS. The issue arises in merge_handshake_packet() where incoming handshake fragments are matched and merged based solely on handshake type, without validating that the message_length field remains consistent across all fragments of the same logical message. An attacker can exploit this by sending crafted DTLS fragments with conflicting message_length values, causing the implementation to allocate a buffer based on a smaller initial fragment and subsequently write beyond its bounds using larger, inconsistent fragments. Because the merge operation does not enforce proper bounds checking against the allocated buffer size, this results in an out-of-bounds write on the heap. The vulnerability is remotely exploitable without authentication via the DTLS handshake path and can lead to application crashes or potential memory corruption.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-33846
+
+[HIGH] CVE-2026-3833 | Pacchetto: libgnutls30 (3.7.9-2+deb12u2 -> 3.7.9-2+deb12u7) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gnutls: GnuTLS: Policy bypass due to case-sensitive nameConstraints comparison
+  Descrizione: A flaw was found in gnutls. This vulnerability occurs because gnutls performs case-sensitive comparisons of `nameConstraints` labels, specifically for `dNSName` (DNS) or `rfc822Name` (email) constraints within `excludedSubtrees` or `permittedSubtrees`. A remote attacker can exploit this by crafting a leaf certificate with casing differences in the Subject Alternative Name (SAN), leading to a policy bypass where a certificate that should be rejected is instead accepted. This could result in unauthorized access or information disclosure.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-3833
+
+[HIGH] CVE-2026-40355 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5: Denial of Service via NULL pointer dereference in NegoEx mechanism
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is a NULL pointer dereference if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, causing the process to terminate in parse_nego_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40355
+
+[HIGH] CVE-2026-40355 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5: Denial of Service via NULL pointer dereference in NegoEx mechanism
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is a NULL pointer dereference if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, causing the process to terminate in parse_nego_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40355
+
+[HIGH] CVE-2026-40355 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5: Denial of Service via NULL pointer dereference in NegoEx mechanism
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is a NULL pointer dereference if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, causing the process to terminate in parse_nego_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40355
+
+[HIGH] CVE-2026-40355 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5: Denial of Service via NULL pointer dereference in NegoEx mechanism
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is a NULL pointer dereference if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, causing the process to terminate in parse_nego_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40355
+
+[HIGH] CVE-2026-40356 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5 (krb5): Denial of Service via integer underflow and out-of-bounds read
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is an integer underflow and resultant out-of-bounds read if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, possibly causing the process to terminate in parse_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40356
+
+[HIGH] CVE-2026-40356 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5 (krb5): Denial of Service via integer underflow and out-of-bounds read
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is an integer underflow and resultant out-of-bounds read if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, possibly causing the process to terminate in parse_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40356
+
+[HIGH] CVE-2026-40356 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5 (krb5): Denial of Service via integer underflow and out-of-bounds read
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is an integer underflow and resultant out-of-bounds read if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, possibly causing the process to terminate in parse_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40356
+
+[HIGH] CVE-2026-40356 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> 1.20.1-2+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: MIT Kerberos 5 (krb5): Denial of Service via integer underflow and out-of-bounds read
+  Descrizione: In MIT Kerberos 5 (aka krb5) before 1.22.3, there is an integer underflow and resultant out-of-bounds read if an application calls gss_accept_sec_context() on a system with a NegoEx mechanism registered in /etc/gss/mech. An unauthenticated remote attacker can trigger this, possibly causing the process to terminate in parse_message.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40356
+
+[HIGH] CVE-2026-41992 | Pacchetto: gzip (1.12-1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gzip: gzip: Information disclosure via global buffer overflow in LZH decompression
+  Descrizione: GNU gzip contains a global buffer overflow vulnerability in the LZH decompression logic caused by improper reuse of shared global state between different decompression formats within a single execution. GNU gzip maintains a global array that is shared across the LZ77, LZW, and LZH decompression routines and is not reinitialized between files processed in the same invocation. By decompressing a specially crafted LZW file followed by a specially crafted LZH file in a single gzip -d command, an attacker can poison the shared global state and subsequently trigger an out‑of‑bounds read in the LZH decoder. The LZH decompression logic follows stale values left in the shared array, causing reads past the end of the allocated global buffer. This issue has been fixed in commits 63dbf6b3b9e6e781df1a6a64e609b10e23969681 and e7378c2d421be6a286922374425680bbe9ad8b7d.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41992
+
+[HIGH] CVE-2026-42009 | Pacchetto: libgnutls30 (3.7.9-2+deb12u2 -> 3.7.9-2+deb12u7) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      gnutls: gnutls: Denial of Service via DTLS packet reordering vulnerability
+  Descrizione: A flaw was found in gnutls. A remote attacker could exploit an issue in the Datagram Transport Layer Security (DTLS) packet reordering logic. The comparator function, responsible for ordering DTLS packets by sequence numbers, did not correctly handle packets with duplicate sequence numbers. This could lead to unstable packet ordering or undefined behavior, resulting in a denial of service.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-42009
+
+[HIGH] CVE-2026-45186 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libexpat: denial of service via crafted XML input
+  Descrizione: In libexpat before 2.8.1, the computational complexity of attribute name collision checks allows a denial of service via moderately sized crafted XML input.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-45186
+
+[HIGH] CVE-2026-45447 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.20-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()
+  Descrizione: Issue summary: A specially crafted PKCS#7 or S/MIME signed message could trigger a use-after-free during PKCS#7 signature verification. Impact summary: A use-after-free may result in process crashes, heap corruption, or potentially remote code execution. When processing a PKCS#7 or S/MIME signed message, if the SignedData digestAlgorithms field is present as an empty ASN.1 SET, OpenSSL may incorrectly free a caller-owned BIO during PKCS7_verify(). A subsequent use of the BIO by the calling application results in a use-after-free condition. In the common case this occurs when the application later calls BIO_free() on the BIO originally passed to PKCS7_verify(). Depending on allocator behavior and application-specific BIO usage patterns, this may result in a crash or other memory corruption. In some application contexts this may potentially be exploitable for remote code execution. Applications that process PKCS#7 or S/MIME signed messages using OpenSSL PKCS#7 APIs may be affected. Applications using the CMS APIs for this processing are not affected. The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-45447
+
+[HIGH] CVE-2026-45447 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.20-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: Heap Use-After-Free in OpenSSL PKCS7_verify()
+  Descrizione: Issue summary: A specially crafted PKCS#7 or S/MIME signed message could trigger a use-after-free during PKCS#7 signature verification. Impact summary: A use-after-free may result in process crashes, heap corruption, or potentially remote code execution. When processing a PKCS#7 or S/MIME signed message, if the SignedData digestAlgorithms field is present as an empty ASN.1 SET, OpenSSL may incorrectly free a caller-owned BIO during PKCS7_verify(). A subsequent use of the BIO by the calling application results in a use-after-free condition. In the common case this occurs when the application later calls BIO_free() on the BIO originally passed to PKCS7_verify(). Depending on allocator behavior and application-specific BIO usage patterns, this may result in a crash or other memory corruption. In some application contexts this may potentially be exploitable for remote code execution. Applications that process PKCS#7 or S/MIME signed messages using OpenSSL PKCS#7 APIs may be affected. Applications using the CMS APIs for this processing are not affected. The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this issue, as the affected code is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-45447
+
+[HIGH] CVE-2026-4878 | Pacchetto: libcap2 (1:2.66-4 -> 1:2.66-4+deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libcap: libcap: Privilege escalation via TOCTOU race condition in cap_set_file()
+  Descrizione: A flaw was found in libcap. A local unprivileged user can exploit a Time-of-check-to-time-of-use (TOCTOU) race condition in the `cap_set_file()` function. This allows an attacker with write access to a parent directory to redirect file capability updates to an attacker-controlled file. By doing so, capabilities can be injected into or stripped from unintended executables, leading to privilege escalation.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-4878
+
+[HIGH] CVE-2026-53613 | Pacchetto: bsdutils (1:2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-53613 | Pacchetto: libblkid1 (2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-53613 | Pacchetto: libmount1 (2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-53613 | Pacchetto: libsmartcols1 (2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-53613 | Pacchetto: libuuid1 (2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-53613 | Pacchetto: mount (2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-53613 | Pacchetto: util-linux (2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-53613 | Pacchetto: util-linux-extra (2.38.1-5+deb12u1 -> 2.38.1-5+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      util-linux: TOCTOU in the mount program via ancestor directory swap on target path
+  Descrizione: util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53613
+
+[HIGH] CVE-2026-54369 | Pacchetto: libacl1 (2.3.1-3 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      acl: Symlink traversal privilege escalation via libacl functions
+  Descrizione: acl before version 2.4.0 contains a symlink traversal vulnerability in the libacl pathname-based functions acl_get_file(), acl_set_file(), acl_extended_file(), and acl_delete_def_file() that allows local attackers to escalate privileges by replacing any pathname component with a symbolic link. Attackers who control any component of a pathname processed by a privileged caller can redirect ACL read or write operations to arbitrary files or directories, enabling unauthorized manipulation of access control lists and local privilege escalation.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-54369
+
+[HIGH] CVE-2026-58050 | Pacchetto: libssh2-1 (1.10.0-3+b1 -> 1.10.0-3+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libssh2: libssh2: Heap buffer overflow via integer overflow in publickey attribute allocation
+  Descrizione: libssh2 through 1.11.1 reads an attacker-controlled 32-bit attribute count from a publickey-subsystem response and uses it in the allocation num_attrs * sizeof(libssh2_publickey_attribute) without bounds checking, so on 32-bit platforms the multiplication overflows to an undersized buffer. A malicious SSH server can then drive the attribute-parsing loop to write past the allocation, causing a heap buffer overflow in a connecting libssh2 client.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-58050
+
+[HIGH] CVE-2026-6276 | Pacchetto: libcurl3-gnutls (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: libcurl: Information disclosure due to cookie leak when reusing connections with custom Host headers
+  Descrizione: Using libcurl, when a custom `Host:` header is first set for an HTTP request and a second request is subsequently done using the same *easy handle* but without the custom `Host:` header set, the second request would use stale information and pass on cookies meant for the first host in the second request. Leak them.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-6276
+
+[HIGH] CVE-2026-6276 | Pacchetto: libcurl4 (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: libcurl: Information disclosure due to cookie leak when reusing connections with custom Host headers
+  Descrizione: Using libcurl, when a custom `Host:` header is first set for an HTTP request and a second request is subsequently done using the same *easy handle* but without the custom `Host:` header set, the second request would use stale information and pass on cookies meant for the first host in the second request. Leak them.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-6276
+
+[HIGH] CVE-2026-62971 | Pacchetto: modsecurity-crs (3.3.4-1+deb12u3 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      The OWASP core rule set (CRS) is a set of generic attack detection rul ...
+  Descrizione: The OWASP core rule set (CRS) is a set of generic attack detection rules for use with compatible web application firewalls. Prior to versions 3.3.10, 4.25.1, and 4.28.0, CRS rules in the 921 (protocol-attack), 930 (LFI), 931 (RFI), 932 (RCE), 933 (PHP), 934 (generic), 941 (XSS), 942 (SQLi), and 943 (session-fixation) families inspect XML request bodies via the XPath expression XML:/*. That expression matches only element text nodes — it does not match XML attribute values. As a result, an attacker who places an attack payload inside an XML attribute (e.g. <a href="javascript:alert(1)=window.name"></a> or <a value="' OR 1=1 --"></a>) bypasses CRS detection entirely. This is verified empirically against a local CRS test instance and against the public CRS sandbox. The bypass affects approximately 159 rules across 9 rule files and applies at every paranoia level (PL1 through PL4), since the variable list is more or less shared across PLs. The 944 (Java) family is the only one that correctly includes XML://@* in addition to XML:/* and is therefore unaffected. This issue has been patched in versions 3.3.10, 4.25.1, and 4.28.0.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-62971
+
+[HIGH] CVE-2026-66046 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: Expat: Denial of Service via quadratic complexity in attribute processing
+  Descrizione: Expat through 2.8.3 contains a denial of service vulnerability caused by quadratic algorithmic complexity in the storeAtts() function in xmlparse.c, where processing N specified attributes with non-normalized values triggers an O(N^2) linear scan of elementType->defaultAtts to determine CDATA status. A remote unauthenticated attacker can supply a single well-formed XML document of a few megabytes to an application parsing untrusted XML to cause excessive CPU consumption, resulting in denial of service without requiring authentication, external entity resolution, or non-default parser options.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-66046
+
+[HIGH] CVE-2026-71199 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Alteration of authentication indicators in CAMMAC container
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.14 through 1.22.x before 1.22.3 is vulnerable to an authentication indicator bypass due to insufficient verification of CAMMAC checksums. A checksum could be unkeyed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71199
+
+[HIGH] CVE-2026-71199 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Alteration of authentication indicators in CAMMAC container
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.14 through 1.22.x before 1.22.3 is vulnerable to an authentication indicator bypass due to insufficient verification of CAMMAC checksums. A checksum could be unkeyed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71199
+
+[HIGH] CVE-2026-71199 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Alteration of authentication indicators in CAMMAC container
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.14 through 1.22.x before 1.22.3 is vulnerable to an authentication indicator bypass due to insufficient verification of CAMMAC checksums. A checksum could be unkeyed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71199
+
+[HIGH] CVE-2026-71199 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Alteration of authentication indicators in CAMMAC container
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.14 through 1.22.x before 1.22.3 is vulnerable to an authentication indicator bypass due to insufficient verification of CAMMAC checksums. A checksum could be unkeyed.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71199
+
+[HIGH] CVE-2026-71200 | Pacchetto: libgssapi-krb5-2 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.10 through 1.22.x before 1.22.3 is vulnerable to a KDC denial of service attack (via NULL pointer dereference) if the KDC is configured to support PKINIT.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71200
+
+[HIGH] CVE-2026-71200 | Pacchetto: libk5crypto3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.10 through 1.22.x before 1.22.3 is vulnerable to a KDC denial of service attack (via NULL pointer dereference) if the KDC is configured to support PKINIT.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71200
+
+[HIGH] CVE-2026-71200 | Pacchetto: libkrb5-3 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.10 through 1.22.x before 1.22.3 is vulnerable to a KDC denial of service attack (via NULL pointer dereference) if the KDC is configured to support PKINIT.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71200
+
+[HIGH] CVE-2026-71200 | Pacchetto: libkrb5support0 (1.20.1-2+deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request
+  Descrizione: MIT krb5 (aka Kerberos 5) 1.10 through 1.22.x before 1.22.3 is vulnerable to a KDC denial of service attack (via NULL pointer dereference) if the KDC is configured to support PKINIT.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-71200
+
+[HIGH] CVE-2026-74860 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: double-free/UAF in libxml2 Python bindings
+  Descrizione: A flaw was found in libxml2 with Python bindings enabled. A remote attacker could exploit this vulnerability by providing a specially crafted XML document containing a Document Type Definition (DTD) with enumerated attribute values. This triggers a double-free error in the SAX attributeDecl callback handler, where a string is freed twice. This flaw can lead to a denial of service (DoS) due to a reproducible crash in Python applications using the libxml2 SAX bindings.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-74860
+
+[HIGH] CVE-2026-7598 | Pacchetto: libssh2-1 (1.10.0-3+b1 -> 1.10.0-3+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libssh2: integer overflow via large username or password arguments
+  Descrizione: A security vulnerability has been detected in libssh2 up to 1.11.1. The impacted element is the function userauth_password of the file src/userauth.c. Such manipulation of the argument username_len/password_len leads to integer overflow. The attack may be launched remotely. The name of the patch is 256d04b60d80bf1190e96b0ad1e91b2174d744b1. A patch should be applied to remediate this issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-7598
+
+[HIGH] CVE-2026-76957 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u3) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libexpat: libexpat: Memory corruption vulnerability allows arbitrary code execution or denial of service
+  Descrizione: libexpat before 2.8.4 lacks handler call depth tracking with custom encoding callbacks. Thus, a use-after-free can occur. NOTE: this is similar to CVE-2026-50219, CVE-2026-56131 and CVE-2026-56412.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-76957
+
+[HIGH] CVE-2026-77214 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u5) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: expat: Information disclosure via heap buffer over-read in XML_ParseBuffer
+  Descrizione: libexpat before commit 13c5f63 contains a heap buffer over-read vulnerability in xmlparse.c. XML_ParseBuffer advances the parse buffer end with parser->m_bufferEnd += len using a caller-supplied length that is not validated against the allocated buffer size, so repeated XML_ParseBuffer calls move m_bufferEnd past the end of the heap allocation and subsequent parsing reads out of bounds. Reaching this path requires a parse buffer to already be present; otherwise XML_ParseBuffer returns XML_ERROR_NO_BUFFER. A buffer is present after a prior call to XML_GetBuffer, either directly (the common case) or indirectly through a prior XML_Parse call that allocates the buffer internally. The over-read discloses adjacent heap memory to the calling application, recovering heap pointers, libc function pointers, and code pointers sufficient to defeat ASLR and build further exploitation primitives.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-77214
+
+[HIGH] CVE-2026-8286 | Pacchetto: libcurl3-gnutls (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: curl: Insecure connection establishment due to TLS configuration mismatch
+  Descrizione: A vulnerability exists where a new transfer that uses STARTTLS to upgrade the connection might reuse an existing live connection even though the TLS configuration mismatches so it should not.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-8286
+
+[HIGH] CVE-2026-8286 | Pacchetto: libcurl4 (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: curl: Insecure connection establishment due to TLS configuration mismatch
+  Descrizione: A vulnerability exists where a new transfer that uses STARTTLS to upgrade the connection might reuse an existing live connection even though the TLS configuration mismatches so it should not.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-8286
+
+[HIGH] CVE-2026-8458 | Pacchetto: libcurl3-gnutls (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: libcurl: Unauthorized connection reuse due to a logical error
+  Descrizione: libcurl might in some circumstances reuse the wrong connection when asked to do Negotiate-authenticated ones, even when they are set to use different "services". libcurl features a pool of recent connections so that subsequent requests can reuse an existing connection to avoid overhead. When reusing a connection a range of criteria must be met. Due to a logical error in the code, a request that was issued by an application could wrongfully reuse an existing connection to the same server that was authenticated using different services.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-8458
+
+[HIGH] CVE-2026-8458 | Pacchetto: libcurl4 (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: libcurl: Unauthorized connection reuse due to a logical error
+  Descrizione: libcurl might in some circumstances reuse the wrong connection when asked to do Negotiate-authenticated ones, even when they are set to use different "services". libcurl features a pool of recent connections so that subsequent requests can reuse an existing connection to avoid overhead. When reusing a connection a range of criteria must be met. Due to a logical error in the code, a request that was issued by an application could wrongfully reuse an existing connection to the same server that was authenticated using different services.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-8458
+
+[HIGH] CVE-2026-84782 | Pacchetto: libssl3 (3.0.11-1~deb12u2 -> 3.0.22-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission
+  Descrizione: Issue summary: The DTLS retransmission logic does not correctly handle a handshake message write that is suspended part-way through. The retransmitted message can be read past the message buffer and the retransmission overwrites the internal state the suspended write needs to resume correctly. Impact summary: The retransmitted message can disclose a heap memory to the peer as plaintext handshake data or cause a crash and a Denial of Service when the read reaches an unmapped memory region. CWE: CWE-125: Out-of-bounds Read Description: DTLS handshake messages can be written out in multiple fragments, and a write can suspend mid-message (returning WANT_WRITE) if the underlying transport temporarily cannot accept more data. While such a write is suspended, the DTLS retransmission timer may independently fire and ask the retransmission logic to resend an earlier, already-acknowledged-as-sent message from its retransmit queue. The retransmission logic reused the same internal buffer and position tracking as the message that was still being written, without resetting the position back to the start of the message being retransmitted. As a result the retransmission was read starting from wherever the suspended write had left off, producing a mislabelled message whose body was leftover bytes from the other, larger message still in flight - content that was never meant to be sent at that point, and which could run past the end of the allocated buffer. Separately, even when the retransmission is positioned correctly, allowing it to run to completion while another write is suspended overwrites the same shared bookkeeping that the suspended write depends on to resume. When the application later resumes the suspended write (via a subsequent SSL_read(), SSL_write(), SSL_accept(), or SSL_connect() call), it finds that bookkeeping in a state inconsistent with the message and aborts the process in a debugging build. The fix resets the retransmission's read position to the start of the message before resending, and skips retransmission entirely whenever a handshake write is still suspended, deferring to the next call that resumes it instead. FIPS impact: no The affected code is outside the FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-84782
+
+[HIGH] CVE-2026-84782 | Pacchetto: openssl (3.0.11-1~deb12u2 -> 3.0.22-1~deb12u2) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission
+  Descrizione: Issue summary: The DTLS retransmission logic does not correctly handle a handshake message write that is suspended part-way through. The retransmitted message can be read past the message buffer and the retransmission overwrites the internal state the suspended write needs to resume correctly. Impact summary: The retransmitted message can disclose a heap memory to the peer as plaintext handshake data or cause a crash and a Denial of Service when the read reaches an unmapped memory region. CWE: CWE-125: Out-of-bounds Read Description: DTLS handshake messages can be written out in multiple fragments, and a write can suspend mid-message (returning WANT_WRITE) if the underlying transport temporarily cannot accept more data. While such a write is suspended, the DTLS retransmission timer may independently fire and ask the retransmission logic to resend an earlier, already-acknowledged-as-sent message from its retransmit queue. The retransmission logic reused the same internal buffer and position tracking as the message that was still being written, without resetting the position back to the start of the message being retransmitted. As a result the retransmission was read starting from wherever the suspended write had left off, producing a mislabelled message whose body was leftover bytes from the other, larger message still in flight - content that was never meant to be sent at that point, and which could run past the end of the allocated buffer. Separately, even when the retransmission is positioned correctly, allowing it to run to completion while another write is suspended overwrites the same shared bookkeeping that the suspended write depends on to resume. When the application later resumes the suspended write (via a subsequent SSL_read(), SSL_write(), SSL_accept(), or SSL_connect() call), it finds that bookkeeping in a state inconsistent with the message and aborts the process in a debugging build. The fix resets the retransmission's read position to the start of the message before resending, and skips retransmission entirely whenever a handshake write is still suspended, deferring to the next call that resumes it instead. FIPS impact: no The affected code is outside the FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-84782
+
+[HIGH] CVE-2026-85091 | Pacchetto: zlib1g (1:1.2.13.dfsg-1 -> 1:1.2.13.dfsg-1+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      zlib: zlib: Heap buffer overflow in gz_vacate() allows arbitrary code execution
+  Descrizione: zlib 1.2.11 through 1.3.2 contains a heap buffer overflow: after an underlying write() fails, gz_write() returns without resetting strm.next_in, leaving it pointed at the caller's buffer. A later gz* write call then derives a position from the stale pointer and writes past a heap allocation; any write() failure reaches it, including EPIPE on a blocking descriptor, and in versions before 1.3.1.2 the failed write must be followed by a gzclearerr() call.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-85091
+
+[HIGH] CVE-2026-86138 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: libxml2: Arbitrary code execution via heap-based buffer overflow
+  Descrizione: In libxml2 before 2.15.4, xmlDictAddQString in dict.c has an integer overflow and resultant heap-based buffer overflow.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-86138
+
+[HIGH] CVE-2026-86140 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: libxml2: Arbitrary code execution via stack-based buffer overflow in xmlSnprintfElements
+  Descrizione: In libxml2 before 2.15.4, xmlSnprintfElements in valid.c has a strcat stack-based buffer overflow.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-86140
+
+[HIGH] CVE-2026-86142 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: libxml2: Heap-based buffer overflow in xmlXPtrEval due to xpointer length saturation
+  Descrizione: In libxml2 before 2.15.4, there is a heap-based buffer overflow in xmlXPtrEvalXPtrPart because of xmlXPtrEval xpointer length saturation.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-86142
+
+[HIGH] CVE-2026-86143 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: libxml2: Data integrity issues due to integer overflow in write callbacks
+  Descrizione: In xmlIO in libxml2 before 2.15.4, an inconsistency in xmlOutputWriteCallback and xmlBufUse causes negative lengths to reach write callbacks, aka a lack of a check for integer overflow before calling writecallback. This has security relevance for many types of uses of that length value within a callback.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-86143
+
+[HIGH] CVE-2026-86144 | Pacchetto: libxml2 (2.9.14+dfsg-1.3~deb12u1 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      libxml2: libxml2: Information disclosure, SSRF, or denial of service due to improper parseFlags propagation.
+  Descrizione: In xinclude in libxml2 before 2.15.4, xmlXIncludeProcess and xmlXIncludeProcessTree do not propagate parseFlags. This has security relevance for, for example, the XML_PARSE_NONET flag, if (without it) a custom resource loader accesses the internet and triggers XML external entity injection, SSRF, or a denial of service (e.g., for an attacker-controlled internet resource that is intentionally slow).
+  URL:         https://avd.aquasec.com/nvd/cve-2026-86144
+
+[HIGH] CVE-2026-86145 | Pacchetto: libpcre2-8-0 (10.42-1 -> 10.42-1+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      pcre2: PCRE2: Out-of-bounds write allows arbitrary code execution via crafted regular expressions
+  Descrizione: PCRE2 before 10.48 allows a pcre2_dfa_match out-of-bounds write because reuse of a cached workspace block, in a recursive DFA matching workspace, lacks a size check (even though a newly allocated block, for the same purpose, does have a size check). This outcome requires an attacker-controlled regular expression, or a recursive pattern in conjunction with a small heap limit (this can be set through the API).
+  URL:         https://avd.aquasec.com/nvd/cve-2026-86145
+
+[HIGH] CVE-2026-89157 | Pacchetto: libpcre2-8-0 (10.42-1 -> 10.42-1+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      pcre2: PCRE2: Out-of-bounds write via large pattern input
+  Descrizione: PCRE2 before 10.48, on 32-bit platforms, has a pcre2_pattern_convert out-of-bounds write when an attacker can provide a large pattern.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-89157
+
+[HIGH] CVE-2026-89161 | Pacchetto: libpcre2-8-0 (10.42-1 -> 10.42-1+deb12u1) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      pcre2: PCRE2: Memory corruption vulnerability in pcre2_jit_match
+  Descrizione: In PCRE2 before 10.48, pcre2_jit_match mishandles a previously copied subject being passed in as a context. An incorrect free operation can occur.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-89161
+
+[HIGH] CVE-2026-8927 | Pacchetto: libcurl3-gnutls (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: Information disclosure due to uncleared proxy authentication state
+  Descrizione: When reusing a libcurl handle for sequential transfers driven by environment-variable proxy configuration, libcurl fails to clear the proxy authentication state between requests. Specifically, if the initial transfer authenticates against `proxyA` using Digest auth, a subsequent transfer routed through `proxyB` erroneously leaks the `Proxy-Authorization:` header intended solely for `proxyA`.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-8927
+
+[HIGH] CVE-2026-8927 | Pacchetto: libcurl4 (7.88.1-10+deb12u15 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      curl: Information disclosure due to uncleared proxy authentication state
+  Descrizione: When reusing a libcurl handle for sequential transfers driven by environment-variable proxy configuration, libcurl fails to clear the proxy authentication state between requests. Specifically, if the initial transfer authenticates against `proxyA` using Digest auth, a subsequent transfer routed through `proxyB` erroneously leaks the `Proxy-Authorization:` header intended solely for `proxyA`.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-8927
+
+[HIGH] CVE-2026-91094 | Pacchetto: dpkg (1.21.22 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      dpkg: dpkg: Arbitrary file modification or deletion via symlink traversal in quilt packages
+  Descrizione: A directory traversal bug was discovered when unpacking 3.0 (quilt) source packages, where the packaging tarball could contain the quilt database directory (.pc) with attacker controlled symlinks, where that in combination with patches that would fail to apply, could be used to make the code used to restore the backup files to either modify or remove the files pointed to by the attacker controlled symlinks.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-91094
+
+[HIGH] CVE-2026-93990 | Pacchetto: libexpat1 (2.5.0-1 -> 2.5.0-1+deb12u4) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      expat: Expat: XML Injection via Malformed UTF-16 Input
+  Descrizione: Expat before 2.8.5 fails to validate that a high surrogate in UTF-16 input is followed by a low surrogate, allowing malformed UTF-16 sequences to be accepted. Attackers can supply UTF-16 encoded XML containing lone high surrogates that consume the following code unit, causing Expat to pass unpaired surrogates to applications built with XML_UNICODE and to silently replace input characters in other builds.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-93990
+
+[HIGH] CVE-2026-9538 | Pacchetto: libperl5.36 (5.36.0-7+deb12u4 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size
+  Descrizione: Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header. _read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value. A crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-9538
+
+[HIGH] CVE-2026-9538 | Pacchetto: perl (5.36.0-7+deb12u4 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size
+  Descrizione: Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header. _read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value. A crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-9538
+
+[HIGH] CVE-2026-9538 | Pacchetto: perl-base (5.36.0-7+deb12u4 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size
+  Descrizione: Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header. _read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value. A crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-9538
+
+[HIGH] CVE-2026-9538 | Pacchetto: perl-modules-5.36 (5.36.0-7+deb12u4 -> Nessuna patch upstream disponibile) | Target: trivy-snap-ciuismeglchuan-apache:latest (debian 12.5)
+  Titolo:      perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size
+  Descrizione: Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header. _read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value. A crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-9538

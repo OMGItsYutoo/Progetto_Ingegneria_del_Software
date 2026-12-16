@@ -1,0 +1,156 @@
+Totale HIGH/CRITICAL: 31 (CRITICAL: 1, HIGH: 30)
+
+[CRITICAL] CVE-2025-68121 | Pacchetto: stdlib (v1.24.6 -> 1.24.13, 1.25.7, 1.26.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      crypto/tls: crypto/tls: Incorrect certificate validation during TLS session resumption
+  Descrizione: During session resumption in crypto/tls, if the underlying Config has its ClientCAs or RootCAs fields mutated between the initial handshake and the resumed handshake, the resumed handshake may succeed when it should have failed. This may happen when a user calls Config.Clone and mutates the returned Config, or uses Config.GetConfigForClient. This can cause a client to resume a session with a server that it would not have resumed with during the initial handshake, or cause a server to resume a session with a client that it would not have resumed with during the initial handshake.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-68121
+
+[HIGH] CVE-2025-61726 | Pacchetto: stdlib (v1.24.6 -> 1.24.12, 1.25.6) | Target: usr/local/bin/gosu
+  Titolo:      golang: net/url: Memory exhaustion in query parameter parsing in net/url
+  Descrizione: The net/url package does not set a limit on the number of query parameters in a query. While the maximum size of query parameters in URLs is generally limited by the maximum request header size, the net/http.Request.ParseForm method can parse large URL-encoded forms. Parsing a large form containing many unique query parameters can cause excessive memory consumption.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-61726
+
+[HIGH] CVE-2025-61729 | Pacchetto: stdlib (v1.24.6 -> 1.24.11, 1.25.5) | Target: usr/local/bin/gosu
+  Titolo:      crypto/x509: golang: Denial of Service due to excessive resource consumption via crafted certificate
+  Descrizione: Within HostnameError.Error(), when constructing an error string, there is no limit to the number of hosts that will be printed out. Furthermore, the error string is constructed by repeated string concatenation, leading to quadratic runtime. Therefore, a certificate provided by a malicious actor can result in excessive resource consumption.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-61729
+
+[HIGH] CVE-2026-111943 | Pacchetto: stdlib (v1.24.6 -> 1.26.10, 1.27.3) | Target: usr/local/bin/gosu
+  Titolo:      crypto/x509: golang: crypto/x509: Man-in-the-middle attacks via untrusted intermediate certificates
+  Descrizione: On most platforms, Go uses the given system root certificates. However, in some narrower cases, the system trust stores may not be updated without further action. To defend against the narrower set of cases that may remain affected, a denylist was added in crypto/x509 to return an error when calling Verify with any of the known intermediate certificates that are no longer considered to be trustworthy.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-111943
+
+[HIGH] CVE-2026-25679 | Pacchetto: stdlib (v1.24.6 -> 1.25.8, 1.26.1) | Target: usr/local/bin/gosu
+  Titolo:      net/url: Incorrect parsing of IPv6 host literals in net/url
+  Descrizione: url.Parse insufficiently validated the host/authority component and accepted some invalid URLs.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-25679
+
+[HIGH] CVE-2026-27145 | Pacchetto: stdlib (v1.24.6 -> 1.25.11, 1.26.4) | Target: usr/local/bin/gosu
+  Titolo:      crypto/x509: golang: golang crypto/x509: Denial of Service via excessive processing of DNS SAN entries
+  Descrizione: (*x509.Certificate).VerifyHostname previously called matchHostnames in a loop over all DNS Subject Alternative Name (SAN) entries. This caused strings.Split(host, ".") to execute repeatedly on the same input hostname. With a large DNS SAN list, verification costs scaled quadratically based on the number of SAN entries multiplied by the hostname's label count. Because x509.Verify validates hostnames before building the certificate chain, this overhead occurred even for untrusted certificates.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-27145
+
+[HIGH] CVE-2026-32280 | Pacchetto: stdlib (v1.24.6 -> 1.25.9, 1.26.2) | Target: usr/local/bin/gosu
+  Titolo:      crypto/x509: crypto/tls: golang: Go: Denial of Service vulnerability in certificate chain building
+  Descrizione: During chain building, the amount of work that is done is not correctly limited when a large number of intermediate certificates are passed in VerifyOptions.Intermediates, which can lead to a denial of service. This affects both direct users of crypto/x509 and users of crypto/tls.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-32280
+
+[HIGH] CVE-2026-32281 | Pacchetto: stdlib (v1.24.6 -> 1.25.9, 1.26.2) | Target: usr/local/bin/gosu
+  Titolo:      crypto/x509: golang: Go crypto/x509: Denial of Service via inefficient certificate chain validation
+  Descrizione: Validating certificate chains which use policies is unexpectedly inefficient when certificates in the chain contain a very large number of policy mappings, possibly causing denial of service. This only affects validation of otherwise trusted certificate chains, issued by a root CA in the VerifyOptions.Roots CertPool, or in the system certificate pool.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-32281
+
+[HIGH] CVE-2026-32283 | Pacchetto: stdlib (v1.24.6 -> 1.25.9, 1.26.2) | Target: usr/local/bin/gosu
+  Titolo:      crypto/tls: golang: Go crypto/tls: Denial of Service via multiple TLS 1.3 key update messages
+  Descrizione: If one side of the TLS connection sends multiple key update messages post-handshake in a single record, the connection can deadlock, causing uncontrolled consumption of resources. This can lead to a denial of service. This only affects TLS 1.3.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-32283
+
+[HIGH] CVE-2026-33811 | Pacchetto: stdlib (v1.24.6 -> 1.25.10, 1.26.3) | Target: usr/local/bin/gosu
+  Titolo:      net: golang: Go net package: Denial of Service via long CNAME response in LookupCNAME
+  Descrizione: When using LookupCNAME with the cgo DNS resolver, a very long CNAME response can trigger a double-free of C memory and a crash.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-33811
+
+[HIGH] CVE-2026-33814 | Pacchetto: stdlib (v1.24.6 -> 1.25.10, 1.26.3) | Target: usr/local/bin/gosu
+  Titolo:      net/http/internal/http2: golang: golang.org/x/net: Go HTTP/2: Denial of Service via malformed SETTINGS_MAX_FRAME_SIZE frame
+  Descrizione: When processing HTTP/2 SETTINGS frames, transport will enter an infinite loop of writing CONTINUATION frames if it receives a SETTINGS_MAX_FRAME_SIZE with a value of 0.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-33814
+
+[HIGH] CVE-2026-33818 | Pacchetto: stdlib (v1.24.6 -> 1.25.13, 1.26.6, 1.27.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      encoding/asn1: golang: Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal
+  Descrizione: Enforce a recursion limit in Unmarshal to prevent stack exhaustion when parsing deeply-nested, recursive structures.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-33818
+
+[HIGH] CVE-2026-39820 | Pacchetto: stdlib (v1.24.6 -> 1.25.10, 1.26.3) | Target: usr/local/bin/gosu
+  Titolo:      net/mail: golang: Go net/mail: Denial of Service via crafted email inputs
+  Descrizione: Well-crafted inputs reaching ParseAddress, ParseAddressList, and ParseDate were able to trigger excessive CPU exhaustion and memory allocations.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-39820
+
+[HIGH] CVE-2026-39821 | Pacchetto: stdlib (v1.24.6 -> 1.25.13, 1.26.6, 1.27.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      golang.org/x/net/idna: golang: net/http: golang.org/x/net/idna: Privilege escalation via incorrect Punycode label processing
+  Descrizione: The ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode("xn--example-.com") incorrectly returns the name "example.com" rather than an error. This behavior can lead to privilege escalation in programs using the idna package. For example, a program which performs privilege checks on the ASCII hostname may reject "example.com" but permit "xn--example-.com". If that program subsequently converts the ASCII hostname to Unicode, it will inadvertently permits access to the Unicode name "example.com".
+  URL:         https://avd.aquasec.com/nvd/cve-2026-39821
+
+[HIGH] CVE-2026-39822 | Pacchetto: stdlib (v1.24.6 -> 1.25.12, 1.26.5, 1.27.0-rc.2) | Target: usr/local/bin/gosu
+  Titolo:      golang: Go os.Root: Symlink following vulnerability allows directory traversal
+  Descrizione: On Unix systems, opening a file in an os.Root improperly follows symlinks to locations outside of the Root when the final path component of the a path is a symbolic link and the path ends in /. For example, 'root.Open("symlink/")' will open "symlink" even when "symlink" is a symbolic link pointing outside of the root.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-39822
+
+[HIGH] CVE-2026-39836 | Pacchetto: stdlib (v1.24.6 -> 1.25.10, 1.26.3) | Target: usr/local/bin/gosu
+  Titolo:      net: golang: Go net package: Denial of Service via NUL byte in Dial and LookupPort on Windows
+  Descrizione: The Dial and LookupPort functions panic on Windows when provided with an input containing a NUL (0).
+  URL:         https://avd.aquasec.com/nvd/cve-2026-39836
+
+[HIGH] CVE-2026-42499 | Pacchetto: stdlib (v1.24.6 -> 1.25.10, 1.26.3) | Target: usr/local/bin/gosu
+  Titolo:      net/mail: golang: net/mail: Denial of Service via pathological email address parsing
+  Descrizione: Pathological inputs could cause DoS through consumePhrase when parsing an email address according to RFC 5322.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-42499
+
+[HIGH] CVE-2026-42504 | Pacchetto: stdlib (v1.24.6 -> 1.25.11, 1.26.4) | Target: usr/local/bin/gosu
+  Titolo:      mime: golang: Golang MIME: Denial of Service via maliciously-crafted MIME header
+  Descrizione: Decoding a maliciously-crafted MIME header containing many invalid encoded-words can consume excessive CPU.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-42504
+
+[HIGH] CVE-2026-56853 | Pacchetto: stdlib (v1.24.6 -> 1.25.13, 1.26.6, 1.27.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      net/http: golang: Go net/http: Unencrypted HTTP/2 connections vulnerable to Denial of Service
+  Descrizione: When a server is configured to support unencrypted HTTP/2, it reads a few bytes from each new connection to see if they contain the HTTP/2 client preface. ReadHeaderTimeout is unexpectedly not being applied when doing this.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-56853
+
+[HIGH] CVE-2026-56858 | Pacchetto: stdlib (v1.24.6 -> 1.25.13, 1.26.6, 1.27.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      html/template: golang: Go html/template: Cross-Site Scripting via pathological input
+  Descrizione: Previously, pathological inputs could close an unescaped '/' early, allowing for attack-controlled data to inject arbitrary content, potentially leading to XSS.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-56858
+
+[HIGH] CVE-2026-56859 | Pacchetto: stdlib (v1.24.6 -> 1.25.13, 1.26.6, 1.27.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      encoding/xml: golang: Go: Denial of Service via XML decoding recursion depth issue
+  Descrizione: Previously, DecodeElement would reset the depth counter causing it to never fire; this could lead to stack exhaustion.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-56859
+
+[HIGH] CVE-2026-56860 | Pacchetto: stdlib (v1.24.6 -> 1.25.13, 1.26.6, 1.27.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      net/url: golang: golang net/url: Denial of Service from quadratic complexity in path resolution
+  Descrizione: Previously, resolving relative paths containing parent directory ('..') segments performed string conversions and buffer rewrites on each step, resulting in quadratic time complexity and high memory allocation overhead. Now, path resolution operates on a byte buffer using index-based backtracking for '..' segments, eliminating the quadratic time complexity and significantly reducing memory allocations.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-56860
+
+[HIGH] CVE-2026-56862 | Pacchetto: stdlib (v1.24.6 -> 1.25.13, 1.26.6, 1.27.0-rc.3) | Target: usr/local/bin/gosu
+  Titolo:      crypto/tls: golang: Golang crypto/tls: Denial of Service via indefinite KeyUpdate messages
+  Descrizione: Handshake messages, such as KeyUpdate, are always considered as state-advancing, regardless of whether a handshake has been completed or not. As a result, a malicious client can keep sending KeyUpdate messages to force the server to keep performing key derivation operations indefinitely.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-56862
+
+[HIGH] CVE-2026-78667 | Pacchetto: stdlib (v1.24.6 -> 1.26.9, 1.27.2) | Target: usr/local/bin/gosu
+  Titolo:      net/http: golang: golang: Denial of Service via crafted HTTP Range headers
+  Descrizione: When parsing a Range header containing a large number of small ranges, FileServer(FS), ServeContent, and ServeFile(FS) can consume an excessive amount of CPU.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-78667
+
+[HIGH] CVE-2026-78669 | Pacchetto: stdlib (v1.24.6 -> 1.26.9, 1.27.2) | Target: usr/local/bin/gosu
+  Titolo:      net/http: net/http/internal/http2: golang.org/x/net/http2: net/http: Denial of Service via excessive HTTP/2 SETTINGS frames
+  Descrizione: A malicious HTTP/2 peer can cause excessive CPU consumption in the client or server by opening a large number of streams and then sending many small SETTINGS frames containing SETTINGS_INITIAL_WINDOW_SIZE values.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-78669
+
+[HIGH] CVE-2026-97031 | Pacchetto: stdlib (v1.24.6 -> 1.26.9, 1.27.2) | Target: usr/local/bin/gosu
+  Titolo:      crypto/tls: golang: crypto/tls: Denial of Service via multiple ECH outer extension references
+  Descrizione: Multiple ECH outer extension references are not permitted under RFC 9849; previously, a client could send a well-crafted packet that could trigger memory exhaustion in the server process by specifying multiple references. We now reject these as malformed and curb the memory amplification vector as a result.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97031
+
+[HIGH] CVE-2026-97044 | Pacchetto: stdlib (v1.24.6 -> 1.26.12, 1.27.5) | Target: usr/local/bin/gosu
+  Titolo:      Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...
+  Descrizione: Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97044
+
+[HIGH] CVE-2026-97047 | Pacchetto: stdlib (v1.24.6 -> 1.26.12, 1.27.5) | Target: usr/local/bin/gosu
+  Titolo:      A malicious backend returning a very large number of trailers could ca ...
+  Descrizione: A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97047
+
+[HIGH] CVE-2026-97048 | Pacchetto: stdlib (v1.24.6 -> 1.26.12, 1.27.5) | Target: usr/local/bin/gosu
+  Titolo:      A maliciously-crafted Content-Type or Content-Disposition header could ...
+  Descrizione: A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97048
+
+[HIGH] CVE-2026-97049 | Pacchetto: stdlib (v1.24.6 -> 1.26.12, 1.27.5) | Target: usr/local/bin/gosu
+  Titolo:      A Content-Disposition header containing a small field and/or file name ...
+  Descrizione: A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97049
+
+[HIGH] CVE-2026-97053 | Pacchetto: stdlib (v1.24.6 -> 1.26.12, 1.27.5) | Target: usr/local/bin/gosu
+  Titolo:      Under certain circumstances, an HTTPS proxy could observe the content  ...
+  Descrizione: Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97053
