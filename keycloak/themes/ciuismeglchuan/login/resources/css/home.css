@@ -1,0 +1,389 @@
+.no-scroll{
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0099d5 0%, #007ab8 100%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100vh;
+    padding-top: 120px;
+}
+
+/* Navbar trasparente */
+.top-bar {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.auth-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn {
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-login {
+    color: #0099d5;
+    border-color: white;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btn-login:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+.btn-register {
+    color: white;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    border-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.btn-register:hover {
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.homepage-logo {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.homepage-logo img {
+    max-width: 220px;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+    transition: transform 0.3s ease;
+}
+
+.homepage-logo img:hover {
+    transform: scale(1.05);
+}
+
+.search-box {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-box input[type="text"] {
+    width: 100%;
+    padding: 18px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+}
+
+.search-box input[type="text"]:focus {
+    background: white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.search-box input[type="text"]::placeholder {
+    color: #999;
+    font-weight: 400;
+}
+
+/* Stili per il form */
+.search-form {
+    width: 100%;
+}
+
+/* Filtri Location e Dates - Layout ottimizzato con più spazio */
+.filters-container {
+    display: flex;
+    justify-content: center;
+    gap: 90px; /* Aumentato da 25px a 40px */
+    margin-bottom: 40px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    max-width: 180px;
+    min-width: 160px;
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: white;
+    font-size: 14px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    letter-spacing: 0.5px;
+    text-align: center;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+/* Stili unificati per tutti i campi filtro */
+.filter-dropdown,
+input[type="date"] {
+    width: 100%;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    font-family: inherit;
+    font-weight: 500;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.filter-dropdown:hover,
+.filter-dropdown:focus,
+input[type="date"]:hover,
+input[type="date"]:focus {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Stili per il bottone di ricerca */
+.search-button-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.btn-search {
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8));
+    color: #0099d5;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.5px;
+}
+
+.btn-search:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+}
+
+/* Footer */
+.credits {
+    font-size: 0.8rem;
+    color: #c2bfbf;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding-top: 100px;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    .top-bar {
+        padding: 12px 20px;
+    }
+
+    .auth-buttons {
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 8px 20px;
+        font-size: 13px;
+    }
+
+    .filters-container {
+        flex-direction: column;
+        gap: 25px; /* Aumentato anche qui da 20px a 25px */
+        align-items: center;
+        padding: 0 10px;
+    }
+
+    .filter-group {
+        max-width: 300px;
+        min-width: 250px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 90px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .top-bar {
+        padding: 10px 15px;
+    }
+
+    .search-box input[type="text"] {
+        padding: 15px 20px;
+        font-size: 15px;
+    }
+
+    .homepage-logo img {
+        max-width: 180px;
+    }
+
+    .btn {
+        padding: 7px 18px;
+        font-size: 12px;
+    }
+
+    .auth-buttons {
+        gap: 10px;
+    }
+
+    .filters-container {
+        gap: 20px; /* Aumentato anche qui da 15px a 20px */
+        padding: 0 5px;
+    }
+
+    .filter-group {
+        max-width: 280px;
+        min-width: 240px;
+    }
+}
+
+/* Animazioni aggiuntive */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* Stili aggiuntivi per il form */
+.search-form {
+    width: 100%;
+}
+
+.btn-search {
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8));
+    color: #0099d5;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.5px;
+}
+
+.btn-search:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+}
+
+.lang-select {
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lang-select:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.lang-select option {
+    background: #007ab8;
+    color: white;
+}

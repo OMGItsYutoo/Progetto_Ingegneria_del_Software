@@ -2,6 +2,8 @@ package boundary;
 
 import entity.Prenotazione;
 import exception.OperationException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -77,13 +79,19 @@ public class BClienteRegistrato {
             @RequestParam(required = false, name = "accessori") List<Integer> accessoriId,
             @RequestParam String dataRitiro,
             @RequestParam String dataConsegna,
-            @RequestParam String email,
-            @RequestParam String password,
             @RequestParam String targa,
+            @AuthenticationPrincipal OidcUser oidcUser,
             Model model) {
         try {
-            Prenotazione prenotazione = gestioneSistema.prenotazioneScooter(
-                    accessoriId, dataRitiro, dataConsegna, email, password, targa
+            if (oidcUser == null) {
+                model.addAttribute("error", "Utente non autenticato");
+                return "error";
+            }
+            String email = oidcUser.getEmail();
+            String nome = oidcUser.getGivenName() != null ? oidcUser.getGivenName() : oidcUser.getPreferredUsername();
+            String cognome = oidcUser.getFamilyName() != null ? oidcUser.getFamilyName() : "";
+            Prenotazione prenotazione = gestioneSistema.prenotazioneScooterOidc(
+                    accessoriId, dataRitiro, dataConsegna, email, nome, cognome, targa
             );
 
             model.addAttribute("prenotazione", prenotazione);
@@ -154,5 +162,54 @@ public class BClienteRegistrato {
             return "error";
         }
     }
+
+    
+
+    /* 
+    
+     * Mostra il form di registrazione per un nuovo cliente.
+     *
+     * @return Nome del template di registrazione
+
+    @GetMapping({"/registrazione", "/register"})
+    public String mostraFormRegistrazione() {
+        return "registrazione";
+    }
+    */
+
+
+
+    /*
+     * Gestisce la registrazione di un nuovo cliente.
+     *
+     * @param nome Nome del cliente
+     * @param cognome Cognome del cliente
+     * @param dataDiNascita Data di nascita nel formato yyyy-MM-dd
+     * @param email Email del cliente
+     * @param password Password in chiaro del cliente
+     * @param model Oggetto Model di Spring per passare dati alla vista
+     * @return Redirect alla home in caso di successo, altrimenti il form con errore
+     
+    @PostMapping("/registrazione")
+    public String registraCliente(
+            @RequestParam String nome,
+            @RequestParam String cognome,
+            @RequestParam String dataDiNascita,
+            @RequestParam String email,
+            @RequestParam String password,
+            Model model) {
+        try {
+            gestioneSistema.registraCliente(nome, cognome, dataDiNascita, email, password);
+            return "redirect:/";
+        } catch (OperationException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("nome", nome);
+            model.addAttribute("cognome", cognome);
+            model.addAttribute("dataDiNascita", dataDiNascita);
+            model.addAttribute("email", email);
+            return "registrazione";
+        }
+    }
+        */
 }
 

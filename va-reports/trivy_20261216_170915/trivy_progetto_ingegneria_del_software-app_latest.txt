@@ -1,0 +1,336 @@
+Totale HIGH/CRITICAL: 67 (CRITICAL: 18, HIGH: 49)
+
+[CRITICAL] CVE-2016-1000027 | Pacchetto: org.springframework:spring-web (5.3.31 -> 6.0.0) | Target: Java
+  Titolo:      spring: HttpInvokerServiceExporter readRemoteInvocation method untrusted java deserialization
+  Descrizione: Pivotal Spring Framework through 5.3.16 suffers from a potential remote code execution (RCE) issue if used for Java deserialization of untrusted data. Depending on how the library is implemented within a product, this issue may or not occur, and authentication may be required. NOTE: the vendor's position is that untrusted data is not an intended use case. The product's behavior will not be changed because some users rely on deserialization of trusted data.
+  URL:         https://avd.aquasec.com/nvd/cve-2016-1000027
+
+[CRITICAL] CVE-2024-38821 | Pacchetto: org.springframework.security:spring-security-web (5.7.11 -> 5.7.13, 5.8.15, 6.2.7, 6.0.13, 6.1.11, 6.3.4) | Target: Java
+  Titolo:      Spring-WebFlux: Authorization Bypass of Static Resources in WebFlux Applications
+  Descrizione: Spring WebFlux applications that have Spring Security authorization rules on static resources can be bypassed under certain circumstances. For this to impact an application, all of the following must be true: * It must be a WebFlux application * It must be using Spring's static resources support * It must have a non-permitAll authorization rule applied to the static resources support
+  URL:         https://avd.aquasec.com/nvd/cve-2024-38821
+
+[CRITICAL] CVE-2025-24813 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.3, 10.1.35, 9.0.99) | Target: Java
+  Titolo:      tomcat: Potential RCE and/or information disclosure and/or information corruption with partial PUT
+  Descrizione: Path Equivalence: 'file.Name' (Internal Dot) leading to Remote Code Execution and/or Information disclosure and/or malicious content added to uploaded files via write enabled Default Servlet in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.2, from 10.1.0-M1 through 10.1.34, from 9.0.0.M1 through 9.0.98. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.0 though 8.5.100. Other, older, EOL versions may also be affected. If all of the following were true, a malicious user was able to view security sensitive files and/or inject content into those files: - writes enabled for the default servlet (disabled by default) - support for partial PUT (enabled by default) - a target URL for security sensitive uploads that was a sub-directory of a target URL for public uploads - attacker knowledge of the names of security sensitive files being uploaded - the security sensitive files also being uploaded via partial PUT If all of the following were true, a malicious user was able to perform remote code execution: - writes enabled for the default servlet (disabled by default) - support for partial PUT (enabled by default) - application was using Tomcat's file based session persistence with the default storage location - application included a library that may be leveraged in a deserialization attack Users are recommended to upgrade to version 11.0.3, 10.1.35 or 9.0.99, which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-24813
+
+[CRITICAL] CVE-2026-22732 | Pacchetto: org.springframework.security:spring-security-web (5.7.11 -> 6.5.9, 7.0.4) | Target: Java
+  Titolo:      Spring Security: Spring Security: Security policy bypass and information disclosure due to unwritten HTTP headers
+  Descrizione: When applications specify HTTP response headers for servlet applications using Spring Security, there is the possibility that the HTTP Headers will not be written. This issue affects Spring Security Servlet applications using lazy (default) writing of HTTP Headers: : from 5.7.0 through 5.7.21, from 5.8.0 through 5.8.23, from 6.3.0 through 6.3.14, from 6.4.0 through 6.4.14, from 6.5.0 through 6.5.8, from 7.0.0 through 7.0.3.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-22732
+
+[CRITICAL] CVE-2026-40477 | Pacchetto: org.thymeleaf:thymeleaf (3.0.15.RELEASE -> 3.1.4.RELEASE) | Target: Java
+  Titolo:      thymeleaf: Thymeleaf: Server-Side Template Injection via security bypass in expression execution
+  Descrizione: Thymeleaf is a server-side Java template engine for web and standalone environments. Versions 3.1.3.RELEASE and prior contain a security bypass vulnerability in the expression execution mechanisms. Although the library provides mechanisms to prevent expression injection, it fails to properly restrict the scope of accessible objects, allowing specific potentially sensitive objects to be reached from within a template. If an application developer passes unvalidated user input directly to the template engine, an unauthenticated remote attacker can bypass the library's protections to achieve Server-Side Template Injection (SSTI). This issue has ben fixed in version 3.1.4.RELEASE.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40477
+
+[CRITICAL] CVE-2026-40477 | Pacchetto: org.thymeleaf:thymeleaf-spring5 (3.0.15.RELEASE -> 3.1.4.RELEASE) | Target: Java
+  Titolo:      thymeleaf: Thymeleaf: Server-Side Template Injection via security bypass in expression execution
+  Descrizione: Thymeleaf is a server-side Java template engine for web and standalone environments. Versions 3.1.3.RELEASE and prior contain a security bypass vulnerability in the expression execution mechanisms. Although the library provides mechanisms to prevent expression injection, it fails to properly restrict the scope of accessible objects, allowing specific potentially sensitive objects to be reached from within a template. If an application developer passes unvalidated user input directly to the template engine, an unauthenticated remote attacker can bypass the library's protections to achieve Server-Side Template Injection (SSTI). This issue has ben fixed in version 3.1.4.RELEASE.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40477
+
+[CRITICAL] CVE-2026-40478 | Pacchetto: org.thymeleaf:thymeleaf (3.0.15.RELEASE -> 3.1.4.RELEASE) | Target: Java
+  Titolo:      thymeleaf: Thymeleaf: Server-Side Template Injection via expression execution bypass
+  Descrizione: Thymeleaf is a server-side Java template engine for web and standalone environments. Versions 3.1.3.RELEASE and prior contain a security bypass vulnerability in the the expression execution mechanisms. Although the library provides mechanisms to prevent expression injection, it fails to properly neutralize specific syntax patterns that allow for the execution of unauthorized expressions. If an application developer passes unvalidated user input directly to the template engine, an unauthenticated remote attacker can bypass the library's protections to achieve Server-Side Template Injection (SSTI). This issue has ben fixed in version 3.1.4.RELEASE.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40478
+
+[CRITICAL] CVE-2026-40478 | Pacchetto: org.thymeleaf:thymeleaf-spring5 (3.0.15.RELEASE -> 3.1.4.RELEASE) | Target: Java
+  Titolo:      thymeleaf: Thymeleaf: Server-Side Template Injection via expression execution bypass
+  Descrizione: Thymeleaf is a server-side Java template engine for web and standalone environments. Versions 3.1.3.RELEASE and prior contain a security bypass vulnerability in the the expression execution mechanisms. Although the library provides mechanisms to prevent expression injection, it fails to properly neutralize specific syntax patterns that allow for the execution of unauthorized expressions. If an application developer passes unvalidated user input directly to the template engine, an unauthenticated remote attacker can bypass the library's protections to achieve Server-Side Template Injection (SSTI). This issue has ben fixed in version 3.1.4.RELEASE.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40478
+
+[CRITICAL] CVE-2026-41293 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.118, 10.1.55, 11.0.22) | Target: Java
+  Titolo:      tomcat-coyote: Apache Tomcat: HTTP/2 request headers not validated
+  Descrizione: Improper Input Validation vulnerability in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.21, from 10.1.0-M1 through 10.1.54, from 9.0.0.M1 through 9.0.117, from 10.0.0-M1 through 10.0.27. Older, end of support versions may also be affected. Users are recommended to upgrade to version [FIXED_VERSION], which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41293
+
+[CRITICAL] CVE-2026-41901 | Pacchetto: org.thymeleaf:thymeleaf (3.0.15.RELEASE -> 3.1.5.RELEASE) | Target: Java
+  Titolo:      thymeleaf: Thymeleaf: Server-Side Template Injection (SSTI) via expression execution bypass
+  Descrizione: Thymeleaf is a server-side Java template engine for web and standalone environments. Prior to 3.1.5.RELEASE, a security bypass vulnerability exists in the expression execution mechanisms of Thymeleaf. Although the library provides mechanisms to avoid the execution of potentially dangerous expressions in some specific sandboxed (restricted) contexts, it fails to properly neutralize specific constructs that allow this kind of expressions to be executed. If an application developer passes to the template engine unsanitized variables that contain such expressions, and these values are used in sandboxed contexts inside the templates, these expressions can be executed achieving Server-Side Template Injection (SSTI). This vulnerability is fixed in 3.1.5.RELEASE.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41901
+
+[CRITICAL] CVE-2026-41901 | Pacchetto: org.thymeleaf:thymeleaf-spring5 (3.0.15.RELEASE -> 3.1.5.RELEASE) | Target: Java
+  Titolo:      thymeleaf: Thymeleaf: Server-Side Template Injection (SSTI) via expression execution bypass
+  Descrizione: Thymeleaf is a server-side Java template engine for web and standalone environments. Prior to 3.1.5.RELEASE, a security bypass vulnerability exists in the expression execution mechanisms of Thymeleaf. Although the library provides mechanisms to avoid the execution of potentially dangerous expressions in some specific sandboxed (restricted) contexts, it fails to properly neutralize specific constructs that allow this kind of expressions to be executed. If an application developer passes to the template engine unsanitized variables that contain such expressions, and these values are used in sandboxed contexts inside the templates, these expressions can be executed achieving Server-Side Template Injection (SSTI). This vulnerability is fixed in 3.1.5.RELEASE.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41901
+
+[CRITICAL] CVE-2026-43512 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.118, 10.1.55, 11.0.22) | Target: Java
+  Titolo:      tomcat-coyote: Apache Tomcat: Authentication bypass via digest authentication
+  Descrizione: DEPRECATED: Authentication Bypass Issues vulnerability in digest authentication in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.21, from 10.1.0-M1 through 10.1.54, from 9.0.0.M1 through 9.0.117, from 8.5.0 through 8.5.100, from before 7.0.0. Older unsupported versions any also be affect Users are recommended to upgrade to version 11.0.22, 10.1.55 or 9.0.118 which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-43512
+
+[CRITICAL] CVE-2026-43515 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.118, 10.1.55, 11.0.22) | Target: Java
+  Titolo:      tomcat-coyote: tomcat: Improper Authorization allows security bypass
+  Descrizione: Improper Authorization vulnerability when multiple method constraints define an HTTP method for the same extension in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.21, from 10.1.0-M1 through 10.1.54, from 9.0.0.M1 through 9.0.117, from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Users are recommended to upgrade to version 11.0.22, 10.1.55 or 9.0.118 which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-43515
+
+[CRITICAL] CVE-2026-47884 | Pacchetto: org.springframework:spring-webmvc (5.3.31 -> 7.0.9) | Target: Java
+  Titolo:      org.springframework/spring-webmvc: Spring Framework: Remote Code Execution via improper path limitation in XsltView
+  Descrizione: Use of XsltView in a Spring MVC application can result in SSRF and RCE attack if the application has an "/**" mapping that results in view rendering, and where the view name is not explicitly specified. Spring Framework 7.0.0 - 7.0.8 Spring Framework 6.2.0 - 6.2.19 Spring Framework 6.1.0 - 6.1.28 Spring Framework 6.0.0 - 6.0.30 Spring Framework 5.3.0 - 5.3.49 Spring Framework 5.2.25.RELEASE and earlier
+  URL:         https://avd.aquasec.com/nvd/cve-2026-47884
+
+[CRITICAL] CVE-2026-55276 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.23, 10.1.56, 9.0.119) | Target: Java
+  Titolo:      tomcat: Apache Tomcat: Misleading security logs due to incorrect control flow
+  Descrizione: Always-Incorrect Control Flow Implementation vulnerability in Apache Tomcat meant that special roles and empty authorisation constraints were not included when the effective web.xml was logged. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.22, from 10.1.0-M1 through 10.1.55, from 9.0.0.M1 through 9.0.118, from 8.5.0 through 8.5.100. Other versions that have reached end of support may also be affected. Users are recommended to upgrade to version 11.0.23, 10.1.56 or 9.0.119 which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-55276
+
+[CRITICAL] CVE-2026-65182 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.25, 10.1.58, 9.0.121) | Target: Java
+  Titolo:      tomcat: Apache Tomcat: Security constraint bypass due to improper access control
+  Descrizione: Improper Access Control, Incorrect Authorization vulnerability in Apache Tomcat leads to security constraint bypass if a constraint for a longer path is specified before a more restrictive constraint for a shorter sub-path. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.24, from 10.1.0-M1 through 10.1.57, from 9.0.0.M1 through 9.0.120, from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Users are recommended to upgrade to version 11.0.25, 10.1.58, 9.0.121, which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-65182
+
+[CRITICAL] CVE-2026-65905 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.25, 10.1.58, 9.0.121) | Target: Java
+  Titolo:      tomcat: Apache Tomcat: Authentication bypass via limited replay attack in DIGEST authenticator
+  Descrizione: Authentication Bypass by Capture-replay vulnerability in Apache Tomcat's DIGEST authenticator. If, before windowSize requests have been made, a client makes a DIGEST authenticated request with a nonceCount on the upper boundary of the replay window then that request is replayable once only while the associated nonceCount remains within the replay window. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.24, from 10.1.0-M1 through 10.1.57, from 9.0.0.M1 through 9.0.120. The following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.30 through 7.0.109. Other unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.25, 10.1.58 or 9.0.121, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-65905
+
+[CRITICAL] CVE-2026-68525 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.25, 10.1.58, 9.0.121) | Target: Java
+  Titolo:      tomcat: Apache Tomcat: Unauthorized resource access via FORM authentication bypass
+  Descrizione: Incorrect Authorization vulnerability in Apache Tomcat's FORM authentication process allows the bypassing of a security constraint that limits user has access to a resource POST but not GET. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.24, from 10.1.0-M1 through 10.1.57, from 9.0.0.M1 through 9.0.120. The following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Other unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.25, 10.1.58 or 9.0.121, which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-68525
+
+[HIGH] CVE-2022-1471 | Pacchetto: org.yaml:snakeyaml (1.30 -> 2.0) | Target: Java
+  Titolo:      SnakeYaml: Constructor Deserialization Remote Code Execution
+  Descrizione: SnakeYaml's Constructor() class does not restrict types which can be instantiated during deserialization. Deserializing yaml content provided by an attacker can lead to remote code execution. We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization. We recommend upgrading to version 2.0 and beyond.
+  URL:         https://avd.aquasec.com/nvd/cve-2022-1471
+
+[HIGH] CVE-2022-25857 | Pacchetto: org.yaml:snakeyaml (1.30 -> 1.31) | Target: Java
+  Titolo:      snakeyaml: Denial of Service due to missing nested depth limitation for collections
+  Descrizione: The package org.yaml:snakeyaml from 0 and before 1.31 are vulnerable to Denial of Service (DoS) due missing to nested depth limitation for collections.
+  URL:         https://avd.aquasec.com/nvd/cve-2022-25857
+
+[HIGH] CVE-2023-1370 | Pacchetto: net.minidev:json-smart (2.4.8 -> 2.4.9) | Target: Java
+  Titolo:      json-smart: Uncontrolled Resource Consumption vulnerability in json-smart (Resource Exhaustion)
+  Descrizione: [Json-smart](https://netplex.github.io/json-smart/) is a performance focused, JSON processor lib. When reaching a ‘[‘ or ‘{‘ character in the JSON input, the code parses an array or an object respectively. It was discovered that the code does not have any limit to the nesting of such arrays or objects. Since the parsing of nested arrays and objects is done recursively, nesting too many of them can cause a stack exhaustion (stack overflow) and crash the software.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-1370
+
+[HIGH] CVE-2023-52428 | Pacchetto: com.nimbusds:nimbus-jose-jwt (9.22 -> 9.37.2) | Target: Java
+  Titolo:      nimbus-jose-jwt: large JWE p2c header value causes Denial of Service
+  Descrizione: In Connect2id Nimbus JOSE+JWT before 9.37.2, an attacker can cause a denial of service (resource consumption) via a large JWE p2c header value (aka iteration count) for the PasswordBasedDecrypter (PBKDF2) component.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-52428
+
+[HIGH] CVE-2023-6378 | Pacchetto: ch.qos.logback:logback-classic (1.2.12 -> 1.3.12, 1.4.12, 1.2.13) | Target: Java
+  Titolo:      logback: serialization vulnerability in logback receiver
+  Descrizione: A serialization vulnerability in logback receiver component part of logback version 1.4.11 allows an attacker to mount a Denial-Of-Service attack by sending poisoned data.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-6378
+
+[HIGH] CVE-2023-6378 | Pacchetto: ch.qos.logback:logback-core (1.2.12 -> 1.3.12, 1.4.12, 1.2.13) | Target: Java
+  Titolo:      logback: serialization vulnerability in logback receiver
+  Descrizione: A serialization vulnerability in logback receiver component part of logback version 1.4.11 allows an attacker to mount a Denial-Of-Service attack by sending poisoned data.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-6378
+
+[HIGH] CVE-2023-6481 | Pacchetto: ch.qos.logback:logback-core (1.2.12 -> 1.4.14, 1.3.14, 1.2.13) | Target: Java
+  Titolo:      logback: A serialization vulnerability in logback receiver
+  Descrizione: A serialization vulnerability in logback receiver component part of logback version 1.4.13, 1.3.13 and 1.2.12 allows an attacker to mount a Denial-Of-Service attack by sending poisoned data.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-6481
+
+[HIGH] CVE-2023-6841 | Pacchetto: org.keycloak:keycloak-core (21.1.2 -> 24.0.0) | Target: Java
+  Titolo:      keycloak: Amount of attributes per object is not limited and it may lead to DOS
+  Descrizione: A denial of service vulnerability was found in keycloak where the amount of attributes per object is not limited,an attacker by sending repeated HTTP requests could cause a resource exhaustion when the application send back rows with long attribute values.
+  URL:         https://avd.aquasec.com/nvd/cve-2023-6841
+
+[HIGH] CVE-2024-10039 | Pacchetto: org.keycloak:keycloak-core (21.1.2 -> 26.0.6) | Target: Java
+  Titolo:      keycloak-core: mTLS passthrough
+  Descrizione: A vulnerability was found in Keycloak. Deployments of Keycloak with a reverse proxy not using pass-through termination of TLS, with mTLS enabled, are affected. This issue may allow an attacker on the local network to authenticate as any user or client that leverages mTLS as the authentication mechanism.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-10039
+
+[HIGH] CVE-2024-22243 | Pacchetto: org.springframework:spring-web (5.3.31 -> 6.1.4, 6.0.17, 5.3.32) | Target: Java
+  Titolo:      springframework: URL Parsing with Host Validation
+  Descrizione: Applications that use UriComponentsBuilder to parse an externally provided URL (e.g. through a query parameter) AND perform validation checks on the host of the parsed URL may be vulnerable to a open redirect https://cwe.mitre.org/data/definitions/601.html attack or to a SSRF attack if the URL is used after passing validation checks.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-22243
+
+[HIGH] CVE-2024-22257 | Pacchetto: org.springframework.security:spring-security-core (5.7.11 -> 5.7.12, 5.8.11, 6.1.8, 6.2.3) | Target: Java
+  Titolo:      spring-security: Broken Access Control With Direct Use of AuthenticatedVoter
+  Descrizione: In Spring Security, versions 5.7.x prior to 5.7.12, 5.8.x prior to 5.8.11, versions 6.0.x prior to 6.0.9, versions 6.1.x prior to 6.1.8, versions 6.2.x prior to 6.2.3, an application is possible vulnerable to broken access control when it directly uses the AuthenticatedVoter#vote passing a null Authentication parameter.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-22257
+
+[HIGH] CVE-2024-22259 | Pacchetto: org.springframework:spring-web (5.3.31 -> 6.1.5, 6.0.18, 5.3.33) | Target: Java
+  Titolo:      springframework: URL Parsing with Host Validation
+  Descrizione: Applications that use UriComponentsBuilder in Spring Framework to parse an externally provided URL (e.g. through a query parameter) AND perform validation checks on the host of the parsed URL may be vulnerable to a open redirect https://cwe.mitre.org/data/definitions/601.html attack or to a SSRF attack if the URL is used after passing validation checks. This is the same as CVE-2024-22243 https://spring.io/security/cve-2024-22243 , but with different input.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-22259
+
+[HIGH] CVE-2024-22262 | Pacchetto: org.springframework:spring-web (5.3.31 -> 5.3.34, 6.0.19, 6.1.6) | Target: Java
+  Titolo:      springframework: URL Parsing with Host Validation
+  Descrizione: Applications that use UriComponentsBuilder to parse an externally provided URL (e.g. through a query parameter) AND perform validation checks on the host of the parsed URL may be vulnerable to a open redirect https://cwe.mitre.org/data/definitions/601.html attack or to a SSRF attack if the URL is used after passing validation checks. This is the same as CVE-2024-22259 https://spring.io/security/cve-2024-22259 and CVE-2024-22243 https://spring.io/security/cve-2024-22243 , but with different input.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-22262
+
+[HIGH] CVE-2024-34750 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.0-M21, 10.1.25, 9.0.90) | Target: Java
+  Titolo:      tomcat: Improper Handling of Exceptional Conditions
+  Descrizione: Improper Handling of Exceptional Conditions, Uncontrolled Resource Consumption vulnerability in Apache Tomcat. When processing an HTTP/2 stream, Tomcat did not handle some cases of excessive HTTP headers correctly. This led to a miscounting of active HTTP/2 streams which in turn led to the use of an incorrect infinite timeout which allowed connections to remain open which should have been closed. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.0-M20, from 10.1.0-M1 through 10.1.24, from 9.0.0-M1 through 9.0.89. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.0 though 8.5.100. Other EOL versions may also be affected. Users are recommended to upgrade to version 11.0.0-M21, 10.1.25 or 9.0.90, which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-34750
+
+[HIGH] CVE-2024-38286 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.0-M21, 10.1.25, 9.0.90) | Target: Java
+  Titolo:      tomcat: Denial of Service in Tomcat
+  Descrizione: Allocation of Resources Without Limits or Throttling vulnerability in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.0-M20, from 10.1.0-M1 through 10.1.24, from 9.0.13 through 9.0.89. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.35 through 8.5.100 and 7.0.92 through 7.0.109. Other EOL versions may also be affected. Users are recommended to upgrade to version 11.0.0-M21, 10.1.25, or 9.0.90, which fixes the issue. Apache Tomcat, under certain configurations on any platform, allows an attacker to cause an OutOfMemoryError by abusing the TLS handshake process.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-38286
+
+[HIGH] CVE-2024-38816 | Pacchetto: org.springframework:spring-webmvc (5.3.31 -> 6.1.13) | Target: Java
+  Titolo:      spring-webmvc: Path Traversal Vulnerability in Spring Applications Using RouterFunctions and FileSystemResource
+  Descrizione: Applications serving static resources through the functional web frameworks WebMvc.fn or WebFlux.fn are vulnerable to path traversal attacks. An attacker can craft malicious HTTP requests and obtain any file on the file system that is also accessible to the process in which the Spring application is running. Specifically, an application is vulnerable when both of the following are true: * the web application uses RouterFunctions to serve static resources * resource handling is explicitly configured with a FileSystemResource location However, malicious requests are blocked and rejected when any of the following is true: * the Spring Security HTTP Firewall https://docs.spring.io/spring-security/reference/servlet/exploits/firewall.html is in use * the application runs on Tomcat or Jetty
+  URL:         https://avd.aquasec.com/nvd/cve-2024-38816
+
+[HIGH] CVE-2024-38819 | Pacchetto: org.springframework:spring-webmvc (5.3.31 -> 6.1.14) | Target: Java
+  Titolo:      org.springframework:spring-webmvc: Path traversal vulnerability in functional web frameworks
+  Descrizione: Applications serving static resources through the functional web frameworks WebMvc.fn or WebFlux.fn are vulnerable to path traversal attacks. An attacker can craft malicious HTTP requests and obtain any file on the file system that is also accessible to the process in which the Spring application is running.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-38819
+
+[HIGH] CVE-2024-50379 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.2, 10.1.34, 9.0.98) | Target: Java
+  Titolo:      tomcat: RCE due to TOCTOU issue in JSP compilation
+  Descrizione: Time-of-check Time-of-use (TOCTOU) Race Condition vulnerability during JSP compilation in Apache Tomcat permits an RCE on case insensitive file systems when the default servlet is enabled for write (non-default configuration). This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.1, from 10.1.0-M1 through 10.1.33, from 9.0.0.M1 through 9.0.97. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.0 though 8.5.100. Other, older, EOL versions may also be affected. Users are recommended to upgrade to version 11.0.2, 10.1.34 or 9.0.98, which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-50379
+
+[HIGH] CVE-2024-56337 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.2, 10.1.34, 9.0.98) | Target: Java
+  Titolo:      tomcat: Incomplete fix for CVE-2024-50379 - RCE due to TOCTOU issue in JSP compilation
+  Descrizione: Time-of-check Time-of-use (TOCTOU) Race Condition vulnerability in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.1, from 10.1.0-M1 through 10.1.33, from 9.0.0.M1 through 9.0.97. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.0 though 8.5.100. Other, older, EOL versions may also be affected. The mitigation for CVE-2024-50379 was incomplete. Users running Tomcat on a case insensitive file system with the default servlet write enabled (readonly initialisation parameter set to the non-default value of false) may need additional configuration to fully mitigate CVE-2024-50379 depending on which version of Java they are using with Tomcat: - running on Java 8 or Java 11: the system property sun.io.useCanonCaches must be explicitly set to false (it defaults to true) - running on Java 17: the system property sun.io.useCanonCaches, if set, must be set to false (it defaults to false) - running on Java 21 onwards: no further configuration is required (the system property and the problematic cache have been removed) Tomcat 11.0.3, 10.1.35 and 9.0.99 onwards will include checks that sun.io.useCanonCaches is set appropriately before allowing the default servlet to be write enabled on a case insensitive file system. Tomcat will also set sun.io.useCanonCaches to false by default where it can.
+  URL:         https://avd.aquasec.com/nvd/cve-2024-56337
+
+[HIGH] CVE-2025-22228 | Pacchetto: org.springframework.security:spring-security-crypto (5.7.11 -> 6.3.8, 6.4.4, 6.2.10, 6.1.14, 6.0.16, 5.8.18, 5.7.16) | Target: Java
+  Titolo:      spring-security-core: Spring Security BCryptPasswordEncoder does not enforce maximum password length
+  Descrizione: BCryptPasswordEncoder.matches(CharSequence,String) will incorrectly return true for passwords larger than 72 characters as long as the first 72 characters are the same.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-22228
+
+[HIGH] CVE-2025-22235 | Pacchetto: org.springframework.boot:spring-boot (2.7.18 -> 3.3.11, 3.4.5) | Target: Java
+  Titolo:      org.springframework.boot/spring-boot: Spring Boot EndpointRequest.to() creates wrong matcher if actuator endpoint is not exposed
+  Descrizione: EndpointRequest.to() creates a matcher for null/** if the actuator endpoint, for which the EndpointRequest has been created, is disabled or not exposed. Your application may be affected by this if all the following conditions are met: * You use Spring Security * EndpointRequest.to() has been used in a Spring Security chain configuration * The endpoint which EndpointRequest references is disabled or not exposed via web * Your application handles requests to /null and this path needs protection You are not affected if any of the following is true: * You don't use Spring Security * You don't use EndpointRequest.to() * The endpoint which EndpointRequest.to() refers to is enabled and is exposed * Your application does not handle requests to /null or this path does not need protection
+  URL:         https://avd.aquasec.com/nvd/cve-2025-22235
+
+[HIGH] CVE-2025-41249 | Pacchetto: org.springframework:spring-core (5.3.31 -> 6.2.11) | Target: Java
+  Titolo:      org.springframework/spring-core: Spring Framework Annotation Detection Vulnerability
+  Descrizione: The Spring Framework annotation detection mechanism may not correctly resolve annotations on methods within type hierarchies with a parameterized super type with unbounded generics. This can be an issue if such annotations are used for authorization decisions. Your application may be affected by this if you are using Spring Security's @EnableMethodSecurity feature. You are not affected by this if you are not using @EnableMethodSecurity or if you do not use security annotations on methods in generic superclasses or generic interfaces. This CVE is published in conjunction with CVE-2025-41248 https://spring.io/security/cve-2025-41248 .
+  URL:         https://avd.aquasec.com/nvd/cve-2025-41249
+
+[HIGH] CVE-2025-48988 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.8, 10.1.42, 9.0.106) | Target: Java
+  Titolo:      tomcat: Apache Tomcat DoS in multipart upload
+  Descrizione: Allocation of Resources Without Limits or Throttling vulnerability in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.7, from 10.1.0-M1 through 10.1.41, from 9.0.0.M1 through 9.0.105. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.0 though 8.5.100. Other, older, EOL versions may also be affected. Users are recommended to upgrade to version 11.0.8, 10.1.42 or 9.0.106, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-48988
+
+[HIGH] CVE-2025-48989 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.10, 10.1.44, 9.0.108) | Target: Java
+  Titolo:      tomcat: http/2 "MadeYouReset" DoS attack through HTTP/2 control frames
+  Descrizione: Improper Resource Shutdown or Release vulnerability in Apache Tomcat made Tomcat vulnerable to the made you reset attack. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.9, from 10.1.0-M1 through 10.1.43 and from 9.0.0.M1 through 9.0.107. Older, EOL versions may also be affected. Users are recommended to upgrade to one of versions 11.0.10, 10.1.44 or 9.0.108 which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-48989
+
+[HIGH] CVE-2025-52520 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.9, 10.1.43, 9.0.107) | Target: Java
+  Titolo:      tomcat: Apache Tomcat denial of service
+  Descrizione: For some unlikely configurations of multipart upload, an Integer Overflow vulnerability in Apache Tomcat could lead to a DoS via bypassing of size limits. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.8, from 10.1.0-M1 through 10.1.42, from 9.0.0.M1 through 9.0.106. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.0 through 8.5.100. Other, older, EOL versions may also be affected. Users are recommended to upgrade to version 11.0.9, 10.1.43 or 9.0.107, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-52520
+
+[HIGH] CVE-2025-52999 | Pacchetto: com.fasterxml.jackson.core:jackson-core (2.13.5 -> 2.15.0) | Target: Java
+  Titolo:      com.fasterxml.jackson.core/jackson-core: jackson-core Potential StackoverflowError
+  Descrizione: jackson-core contains core low-level incremental ("streaming") parser and generator abstractions used by Jackson Data Processor. In versions prior to 2.15.0, if a user parses an input file and it has deeply nested data, Jackson could end up throwing a StackoverflowError if the depth is particularly large. jackson-core 2.15.0 contains a configurable limit for how deep Jackson will traverse in an input document, defaulting to an allowable depth of 1000. jackson-core will throw a StreamConstraintsException if the limit is reached. jackson-databind also benefits from this change because it uses jackson-core to parse JSON inputs. As a workaround, users should avoid parsing input files from untrusted sources.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-52999
+
+[HIGH] CVE-2025-53506 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.107, 10.1.43, 11.0.9) | Target: Java
+  Titolo:      tomcat: Apache Tomcat denial of service
+  Descrizione: Uncontrolled Resource Consumption vulnerability in Apache Tomcat if an HTTP/2 client did not acknowledge the initial settings frame that reduces the maximum permitted concurrent streams. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.8, from 10.1.0-M1 through 10.1.42, from 9.0.0.M1 through 9.0.106. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.0 through 8.5.100. Other EOL versions may also be affected. Users are recommended to upgrade to version 11.0.9, 10.1.43 or 9.0.107, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-53506
+
+[HIGH] CVE-2025-55752 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.11, 10.1.45, 9.0.109) | Target: Java
+  Titolo:      tomcat: org.apache.tomcat/tomcat-catalina: Apache Tomcat: Directory traversal via rewrite with possible RCE
+  Descrizione: Relative Path Traversal vulnerability in Apache Tomcat. The fix for bug 60013 introduced a regression where the rewritten URL was normalized before it was decoded. This introduced the possibility that, for rewrite rules that rewrite query parameters to the URL, an attacker could manipulate the request URI to bypass security constraints including the protection for /WEB-INF/ and /META-INF/. If PUT requests were also enabled then malicious files could be uploaded leading to remote code execution. PUT requests are normally limited to trusted users and it is considered unlikely that PUT requests would be enabled in conjunction with a rewrite that manipulated the URI. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.10, from 10.1.0-M1 through 10.1.44, from 9.0.0.M11 through 9.0.108. The following versions were EOL at the time the CVE was created but are known to be affected: 8.5.6 though 8.5.100. Other, older, EOL versions may also be affected. Users are recommended to upgrade to version 11.0.11 or later, 10.1.45 or later or 9.0.109 or later, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2025-55752
+
+[HIGH] CVE-2026-24734 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.18, 10.1.52, 9.0.115) | Target: Java
+  Titolo:      tomcat: Apache Tomcat: Certificate revocation bypass due to improper OCSP response validation
+  Descrizione: Improper Input Validation vulnerability in Apache Tomcat Native, Apache Tomcat. When using an OCSP responder, Tomcat Native (and Tomcat's FFM port of the Tomcat Native code) did not complete verification or freshness checks on the OCSP response which could allow certificate revocation to be bypassed. This issue affects Apache Tomcat Native: from 1.3.0 through 1.3.4, from 2.0.0 through 2.0.11; Apache Tomcat: from 11.0.0-M1 through 11.0.17, from 10.1.0-M7 through 10.1.51, from 9.0.83 through 9.0.114. The following versions were EOL at the time the CVE was created but are known to be affected: from 1.1.23 through 1.1.34, from 1.2.0 through 1.2.39. Older EOL versions are not affected. Apache Tomcat Native users are recommended to upgrade to versions 1.3.5 or later or 2.0.12 or later, which fix the issue. Apache Tomcat users are recommended to upgrade to versions 11.0.18 or later, 10.1.52 or later or 9.0.115 or later which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-24734
+
+[HIGH] CVE-2026-24880 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.116, 10.1.52, 11.0.20) | Target: Java
+  Titolo:      Apache Tomcat: Apache Tomcat: HTTP Request/Response Smuggling via invalid chunk extension
+  Descrizione: Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling') vulnerability in Apache Tomcat via invalid chunk extension. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.18, from 10.1.0-M1 through 10.1.52, from 9.0.0.M1 through 9.0.115, from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Other, unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.20, 10.1.52 or 9.0.116, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-24880
+
+[HIGH] CVE-2026-34483 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.116, 10.1.54, 11.0.21) | Target: Java
+  Titolo:      Apache Tomcat: Apache Tomcat: Information disclosure due to improper encoding in JsonAccessLogValve
+  Descrizione: Improper Encoding or Escaping of Output vulnerability in the JsonAccessLogValve component of Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.20, from 10.1.0-M1 through 10.1.53, from 9.0.40 through 9.0.116. Users are recommended to upgrade to version 11.0.21, 10.1.54 or 9.0.117 , which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-34483
+
+[HIGH] CVE-2026-34487 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.117, 10.1.54, 11.0.21) | Target: Java
+  Titolo:      Apache Tomcat: Apache Tomcat: Information disclosure via sensitive data in log files
+  Descrizione: Insertion of Sensitive Information into Log File vulnerability in the cloud membership for clustering component of Apache Tomcat exposed the Kubernetes bearer token. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.20, from 10.1.0-M1 through 10.1.53, from 9.0.13 through 9.0.116. Users are recommended to upgrade to version 11.0.21, 10.1.54 or 9.0.117, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-34487
+
+[HIGH] CVE-2026-40973 | Pacchetto: org.springframework.boot:spring-boot (2.7.18 -> 4.0.6, 3.5.14) | Target: Java
+  Titolo:      Spring Boot: Spring Boot: Arbitrary Code Execution and Session Hijacking via predictable temporary directory
+  Descrizione: A local attacker on the same host as the application may be able to take control of the directory used by `ApplicationTemp`. When `server.servlet.session.persistent` is set to `true` and the attack persists across application restarts, this may allow the attacker to read session information and hijack authenticated users or deploy a gadget chain and execute code as the application's user. Affected: Spring Boot 4.0.0–4.0.5 (fix 4.0.6), 3.5.0–3.5.13 (fix 3.5.14), 3.4.0–3.4.15 (fix 3.4.16), 3.3.0–3.3.18 (fix 3.3.19), 2.7.0–2.7.32 (fix 2.7.33); predictable temp directory / `ApplicationTemp` ownership verification. Versions that are no longer supported are also affected per vendor advisory.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-40973
+
+[HIGH] CVE-2026-41284 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.118, 10.1.55, 11.0.22) | Target: Java
+  Titolo:      tomcat: Apache Tomcat: Denial of Service due to uncontrolled resource allocation
+  Descrizione: Allocation of Resources Without Limits or Throttling vulnerability in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.21, from 10.1.0-M1 through 10.1.54, from 9.0.0.M1 through 9.0.117. Older, unsupported versions may also be affected. Users are recommended to upgrade to version [FIXED_VERSION], which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41284
+
+[HIGH] CVE-2026-41842 | Pacchetto: org.springframework:spring-webmvc (5.3.31 -> 7.0.8, 6.2.19) | Target: Java
+  Titolo:      spring-framework: Spring Framework: Denial of Service when resolving static resources
+  Descrizione: Spring MVC and WebFlux applications are vulnerable to Denial of Service (DoS) attacks when resolving static resources. Affected versions: Spring Framework 7.0.0 through 7.0.7; 6.2.0 through 6.2.18; 6.1.0 through 6.1.27; 5.3.0 through 5.3.48.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41842
+
+[HIGH] CVE-2026-41845 | Pacchetto: org.springframework:spring-webmvc (5.3.31 -> 7.0.8, 6.2.19) | Target: Java
+  Titolo:      org.springframework: Spring Framework: Cross-site scripting (XSS) via incorrect JavaScript escaping
+  Descrizione: Due to incorrect escaping, the use of JavaScriptUtils.javaScriptEscape() may lead to JavaScript code injection in the browser, potentially resulting in a cross-site scripting (XSS) vulnerability. Affected versions: Spring Framework 7.0.0 through 7.0.7; 6.2.0 through 6.2.18; 6.1.0 through 6.1.27; 5.3.0 through 5.3.48.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41845
+
+[HIGH] CVE-2026-41849 | Pacchetto: org.springframework:spring-expression (5.3.31 -> Nessuna patch upstream disponibile) | Target: Java
+  Titolo:      spring-framework: Spring Framework: Denial of Service via integer overflow in SpEL
+  Descrizione: An integer overflow vulnerability exists in the evaluation logic of the Spring Expression Language (SpEL). An attacker can exploit this by supplying a specially crafted SpEL expression that triggers excessive resource consumption, resulting in a Denial of Service (DoS). Affected versions: Spring Framework 5.3.0 through 5.3.48.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41849
+
+[HIGH] CVE-2026-41850 | Pacchetto: org.springframework:spring-expression (5.3.31 -> 7.0.8, 6.2.19) | Target: Java
+  Titolo:      spring-framework: Spring Framework: Denial of Service via specially crafted SpEL expressions
+  Descrizione: Applications that evaluate user-supplied Spring Expression Language (SpEL) expressions are vulnerable to an Algorithmic Denial of Service (DoS). By providing a specially crafted expression, an attacker can trigger excessive resource consumption during evaluation, leading to application degradation or unavailability. Affected versions: Spring Framework 7.0.0 through 7.0.7; 6.2.0 through 6.2.18; 6.1.0 through 6.1.27; 5.3.0 through 5.3.48.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-41850
+
+[HIGH] CVE-2026-42498 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.118, 10.1.55, 11.0.22) | Target: Java
+  Titolo:      tomcat-coyote: Apache Tomcat: Information disclosure due to HTTP Authentication Header exposure during WebSocket authentication.
+  Descrizione: Exposure of HTTP Authentication Header to unexpected hosts during WebSocket authentication vulnerability in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.21, from 10.1.0-M1 through 10.1.54, from 9.0.2 through 9.0.117, from 8.5.24 through 8.5.100, from 7.0.83 through 7.0.109. Users are recommended to upgrade to version 11.0.22, 10.1.55 or 9.0.118, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-42498
+
+[HIGH] CVE-2026-43513 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 9.0.118, 10.1.55, 11.0.22) | Target: Java
+  Titolo:      tomcat-catalina: Apache Tomcat: Improper Handling of Case Sensitivity in LockOutRealm
+  Descrizione: Improper Handling of Case Sensitivity vulnerability in LockOutRealm in Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.21, from 10.1.0-M1 through 10.1.54, from 9.0.0.M1 through 9.0.117, from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Older unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.22, 10.1.55 or 9.0.118 which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-43513
+
+[HIGH] CVE-2026-53404 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.23, 10.1.56, 9.0.119) | Target: Java
+  Titolo:      Apache Tomcat: Apache Tomcat: Incorrect control flow in rewrite valve allows unexpected rule processing
+  Descrizione: Always-Incorrect Control Flow Implementation vulnerability in Apache Tomcat's rewrite valve meant that if the first condition in an OR chain matched, subsequent non-OR conditions were skipped. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.22, from 10.1.0-M1 through 10.1.55, from 9.0.0.M1 through 9.0.118, from 8.5.0 through 8.5.100. Other versions that have reached end of support may also be affected. Users are recommended to upgrade to version 11.0.23, 10.1.56 or 9.0.119, which fix the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-53404
+
+[HIGH] CVE-2026-54512 | Pacchetto: com.fasterxml.jackson.core:jackson-databind (2.13.5 -> 2.18.8, 3.1.4, 2.21.4) | Target: Java
+  Titolo:      jackson-databind: jackson-databind: Arbitrary code execution via PolymorphicTypeValidator bypass
+  Descrizione: jackson-databind contains the general-purpose data-binding functionality and tree-model for Jackson Data Processor. From 2.10.0 until 2.18.8, 2.21.4, and 3.1.4, jackson-databind's PolymorphicTypeValidator (PTV) is the primary safety mechanism guarding polymorphic deserialization. When polymorphic typing is enabled and a type identifier contains generic parameters (i.e. the type ID string contains <), DatabindContext._resolveAndValidateGeneric() validates only the raw container class name (the substring before <) against the configured PTV. If the container type is approved, the method parses the full canonical type string via TypeFactory.constructFromCanonical() and returns the fully parameterized type without ever validating the nested type arguments against the PTV. The nested type arguments are then resolved, instantiated, and populated as beans during deserialization. An attacker who controls the type ID can therefore place a denied class as a generic type parameter of an allowed container — for example java.util.ArrayList<com.evil.Gadget> when only java.util.ArrayList is allow-listed. The container passes the PTV check; com.evil.Gadget is loaded via Class.forName(name, true, loader), instantiated, and its properties are set from attacker-controlled JSON. This completely bypasses an explicitly configured PTV allow-list. This vulnerability is fixed in 2.18.8, 2.21.4, and 3.1.4.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-54512
+
+[HIGH] CVE-2026-54513 | Pacchetto: com.fasterxml.jackson.core:jackson-databind (2.13.5 -> 2.18.8, 2.21.4, 3.1.4) | Target: Java
+  Titolo:      jackson-databind: Jackson-databind: Security bypass allows arbitrary code execution
+  Descrizione: jackson-databind contains the general-purpose data-binding functionality and tree-model for Jackson Data Processor. From 2.10.0 until 2.18.8, 2.21.4, and 3.1.4, BasicPolymorphicTypeValidator.Builder.allowIfSubTypeIsArray() allowlists any array type based only on clazz.isArray(), without validating the array's component (element) type against the configured allowlist. A PTV built with allowIfSubTypeIsArray() plus an explicit concrete-type allowlist therefore still permits EvilType[] even though EvilType is not allowlisted. When Jackson deserializes the elements and no per-element type IDs are present, it instantiates the component type directly with no further PTV check, bypassing the allowlist. This vulnerability is fixed in 2.18.8, 2.21.4, and 3.1.4.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-54513
+
+[HIGH] CVE-2026-55957 | Pacchetto: org.apache.tomcat.embed:tomcat-embed-core (9.0.83 -> 11.0.5, 10.1.37, 9.0.101) | Target: Java
+  Titolo:      tomcat: Apache Tomcat: Authentication bypass via missing critical step in JNDIRealm GSSAPI configuration
+  Descrizione: Missing Critical Step in Authentication vulnerability in Apache Tomcat when the JNDIRealm was configured to authenticate binds using GSSAPI allowed attackers to authenticate without provided the correct password. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.4, from 10.1.0-M1 through 10.1.36, from 9.0.0.M1 through 9.0.100, from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Users are recommended to upgrade to version 11.0.5, 10.1.37 or 9.0.101, which fixes the issue.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-55957
+
+[HIGH] CVE-2026-68494 | Pacchetto: com.fasterxml.jackson.core:jackson-core (2.13.5 -> 2.18.8, 2.21.4) | Target: Java
+  Titolo:      com.fasterxml.jackson.core/jackson-core: tools.jackson.core/jackson-core: jackson-core: Denial of Service via incomplete fix in async JSON parser
+  Descrizione: The fix released in jackson-core 2.18.6 and 2.21.1 for CVE-2026-18401 (GHSA-72hv-8253-57qq, number length constraint bypass in the non-blocking parser) is incomplete. This record covers the remaining bypass. The earlier fix wired validateIntegerLength() into a new _setIntLength() helper and invoked it wherever the integer portion of a number is decided: a terminator byte arrives, a '.' or 'e'/'E' is seen, or input ends inside a fully buffered value. It was not invoked on the attacker-relevant path where the parser runs out of input while still inside the MINOR_NUMBER_INTEGER_DIGITS minor state and returns NOT_AVAILABLE to the caller. As a result, an attacker who streams JSON to a non-blocking parser in many small chunks, without ever sending a terminator byte, keeps the parser inside MINOR_NUMBER_INTEGER_DIGITS indefinitely. _textBuffer.expandCurrentSegment() grows the accumulator on every chunk while validateIntegerLength() is never called. The accumulator is bounded only by maxStringLength (20 MiB by default) rather than by maxNumberLength (1000 by default), an amplification of roughly 20,000x over the documented limit. Because Java char values occupy two bytes, a single connection can be driven to approximately 40 MiB of heap before the validator finally fires when the value completes. The equivalent fraction-path code is correct: _finishFloatFraction() calls _setFractLength() before its NOT_AVAILABLE return. The missing call affects the integer-digit paths in _startPositiveNumber(), _startNegativeNumber() and _finishNumberIntegralPart() in NonBlockingUtf8JsonParserBase. Impact: reactive frameworks such as Spring WebFlux/Reactor, Quarkus, Helidon and Vert.x feed inbound HTTP or gRPC bytes to the async parser as they arrive, which is precisely the chunked-feed shape required. Operators who set StreamReadConstraints.maxNumberLength expecting it to cap memory per number value do not get that guarantee; memory accumulates per concurrent connection and attacker-controlled concurrency can exhaust the JVM heap. The synchronous parsers (UTF8StreamJsonParser, ReaderBasedJsonParser) and the async parser operating on complete input are not affected. Exploitation requires only the ability to stream data to a parsing endpoint; no privileges or user interaction are needed. This issue affects com.fasterxml.jackson.core:jackson-core from version 2.15.0 through 2.18.7, and from 2.19.0 through 2.21.3, and tools.jackson.core:jackson-core from 3.0.0 through 3.1.3. Versions prior to 2.15.0 are not affected, because StreamReadConstraints -- which defines the maxNumberLength setting -- was first introduced in jackson-core 2.15.0, so no such constraint exists to be bypassed in earlier releases. Note that GHSA-r7wm-3cxj-wff9 states the affected 2.x range without a lower bound. The 2.22.x and 3.2.x release lines are not affected: those branches were created after the fix commit landed on 2026-05-21 and therefore contain it from their initial releases (2.22.0, tagged 2026-06-03, and 3.2.0, tagged 2026-06-08).
+  URL:         https://avd.aquasec.com/nvd/cve-2026-68494
+
+[HIGH] CVE-2026-89425 | Pacchetto: com.fasterxml.jackson.core:jackson-core (2.13.5 -> 2.21.7, 2.22.3, 2.18.11) | Target: Java
+  Titolo:      com.fasterxml.jackson.core/jackson-core: Jackson-core: Denial of Service via unbounded StringBuilder growth during malformed token processing
+  Descrizione: UTF8DataInputJsonParser._reportInvalidToken() in FasterXML jackson-core builds the offending-token text for its error message by appending Java identifier characters to a StringBuilder in a loop that has no upper bound. Unlike the three sibling parser implementations, including UTF8StreamJsonParser, it never consults ErrorReportConfiguration.getMaxErrorTokenLength() (default 256). A malformed token supplied to a parser created through JsonFactory.createParser(DataInput) is therefore accumulated in full. No StreamReadConstraints setting mitigates this: maxDocumentLength cannot be applied to DataInput sources at all, and maxStringLength does not cover this path because the accumulation bypasses ReadConstrainedTextBuffer. The reporter measured a 20,000,109-character exception message from a 20-million-character malformed token on the DataInput path, against 367 characters for identical input on the InputStream path. Scaling the payload drives the StringBuilder, which also incurs byte-to-char expansion and internal array doubling, to many times the raw payload size and can trigger OutOfMemoryError for the whole JVM. UTF8DataInputJsonParser was introduced in 2.8.0 together with createParser(DataInput); releases before 2.8.0 do not contain the affected class.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-89425
+
+[HIGH] CVE-2026-91776 | Pacchetto: com.fasterxml.jackson.core:jackson-databind (2.13.5 -> 2.18.11, 2.21.7, 2.22.3) | Target: Java
+  Titolo:      jackson-databind: com.fasterxml.jackson/jackson-core: jackson-databind: Denial of Service via unbounded cache growth in TypeDeserializerBase
+  Descrizione: TypeDeserializerBase._findDeserializer() in FasterXML jackson-databind caches the resolved deserializer under the raw, attacker-supplied type ID. When name-based polymorphism is configured with a fallback, for example @JsonTypeInfo(use = Id.NAME, defaultImpl = ...), every distinct unrecognized type ID resolves to the same fallback deserializer but is retained as its own key in the _deserializers map. That map has no configurable bound and lives for the lifetime of the type deserializer, so an attacker who can repeatedly supply fresh unknown type IDs causes monotonic memory retention across requests. The reporter observed 10,000 retained entries from 10,000 distinct unknown IDs, against a single entry for a control that repeated one unknown ID the same number of times, isolating attacker-controlled key cardinality from request volume. Exploitation requires an application that enables name-based polymorphism with a defaultImpl or equivalent fallback, accepts attacker-influenced type IDs, and reuses a long-lived ObjectMapper across requests. The fix stops caching fallback resolutions for unrecognized IDs and bounds both the number of cached entries and the length of a cacheable type ID.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-91776
+
+[HIGH] CVE-2026-91777 | Pacchetto: com.fasterxml.jackson.core:jackson-databind (2.13.5 -> 2.21.7, 2.18.11, 2.22.3) | Target: Java
+  Titolo:      com.fasterxml.jackson.core/jackson-databind: tools.jackson.core:jackson-databind: Jackson-databind: Denial of Service via quadratic forward-reference completion
+  Descrizione: Forward-reference completion for @JsonIdentityInfo object IDs in FasterXML jackson-databind performs a linear scan of the pending-reference accumulator for every resolved ID. The affected paths are CollectionDeserializer.CollectionReferringAccumulator.resolveForwardReference() and the equivalent implementation in MapDeserializer. When a document first creates N unresolved object-ID references in an identity-enabled collection or map and then defines those same IDs in reverse order, completion performs on the order of N * (N + 1) / 2 identity comparisons, so a shallow document whose size grows linearly causes quadratic CPU work during deserialization. The reporter instrumented equals() calls on the ID class and measured exactly 2,003,000 comparisons at N = 2,000, against zero comparisons in the pending-reference lookup path for an equally sized control in which every reference was already resolved. The input requires no deep nesting and no syntactically unusual JSON. Exploitation requires an application that deserializes attacker-influenced JSON into an identity-enabled collection or map. The fix replaces the repeated linear lookup with a keyed pending-reference structure.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-91777
+
+[HIGH] CVE-2026-9800 | Pacchetto: org.keycloak:keycloak-policy-enforcer (21.1.2 -> 26.0.10) | Target: Java
+  Titolo:      keycloak-policy-enforcer: Keycloak Policy Enforcer: Authorization bypass via incorrect URI comparison
+  Descrizione: A flaw was found in Keycloak Policy Enforcer. This vulnerability allows any authenticated user to bypass all authorization policies, including role, scope, and User-Managed Access (UMA) permission checks. By including the configured access-denied page path within a request URL, either as a path segment or a query parameter, an attacker can gain unauthorized access to protected resources.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-9800

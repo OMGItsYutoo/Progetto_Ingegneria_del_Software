@@ -1,0 +1,548 @@
+{
+  "realm": "ciuismeglchuan",
+  "attributes": {
+    "frontendUrl": "https://${DOMAIN_NAME}/auth"
+  },
+  "enabled": true,
+  "loginTheme": "ciuismeglchuan",
+  "emailTheme": "ciuismeglchuan",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "it",
+    "en"
+  ],
+  "defaultLocale": "it",
+  "localizationTexts": {
+    "it": {
+      "profile.attributes.localita": "Località agenzia"
+    },
+    "en": {
+      "profile.attributes.localita": "Agency location"
+    }
+  },
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "verifyEmail": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "sslRequired": "external",
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 5,
+  "eventsEnabled": true,
+  "eventsExpiration": 604800,
+  "eventsListeners": [
+    "jboss-logging"
+  ],
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "smtpServer": {
+    "password": "__SMTP_PASSWORD__",
+    "replyToDisplayName": "",
+    "starttls": "false",
+    "auth": "true",
+    "port": "465",
+    "host": "authsmtp.securemail.pro",
+    "replyTo": "",
+    "from": "accountverification@ciuismeglchuan.it",
+    "fromDisplayName": "CiuIsMeglCheUan",
+    "envelopeFrom": "",
+    "ssl": "true",
+    "user": "accountverification@ciuismeglchuan.it"
+  },
+  "roles": {
+    "realm": [
+      {
+        "name": "offline_access",
+        "description": "${role_offline-access}",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "uma_authorization",
+        "description": "${role_uma_authorization}",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "USER",
+        "description": "Utente applicativo standard",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "DIRETTORE",
+        "description": "Utente amministrativo",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "TITOLARE",
+        "description": "Titolare di una o più agenzie",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "default-roles-ciuismeglchuan",
+        "description": "${role_default-roles}",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "offline_access",
+            "uma_authorization",
+            "USER"
+          ],
+          "client": {
+            "account": [
+              "view-profile",
+              "manage-account"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-ciuismeglchuan",
+    "description": "${role_default-roles}",
+    "composite": true,
+    "clientRole": false
+  },
+  "scopeMappings": [
+    {
+      "client": "springboot-app",
+      "roles": [
+        "TITOLARE",
+        "USER",
+        "DIRETTORE"
+      ]
+    },
+    {
+      "clientScope": "offline_access",
+      "roles": [
+        "offline_access"
+      ]
+    }
+  ],
+  "components": {
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "providerId": "declarative-user-profile",
+        "subComponents": {},
+        "config": {
+          "kc.user.profile.config": [
+            "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"localita\",\"displayName\":\"${profile.attributes.localita}\",\"validations\":{\"options\":{\"options\":[\"Roma\",\"Milano\",\"Napoli\",\"Firenze\",\"Venezia\",\"Bologna\",\"Torino\",\"ALL\"]}},\"annotations\":{\"inputType\":\"select\"},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\"]},\"multivalued\":true}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}]}"
+          ]
+        }
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "springboot-app",
+      "name": "Ciuismeglchuan Spring Boot",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "__OIDC_CLIENT_SECRET__",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": true,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "https://__DOMAIN_NAME__/login/oauth2/code/keycloak"
+      ],
+      "webOrigins": [
+        "https://__DOMAIN_NAME__"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://__DOMAIN_NAME__/*",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "localita-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "multivalued": "true",
+            "user.attribute": "localita",
+            "id.token.claim": "true",
+            "lightweight.claim": "false",
+            "access.token.claim": "true",
+            "claim.name": "localita",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client IP Address",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientAddress",
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientAddress",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client Host",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientHost",
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientHost",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client ID",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "client_id",
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "client_id",
+            "jsonType.label": "String"
+          }
+        }
+      ],
+      "authorizationSettings": {
+        "allowRemoteResourceManagement": true,
+        "policyEnforcementMode": "ENFORCING",
+        "decisionStrategy": "UNANIMOUS",
+        "scopes": [
+          {
+            "name": "GET",
+            "iconUri": ""
+          },
+          {
+            "name": "POST",
+            "iconUri": ""
+          }
+        ],
+        "resources": [
+          {
+            "name": "Default Resource",
+            "type": "urn:springboot-app:resources:default",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "uris": [
+              "/*"
+            ]
+          },
+          {
+            "name": "prenotazione-creazione",
+            "displayName": "Creazione e Conferma Prenotazione",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "uris": [
+              "/annullaPrenotazione",
+              "/confermaPrenotazione",
+              "/prenotazione"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ]
+          },
+          {
+            "name": "dashboard-prenotazioni",
+            "displayName": "Dashboard Prenotazioni",
+            "ownerManagedAccess": false,
+            "attributes": {},
+            "uris": [
+              "/dashboard/prenotazioni/*",
+              "/dashboard/prenotazioni"
+            ],
+            "scopes": [
+              {
+                "name": "GET"
+              },
+              {
+                "name": "POST"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "name": "policy-ruolo-user",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"USER\",\"required\":true}]"
+            }
+          },
+          {
+            "name": "policy-ruolo-direttore",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"DIRETTORE\",\"required\":true}]"
+            }
+          },
+          {
+            "name": "policy-ruolo-titolare",
+            "description": "",
+            "type": "role",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "fetchRoles": "false",
+              "roles": "[{\"id\":\"TITOLARE\",\"required\":true}]"
+            }
+          },
+          {
+            "name": "policy-attributo-localita",
+            "description": "Verifica che nel token sia presente una localita valida",
+            "type": "regex",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "pattern": "^(Roma|Milano|Napoli|Firenze|Venezia|Bologna|Torino|ALL)$",
+              "targetContextAttributes": "false",
+              "targetClaim": "localita"
+            }
+          },
+          {
+            "name": "policy-titolare-con-localita",
+            "description": "Richiede ruolo TITOLARE e attributo localita valorizzato",
+            "type": "aggregate",
+            "logic": "POSITIVE",
+            "decisionStrategy": "UNANIMOUS",
+            "config": {
+              "applyPolicies": "[\"policy-ruolo-titolare\",\"policy-attributo-localita\"]"
+            }
+          },
+          {
+            "name": "perm-dashboard-prenotazioni-read",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"dashboard-prenotazioni\"]",
+              "scopes": "[\"GET\"]",
+              "applyPolicies": "[\"policy-titolare-con-localita\",\"policy-ruolo-direttore\"]"
+            }
+          },
+          {
+            "name": "perm-dashboard-prenotazioni-write",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"dashboard-prenotazioni\"]",
+              "scopes": "[\"POST\"]",
+              "applyPolicies": "[\"policy-titolare-con-localita\",\"policy-ruolo-direttore\"]"
+            }
+          },
+          {
+            "name": "perm-prenotazione-creazione",
+            "description": "",
+            "type": "scope",
+            "logic": "POSITIVE",
+            "decisionStrategy": "AFFIRMATIVE",
+            "config": {
+              "resources": "[\"prenotazione-creazione\"]",
+              "scopes": "[\"POST\",\"GET\"]",
+              "applyPolicies": "[\"policy-ruolo-user\"]"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-springboot-app",
+      "enabled": true,
+      "emailVerified": false,
+      "serviceAccountClientId": "springboot-app",
+      "realmRoles": [
+        "default-roles-ciuismeglchuan"
+      ],
+      "clientRoles": {
+        "springboot-app": [
+          "uma_protection"
+        ]
+      }
+    },
+    {
+      "username": "utente",
+      "email": "utente@ciuismeglchuan.local",
+      "firstName": "Mario",
+      "lastName": "Rossi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "USER"
+      ]
+    },
+    {
+      "username": "direttore",
+      "email": "direttore@ciuismeglchuan.local",
+      "firstName": "Laura",
+      "lastName": "Bianchi",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "localita": [
+          "ALL"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DIRETTORE"
+      ]
+    },
+    {
+      "username": "titolare",
+      "email": "titolare@ciuismeglchuan.local",
+      "firstName": "Giuseppe",
+      "lastName": "Neri",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "localita": [
+          "Napoli"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "__APP_TEST_PASSWORD__",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "TITOLARE"
+      ]
+    }
+  ],
+  "identityProviders": [
+    {
+      "alias": "google",
+      "displayName": "Google",
+      "providerId": "google",
+      "enabled": true,
+      "updateProfileFirstLoginMode": "off",
+      "trustEmail": true,
+      "storeToken": false,
+      "addReadTokenRoleOnCreate": false,
+      "authenticateByDefault": false,
+      "linkOnly": false,
+      "hideOnLogin": false,
+      "firstBrokerLoginFlowAlias": "auto-link-broker",
+      "config": {
+        "acceptsPromptNoneForwardFromClient": "false",
+        "clientId": "__GOOGLE_CLIENT_ID__",
+        "disableUserInfo": "false",
+        "filteredByClaim": "false",
+        "syncMode": "LEGACY",
+        "clientSecret": "__GOOGLE_CLIENT_SECRET__",
+        "caseSensitiveOriginalUsername": "false",
+        "prompt": "select_account",
+        "guiOrder": "1"
+      }
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "name": "assign-default-user-role",
+      "identityProviderAlias": "google",
+      "identityProviderMapper": "oidc-hardcoded-role-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "role": "USER"
+      }
+    },
+    {
+      "name": "email-verified",
+      "identityProviderAlias": "google",
+      "identityProviderMapper": "hardcoded-attribute-idp-mapper",
+      "config": {
+        "syncMode": "INHERIT",
+        "attribute": "emailVerified",
+        "attribute.value": "true"
+      }
+    }
+  ],
+  "authenticationFlows": [
+    {
+      "alias": "auto-link-broker",
+      "description": "Collega automaticamente account esistente con stessa email verificata",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "idp-create-user-if-unique",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false
+        },
+        {
+          "authenticator": "idp-auto-link",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false
+        }
+      ]
+    }
+  ]
+}

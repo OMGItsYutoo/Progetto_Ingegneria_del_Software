@@ -1,0 +1,76 @@
+Totale HIGH/CRITICAL: 15 (CRITICAL: 0, HIGH: 15)
+
+[HIGH] CVE-2026-107494 | Pacchetto: libcrypto3 (3.5.9-r0 -> 3.5.10-r0) | Target: hashicorp/vault (alpine 3.24.4)
+  Titolo:      openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing
+  Descrizione: Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames. Impact summary: A malicious remote QUIC peer can trigger an out-of-memory condition causing a Denial of Service. CWE: CWE-770: Allocation of Resources Without Limits or Throttling Description: The earlier fix for CVE-2026-84784 was not complete. It failed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC implementation created and inserted a RETIRE_CONNECTION_ID frame for every retransmitted NEW_CONNECTION_ID frame it received and there was no limit on how many RETIRE_CONNECTION_ID frames were queued. This issue allows a malicious remote QUIC stack to trigger an unbounded allocation of memory and eventually an out-of-memory (OOM) condition. FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-107494
+
+[HIGH] CVE-2026-107494 | Pacchetto: libssl3 (3.5.9-r0 -> 3.5.10-r0) | Target: hashicorp/vault (alpine 3.24.4)
+  Titolo:      openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing
+  Descrizione: Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames. Impact summary: A malicious remote QUIC peer can trigger an out-of-memory condition causing a Denial of Service. CWE: CWE-770: Allocation of Resources Without Limits or Throttling Description: The earlier fix for CVE-2026-84784 was not complete. It failed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC implementation created and inserted a RETIRE_CONNECTION_ID frame for every retransmitted NEW_CONNECTION_ID frame it received and there was no limit on how many RETIRE_CONNECTION_ID frames were queued. This issue allows a malicious remote QUIC stack to trigger an unbounded allocation of memory and eventually an out-of-memory (OOM) condition. FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside the OpenSSL FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-107494
+
+[HIGH] CVE-2026-116587 | Pacchetto: github.com/go-jose/go-jose/v3 (v3.0.5 -> Nessuna patch upstream disponibile) | Target: bin/vault
+  Titolo:      github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs
+  Descrizione: Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-116587
+
+[HIGH] CVE-2026-124709 | Pacchetto: libcrypto3 (3.5.9-r0 -> 3.5.9-r2) | Target: hashicorp/vault (alpine 3.24.4)
+  Titolo:      openssl: openssl: Denial of Service via memory leak in QUIC stream handling
+  Descrizione: Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's state for the lifetime of the connection if the peer resets the stream before the rejection is signalled, even though the peer's stream credit is returned. Impact summary: A remote client that completes a QUIC handshake can repeatedly open and reset streams, causing server memory to grow without bound until the process runs out of memory and every connection on it is lost. This is a Denial of Service. CWE: CWE-401: Missing Release of Memory after Effective Lifetime Description: QUIC servers track each stream the peer opens. When the incoming stream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks the stream deleted and returns the peer's stream credit. A deleted stream is collected only once its receive part is fully drained, which for a rejected stream means the STOP_SENDING has been acknowledged. If the peer sends RESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never sent or acknowledged and the stream is never collected. The default configuration reaches this path. Once a connection has a default stream, meaning the application has read from or written to the connection as the tutorial server does, the effective incoming stream policy rejects streams the application does not accept. Applications that set the REJECT policy explicitly are affected too. Each retained stream costs about 300 bytes, and the peer's stream credit window paces how quickly they accumulate. A client that keeps the connection open and keeps opening and resetting streams grows server memory without bound. The severity is Low because growth is slow, needs a long-lived connection, and causes no memory corruption or disclosure. FIPS impact: no The affected code is outside the FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-124709
+
+[HIGH] CVE-2026-124709 | Pacchetto: libssl3 (3.5.9-r0 -> 3.5.9-r2) | Target: hashicorp/vault (alpine 3.24.4)
+  Titolo:      openssl: openssl: Denial of Service via memory leak in QUIC stream handling
+  Descrizione: Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's state for the lifetime of the connection if the peer resets the stream before the rejection is signalled, even though the peer's stream credit is returned. Impact summary: A remote client that completes a QUIC handshake can repeatedly open and reset streams, causing server memory to grow without bound until the process runs out of memory and every connection on it is lost. This is a Denial of Service. CWE: CWE-401: Missing Release of Memory after Effective Lifetime Description: QUIC servers track each stream the peer opens. When the incoming stream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks the stream deleted and returns the peer's stream credit. A deleted stream is collected only once its receive part is fully drained, which for a rejected stream means the STOP_SENDING has been acknowledged. If the peer sends RESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never sent or acknowledged and the stream is never collected. The default configuration reaches this path. Once a connection has a default stream, meaning the application has read from or written to the connection as the tutorial server does, the effective incoming stream policy rejects streams the application does not accept. Applications that set the REJECT policy explicitly are affected too. Each retained stream costs about 300 bytes, and the peer's stream credit window paces how quickly they accumulate. A client that keeps the connection open and keeps opening and resetting streams grows server memory without bound. The severity is Low because growth is slow, needs a long-lived connection, and causes no memory corruption or disclosure. FIPS impact: no The affected code is outside the FIPS module boundary.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-124709
+
+[HIGH] CVE-2026-140044 | Pacchetto: busybox (1.37.0-r31 -> 1.37.0-r32) | Target: hashicorp/vault (alpine 3.24.4)
+  Titolo:      busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root
+  Descrizione: Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-140044
+
+[HIGH] CVE-2026-140044 | Pacchetto: busybox-binsh (1.37.0-r31 -> 1.37.0-r32) | Target: hashicorp/vault (alpine 3.24.4)
+  Titolo:      busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root
+  Descrizione: Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-140044
+
+[HIGH] CVE-2026-140044 | Pacchetto: ssl_client (1.37.0-r31 -> 1.37.0-r32) | Target: hashicorp/vault (alpine 3.24.4)
+  Titolo:      busybox: BusyBox: Information disclosure via unconfigured HTTP daemon document root
+  Descrizione: Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-140044
+
+[HIGH] CVE-2026-97044 | Pacchetto: golang.org/x/net (v0.62.0 -> 0.64.0) | Target: bin/vault
+  Titolo:      Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...
+  Descrizione: Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97044
+
+[HIGH] CVE-2026-97044 | Pacchetto: stdlib (v1.27.4 -> 1.26.12, 1.27.5) | Target: bin/vault
+  Titolo:      Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...
+  Descrizione: Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97044
+
+[HIGH] CVE-2026-97047 | Pacchetto: golang.org/x/net (v0.62.0 -> 0.64.0) | Target: bin/vault
+  Titolo:      A malicious backend returning a very large number of trailers could ca ...
+  Descrizione: A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97047
+
+[HIGH] CVE-2026-97047 | Pacchetto: stdlib (v1.27.4 -> 1.26.12, 1.27.5) | Target: bin/vault
+  Titolo:      A malicious backend returning a very large number of trailers could ca ...
+  Descrizione: A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97047
+
+[HIGH] CVE-2026-97048 | Pacchetto: stdlib (v1.27.4 -> 1.26.12, 1.27.5) | Target: bin/vault
+  Titolo:      A maliciously-crafted Content-Type or Content-Disposition header could ...
+  Descrizione: A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97048
+
+[HIGH] CVE-2026-97049 | Pacchetto: stdlib (v1.27.4 -> 1.26.12, 1.27.5) | Target: bin/vault
+  Titolo:      A Content-Disposition header containing a small field and/or file name ...
+  Descrizione: A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97049
+
+[HIGH] CVE-2026-97053 | Pacchetto: stdlib (v1.27.4 -> 1.26.12, 1.27.5) | Target: bin/vault
+  Titolo:      Under certain circumstances, an HTTPS proxy could observe the content  ...
+  Descrizione: Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.
+  URL:         https://avd.aquasec.com/nvd/cve-2026-97053

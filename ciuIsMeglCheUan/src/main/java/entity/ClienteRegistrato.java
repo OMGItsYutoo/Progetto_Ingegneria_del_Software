@@ -17,6 +17,13 @@ public class ClienteRegistrato {
         this.password = password;
     }
 
+    public ClienteRegistrato(String nome, String cognome, String email) {
+        this.id = -1;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.email = email;
+    }
+
     public int getId() {
         return id;
     }
@@ -31,6 +38,10 @@ public class ClienteRegistrato {
 
     public String getCognome() {
         return cognome;
+    }
+
+    public String getDataDiNascita() {
+        return dataDiNascita;
     }
 
     public String getEmail() {

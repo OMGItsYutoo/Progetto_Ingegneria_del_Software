@@ -6,6 +6,7 @@ import exception.DAOException;
 import exception.DBConnectionException;
 import exception.OperationException;
 import util.OpzioniPrenotazioneResult;
+import util.PrenotazioneDettaglio;
 
 import java.time.LocalDate;
 import java.time.MonthDay;
@@ -13,6 +14,8 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 /**
  * Classe controller principale per la gestione del sistema di prenotazione scooter.
@@ -158,7 +161,7 @@ public class GestioneSistemaPrenotazione {
      *   <li>Calcola il costo totale includendo stagionalità</li>
      * </ol>
      *
-     * @param accId Lista degli ID degli accessori selezionati (può essere vuota)
+     * @param accId Lista degli ID degli accessori selezionati (può essere vuota o null)
      * @param dataRitiro Data di ritiro nel formato yyyy-MM-dd
      * @param dataConsegna Data di consegna nel formato yyyy-MM-dd
      * @param email Email del cliente registrato
@@ -174,6 +177,46 @@ public class GestioneSistemaPrenotazione {
      * @see #autenticazioneUtente(String, String)
      * @see #calcoloCostoPrenotazione(Prenotazione)
      */
+    public Prenotazione prenotazioneScooterOidc(List<Integer> accId, String dataRitiro, String dataConsegna, String email, String nome, String cognome, String targa) throws OperationException {
+        isTargaValida(targa);
+        validaIntervalloDate(dataRitiro, dataConsegna);
+        try {
+            Scooter s = ScooterDAO.readScooter(targa);
+            if (s == null) {
+                throw new OperationException("Scooter non trovato");
+            }
+
+            ClienteRegistrato cr = ClienteRegistratoDAO.readClienteRegistrato(email);
+            if (cr == null) {
+                cr = new ClienteRegistrato(nome, cognome, email);
+                ClienteRegistratoDAO.createClienteRegistrato(cr);
+            }
+
+            this.prenotazioneControl.creaPrenotazione(dataRitiro, dataConsegna, cr, s);
+            Prenotazione eP = this.prenotazioneControl.getPrenotazioneInCorso();
+
+            List<Accessorio> acc = new ArrayList<>();
+            if (accId != null) {
+                for (int id : accId) {
+                    Accessorio a = AccessorioDAO.readAccessorio(id);
+                    if (a != null) {
+                        acc.add(a);
+                    } else {
+                        throw new OperationException("Accessorio non trovato");
+                    }
+                }
+            }
+
+            eP.setAccessori(acc);
+            float costo = calcoloCostoPrenotazione(eP);
+            eP.setCostoTotale(costo);
+            
+            return eP;
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+
     public Prenotazione prenotazioneScooter(List<Integer> accId, String dataRitiro, String dataConsegna, String email, String password, String targa) throws OperationException {
         isTargaValida(targa);
         validaIntervalloDate(dataRitiro, dataConsegna);
@@ -189,18 +232,20 @@ public class GestioneSistemaPrenotazione {
             this.prenotazioneControl.creaPrenotazione(dataRitiro,dataConsegna,cr,s);
             Prenotazione eP = this.prenotazioneControl.getPrenotazioneInCorso();
 
-            if(accId!=null) {
-                List<Accessorio> acc=new ArrayList<>();
-                for(int id:accId){
-                    Accessorio a=AccessorioDAO.readAccessorio(id);
+            List<Accessorio> acc = new ArrayList<>();
+            if (accId != null) {
+                for (int id : accId) {
+                    Accessorio a = AccessorioDAO.readAccessorio(id);
                     if (a != null) {
                         acc.add(a);
-                    }else throw new OperationException("Accessorio non trovato");
+                    } else {
+                        throw new OperationException("Accessorio non trovato");
+                    }
                 }
-                eP.setAccessori(acc);
             }
+            eP.setAccessori(acc);
 
-            float costo=calcoloCostoPrenotazione(eP);
+            float costo = calcoloCostoPrenotazione(eP);
             eP.setCostoTotale(costo);
 
             return eP;
@@ -211,31 +256,126 @@ public class GestioneSistemaPrenotazione {
 
 
     /**
-     * Autentica un utente verificando email e password.
+     * Autentica un utente verificando email e password in modo resistente agli attacchi di enumerazione e timing.
      *
-     * <p>Recupera il cliente dal database utilizzando l'email e verifica
-     * che la password fornita corrisponda a quella memorizzata.</p>
+     * <p>Recupera il cliente dal database tramite l'indirizzo email e confronta la password fornita
+     * con l'hash BCrypt memorizzato mediante verifica a tempo costante ({@code BCryptPasswordEncoder}).
+     * Nel caso in cui l'utente non esista, esegue comunque una verifica fittizia su un hash dummy
+     * per mantenere uniforme il tempo di risposta ed evitare side-channel temporali.</p>
      *
      * @param email Email del cliente da autenticare
-     * @param password Password del cliente
-     * @return Il cliente registrato se l'autenticazione è riuscita
-     * @throws OperationException se il cliente non è registrato o le credenziali sono errate
+     * @param password Password in chiaro inserita dal cliente
+     * @return Il cliente registrato se l'autenticazione ha avuto esito positivo
+     * @throws OperationException se i parametri sono nulli, l'utente non è registrato o la password è errata
+     *                            (restituendo un messaggio generico uniforme per prevenire l'Account Enumeration)
      */
+    private static final BCryptPasswordEncoder PASSWORD_ENCODER = new BCryptPasswordEncoder(12);
+    private static final String DUMMY_BCRYPT_HASH =
+            "$2a$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW";
+
     public ClienteRegistrato autenticazioneUtente(String email, String password) throws OperationException {
-        try{
-        ClienteRegistrato cr=ClienteRegistratoDAO.readClienteRegistrato(email);
-
-        if(cr==null) {
-            throw new OperationException("È richiesta la registrazione per effettuare una prenotazione");
-        }
-
-        if(!cr.getPassword().equals(password)) {
+        if (email == null || password == null) {
             throw new OperationException("Credenziali errate");
         }
-        return cr;
+        try {
+            ClienteRegistrato cr = ClienteRegistratoDAO.readClienteRegistrato(email);
+
+            String targetHash = (cr != null && cr.getPassword() != null)
+                    ? cr.getPassword()
+                    : DUMMY_BCRYPT_HASH;
+
+            boolean passwordMatches = PASSWORD_ENCODER.matches(password, targetHash);
+
+            if (cr == null || cr.getPassword() == null || !passwordMatches) {
+                throw new OperationException("Credenziali errate");
+            }
+            return cr;
         } catch (DAOException | DBConnectionException e) {
             throw new OperationException(e.getMessage());
         }
+    }
+
+    /**
+     * Registra un nuovo cliente nel sistema validando i dati e cifrando la password con BCrypt.
+     *
+     * @param nome Nome del cliente
+     * @param cognome Cognome del cliente
+     * @param dataDiNascita Data di nascita nel formato yyyy-MM-dd
+     * @param email Email del cliente
+     * @param rawPassword Password in chiaro
+     * @return Il cliente registrato salvato
+     * @throws OperationException se i dati non sono validi, la password è debole o l'email è già registrata
+     */
+    public ClienteRegistrato registraCliente(String nome, String cognome, String dataDiNascita, String email, String rawPassword) throws OperationException {
+        if (isBlank(nome) || isBlank(cognome) || isBlank(dataDiNascita) || isBlank(email) || isBlank(rawPassword)) {
+            throw new OperationException("Tutti i campi sono obbligatori");
+        }
+
+        String trimmedEmail = email.trim();
+        if (!Pattern.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$", trimmedEmail)) {
+            throw new OperationException("Formato email non valido");
+        }
+
+        try {
+            LocalDate birthDate = LocalDate.parse(dataDiNascita.trim(), DateTimeFormatter.ISO_LOCAL_DATE);
+            if (!birthDate.isBefore(LocalDate.now())) {
+                throw new OperationException("Data di nascita non valida");
+            }
+        } catch (Exception e) {
+            if (e instanceof OperationException) {
+                throw (OperationException) e;
+            }
+            throw new OperationException("Formato data di nascita non valido (atteso yyyy-MM-dd)");
+        }
+
+        if (!isPasswordStrong(rawPassword)) {
+            throw new OperationException("La password deve contenere almeno 8 caratteri, una maiuscola, una minuscola, un numero e un carattere speciale");
+        }
+
+        try {
+            if (ClienteRegistratoDAO.readClienteRegistrato(trimmedEmail) != null) {
+                throw new OperationException("Email già registrata");
+            }
+
+            String hashedPassword = new BCryptPasswordEncoder(12).encode(rawPassword);
+            ClienteRegistrato nuovoCliente = new ClienteRegistrato(
+                    nome.trim(),
+                    cognome.trim(),
+                    dataDiNascita.trim(),
+                    trimmedEmail,
+                    hashedPassword
+            );
+            ClienteRegistratoDAO.createClienteRegistrato(nuovoCliente);
+            return nuovoCliente;
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+
+    private boolean isPasswordStrong(String password) {
+        if (password.length() < 8) {
+            return false;
+        }
+        boolean hasUpper = false;
+        boolean hasLower = false;
+        boolean hasDigit = false;
+        boolean hasSpecial = false;
+        for (char c : password.toCharArray()) {
+            if (Character.isUpperCase(c)) {
+                hasUpper = true;
+            } else if (Character.isLowerCase(c)) {
+                hasLower = true;
+            } else if (Character.isDigit(c)) {
+                hasDigit = true;
+            } else {
+                hasSpecial = true;
+            }
+        }
+        return hasUpper && hasLower && hasDigit && hasSpecial;
     }
 
 
@@ -247,18 +387,25 @@ public class GestioneSistemaPrenotazione {
      * rispettive tabelle del database.</p>
      *
      * @return Messaggio di conferma del salvataggio
-     * @throws OperationException se si verifica un errore durante il salvataggio
+     * @throws OperationException se non esiste una prenotazione in corso o si verifica un errore durante il salvataggio
      */
     public String savePrenotazione() throws OperationException {
         try {
-            Prenotazione eP=this.prenotazioneControl.getPrenotazioneInCorso();
-
-            int idPrenotazione=PrenotazioneDAO.createPrenotazione(eP);
-            List<Accessorio> acc=eP.getAccessori();
-
-            for (Accessorio a:acc){
-                PrenotazioneAccessorioDAO.createPrenotazioneAccessorio(idPrenotazione,a.getId());
+            Prenotazione eP = this.prenotazioneControl.getPrenotazioneInCorso();
+            if (eP == null) {
+                throw new OperationException("Nessuna prenotazione in corso.");
             }
+
+            int idPrenotazione = PrenotazioneDAO.createPrenotazione(eP);
+            List<Accessorio> acc = eP.getAccessori();
+
+            if (acc != null) {
+                for (Accessorio a : acc) {
+                    PrenotazioneAccessorioDAO.createPrenotazioneAccessorio(idPrenotazione, a.getId());
+                }
+            }
+
+            this.prenotazioneControl.prenotazioneInCorso = null;
 
             return "La prenotazione è avvenuta con successo";
         } catch (DAOException | DBConnectionException e) {
@@ -328,7 +475,7 @@ public class GestioneSistemaPrenotazione {
         float costo = 0;
         List<Accessorio> acc = prenotazione.getAccessori();
 
-        if(acc!=null) {
+        if (acc != null) {
             for (Accessorio a : acc) {
                 costo += a.getPrezzo();
             }
@@ -457,4 +604,81 @@ public class GestioneSistemaPrenotazione {
             throw new OperationException("La località può contenere solo lettere, spazi e apostrofi.");
         }
     }
+
+    public List<PrenotazioneDettaglio> visualizzaTuttePrenotazioni(String localita) throws OperationException {
+    String filtro = (localita != null && !localita.trim().isEmpty()) ? localita.trim() : null;
+    if (filtro != null) {
+        isValidaLocalita(filtro);
+    }
+    try {
+        return PrenotazioneDAO.readAllPrenotazioniDettaglio(filtro);
+    } catch (DAOException | DBConnectionException e) {
+        throw new OperationException(e.getMessage());
+    }
+}
+
+public List<String> visualizzaLocalitaAgenzie() throws OperationException {
+    try {
+        return PrenotazioneDAO.readLocalitaAgenzie();
+    } catch (DAOException | DBConnectionException e) {
+        throw new OperationException(e.getMessage());
+    }
+}
+
+public void eliminaPrenotazione(int id) throws OperationException {
+    if (id <= 0) {
+        throw new OperationException("ID prenotazione non valido.");
+    }
+    try {
+        int deleted = PrenotazioneDAO.deletePrenotazioneById(id);
+        if (deleted == 0) {
+            throw new OperationException("Prenotazione non trovata.");
+        }
+    } catch (DAOException | DBConnectionException e) {
+        throw new OperationException(e.getMessage());
+    }
+}
+
+public String getLocalitaPrenotazione(int id) throws OperationException {
+        if (id <= 0) {
+            throw new OperationException("ID prenotazione non valido.");
+        }
+        try {
+            return PrenotazioneDAO.readLocalitaByPrenotazioneId(id);
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+
+    public void eliminaPrenotazionePerLocalita(int id, String localita) throws OperationException {
+        if (id <= 0) {
+            throw new OperationException("ID prenotazione non valido.");
+        }
+        isValidaLocalita(localita);
+        try {
+            int deleted = PrenotazioneDAO.deletePrenotazioneByIdAndLocalita(id, localita.trim());
+            if (deleted == 0) {
+                throw new OperationException("Prenotazione non trovata per la sede autorizzata.");
+            }
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+    public List<PrenotazioneDettaglio> visualizzaPrenotazioniPerLocalita(List<String> localitaList)
+            throws OperationException {
+        if (localitaList == null || localitaList.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<String> pulite = new ArrayList<>();
+        for (String loc : localitaList) {
+            isValidaLocalita(loc);
+            pulite.add(loc.trim());
+        }
+        try {
+            return PrenotazioneDAO.readPrenotazioniDettaglioByLocalitaList(pulite);
+        } catch (DAOException | DBConnectionException e) {
+            throw new OperationException(e.getMessage());
+        }
+    }
+
 }
